@@ -4,7 +4,7 @@
 |---|---|---|
 | 0 | Repo, PWA, deploy, module structure, tab bar, empty Hoy, Ajustes with global backup and Excel | Done |
 | 1 | Finanzas migrated + import of the old Mis Finanzas backup | Done (confirmed on iPhone) |
-| 2 | Hábitos (no push) | Planning |
+| 2 | Hábitos (no push) | Done, waiting for iPhone check |
 | 3 | Entreno, comidas, progreso | Not started |
 | 4 | Chino with Anki import | Not started |
 | 5 | Push reminders (Cloudflare Worker) | Not started |
@@ -30,3 +30,12 @@ Live: https://neilburt5.github.io/life-app/
 - [x] Hoy: this month's spending and savings
 - [x] finance-tracker tests ported and adapted; 78 tests
 - [x] Owner confirmed the migration on the iPhone (2026-12-12); the old app may be retired
+
+## Phase 2 — done (2026-12-12)
+- [x] Dexie v3: `habits`, `habitLogs`; in the global backup (schemaVersion 3) and Excel (HÁBITOS, REGISTRO HÁBITOS)
+- [x] Domain with tests: due days, quantities, streaks in days (daily, weekdays, X per week), 30-day %, calendar states, DST (Europe/Madrid)
+- [x] Hábitos tab: today's habits by expected time with one-tap check / +step / −, other days, archived
+- [x] Form: name, emoji, colour, yes/no or quantity, frequency, expected time, reminders (stored, not sent), start date; archive, two-tap delete
+- [x] Detail: current/best streak, 30-day %, 4-month calendar, edit any past day
+- [x] Hoy: every habit due today, done and pending, markable
+- [x] 112 tests

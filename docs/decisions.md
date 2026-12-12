@@ -34,3 +34,9 @@ Each decision records what and why. Never delete one; supersede it with a new en
 - **T12 Old Mis Finanzas backups** are read by the original validator (`legacyBackup.ts`, schemaVersion 1 and 2) and merged with the original additive logic (merchant rules added silently, local choices kept). The same row validators check the finance tables in the life-app backup. Backup schemaVersion is now 2.
 - **T13 Backup nudge moved to Hoy only**; the finance summary no longer shows its own. The Excel sheets for Finanzas are unchanged (MOVIMIENTOS, CUENTAS, SUSCRIPCIONES, INVERSIONES).
 - **T14 Persistent storage** is requested again after a successful backup; the footer explains that iOS often declines it and the backup is the protection.
+- **T15 Streaks are always in days** (owner's choice). Daily/weekday habits: consecutive planned days done; days off and a pending today never break it. "X per week": days done across consecutive weeks that met the quota; only a finished week below the quota breaks it; the current week and the partial first week never do.
+- **T16 Habits are ordered by expected time** (owner's choice): the habit's own "hora prevista", else its earliest reminder, else last under "Cuando quieras"; ties by creation. No manual reordering.
+- **T17 Hoy lists every habit due today**, done and pending (owner's choice). "X per week" habits are due while the weekly quota is not met, and stay listed on the day they were done.
+- **T18 One row per habit and day** (`habitLogs`, id `habitId|day`) with the day's total; 0 deletes the row. Undo = tap the check again / "−" one step. Past days are edited by selecting them in the detail calendar.
+- **T19 Completion % over the last 30 days**: done / planned days; "X per week": done / (times × days ÷ 7), capped at 100 %. A pending today is left out so it never lowers the figure.
+- **T20 Tests run with `TZ=Europe/Madrid`** (vitest `env`), with DST cases for 29 Mar and 25 Oct 2026.

@@ -26,6 +26,8 @@ Services    src/services (backup file, Excel, share sheet, storage persistence)
 
 `/` Hoy · `/habitos` · `/entreno` · `/finanzas` · `/mas` → `/chino`, `/ajustes` (Inversiones: "Próximamente").
 
+Hábitos: `/habitos`, `/habitos/nuevo`, `/habitos/archivados`, `/habitos/:id` (detail + calendar), `/habitos/:id/editar`.
+
 Finanzas: `/finanzas` (Resumen), `/finanzas/movimientos`, `/finanzas/suscripciones`, `/finanzas/patrimonio`, forms under `/finanzas/{nuevo,movimiento/:id,suscripcion/…,cuenta/…,inversion/…}`, `/finanzas/apple-pay`.
 
 ## Cross-module backup and Excel
@@ -58,3 +60,12 @@ financeMerchantRules  merchant (normalized), category, updatedAt
 ```
 
 Finance domain decisions carried over from finance-tracker: derived balances, transfers are neither income nor expense, fixed categories, subscriptions never create movements by themselves ("Cobrado" / "Saltar"), investments valued by hand, accounts with movements are archived instead of deleted, Apple Pay import via a Shortcuts text file with the whole line as dedupe key.
+- **v3 (Phase 2):** Hábitos.
+
+```text
+habits     id, name, icon (emoji), color, kind (check|count), target, unit, step,
+           frequency {daily | weekdays: [1..7] | perWeek: times}, time ('HH:MM' | null),
+           reminders [{id, type: 'at', time} | {id, type: 'every', hours, from, to}],
+           startDate, archived, createdAt, updatedAt
+habitLogs  id ('habitId|YYYY-MM-DD'), habitId, day, value (day total), updatedAt     indexes: habitId, day
+```
