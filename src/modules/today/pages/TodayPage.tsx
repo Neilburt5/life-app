@@ -3,6 +3,7 @@ import { useLastBackup, useRecordCount } from '../../../data/hooks';
 import { backupNudge } from '../../../shared/backupNudge';
 import { formatDayLong, todayIso } from '../../../shared/dates';
 import { TodayFinanceCard } from '../../finance/components/TodayFinanceCard';
+import { TodayHabitsCard } from '../../habits/components/TodayHabitsCard';
 
 export function TodayPage() {
   const today = todayIso();
@@ -26,10 +27,12 @@ export function TodayPage() {
         </Link>
       )}
 
+      <TodayHabitsCard today={today} />
+
       <TodayFinanceCard today={today} />
 
       <div className="empty">
-        <p>Pronto verás aquí también los hábitos que te tocan hoy, tu entreno y las tarjetas de chino por repasar.</p>
+        <p>Pronto verás aquí también tu entreno y las tarjetas de chino por repasar.</p>
       </div>
     </div>
   );
