@@ -161,3 +161,39 @@ export function setCounts(w: Workout): { done: number; pending: number } {
   for (const e of w.exercises) for (const s of e.sets) if (s.done) done += 1; else pending += 1;
   return { done, pending };
 }
+
+/* ---------- Editing a finished workout ---------- */
+
+/** 'HH:MM' local start time of a workout. */
+export function startClock(w: Pick<Workout, 'startedAt'>): string {
+  const d = new Date(w.startedAt);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+/** Whole minutes from start to end (0 while active). */
+export function durationMinutes(w: Pick<Workout, 'startedAt' | 'endedAt'>): number {
+  if (!w.endedAt) return 0;
+  return Math.max(0, Math.round((Date.parse(w.endedAt) - Date.parse(w.startedAt)) / 60_000));
+}
+
+/** Sets day, local start time and length (minutes). */
+export function withTimes(w: Workout, day: IsoDay, clock: string, minutes: number): Workout {
+  const [y, m, d] = day.split('-').map(Number);
+  const [h, mi] = clock.split(':').map(Number);
+  const start = new Date(y, m - 1, d, h, mi);
+  return { ...w, day, startedAt: start.toISOString(), endedAt: new Date(start.getTime() + minutes * 60_000).toISOString() };
+}
+
+/**
+ * An edited finished workout as it is saved: every set with its values filled in counts as done,
+ * sets missing values are dropped, and exercises left without sets too.
+ */
+export function cleanEdited(w: Workout, isComplete: (exerciseId: string, s: WorkoutSet) => boolean, now: Date): Workout {
+  return {
+    ...w,
+    updatedAt: now.toISOString(),
+    exercises: w.exercises
+      .map((e) => ({ ...e, sets: e.sets.filter((s) => isComplete(e.exerciseId, s)).map((s) => ({ ...s, done: true })) }))
+      .filter((e) => e.sets.length > 0),
+  };
+}

@@ -5,6 +5,7 @@ import { PageHeader } from '../../../shared/ui';
 /** Sections of the Entreno tab; they appear as each one is built. */
 const sections = [
   { to: '/entreno', label: 'Entrenar', end: true },
+  { to: '/entreno/historial', label: 'Historial', end: true },
 ];
 
 export function TrainingHeader({ action }: { action?: ReactNode }) {

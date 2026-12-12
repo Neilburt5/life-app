@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LIBRARY } from '../../src/modules/training/domain/catalog';
 import {
-  bodyWeightSeries, epley1RM, exerciseProgress, lastPerformance, workoutRecords, workoutSeconds, workoutVolume,
+  bodyWeightSeries, epley1RM, exerciseProgress, lastPerformance, recordsByWorkout, workoutRecords, workoutSeconds, workoutVolume,
 } from '../../src/modules/training/domain/metrics';
 import type { LogType } from '../../src/modules/training/domain/types';
 import { exercise, set, workout } from './factories';
@@ -115,5 +115,21 @@ describe('progress', () => {
       ['2026-12-07', 73_333],
       ['2026-12-08', 72_667],
     ]);
+  });
+});
+
+describe('records of the whole history', () => {
+  it('matches the one-workout computation for every workout', () => {
+    const ws = [
+      workout('2026-11-01', [exercise(BENCH, [set(80, 5)])]),
+      workout('2026-11-08', [exercise(BENCH, [set(82.5, 5)]), exercise('lib-dominadas', [set(0, 10, { weightG: null })])]),
+      workout('2026-11-15', [exercise(BENCH, [set(80, 8)]), exercise('lib-dominadas', [set(0, 12, { weightG: null })])]),
+      workout('2026-11-20', [exercise(BENCH, [set(90, 1)])], { status: 'active', endedAt: null }),
+    ];
+    const all = recordsByWorkout(ws, logTypeOf);
+    expect(all.has(ws[3].id)).toBe(false);
+    for (const w of ws.slice(0, 3)) expect(all.get(w.id)).toEqual(workoutRecords(w, ws, logTypeOf));
+    expect(all.get(ws[0].id)).toEqual([]);
+    expect(all.get(ws[2].id)?.map((r) => r.kind)).toEqual(['oneRm', 'repsAtWeight', 'reps']);
   });
 });

@@ -3,8 +3,8 @@ import { LIBRARY, searchExercises } from '../../src/modules/training/domain/cata
 import { describeRecord } from '../../src/modules/training/domain/describe';
 import { describeSet, isSetComplete, setNumbers } from '../../src/modules/training/domain/sets';
 import {
-  addExercises, addSetTo, duplicateRoutine, finishWorkout, hasDoneSets, move, moveExercise, nextSet, patchExercise, patchSet,
-  removeExercise, removeSet, routineFromWorkout, routinesForDay, setCounts, startWorkout,
+  addExercises, addSetTo, cleanEdited, duplicateRoutine, durationMinutes, finishWorkout, hasDoneSets, move, moveExercise, nextSet, patchExercise, patchSet,
+  removeExercise, removeSet, routineFromWorkout, routinesForDay, setCounts, startClock, startWorkout, withTimes,
 } from '../../src/modules/training/domain/workout';
 import { exercise, routine, set, workout } from './factories';
 
@@ -164,5 +164,26 @@ describe('set helpers', () => {
 describe('estimated 1RM text', () => {
   it('rounds to 0,1 kg', () => {
     expect(describeRecord({ exerciseId: 'x', kind: 'oneRm', value: 82_333, previous: 76_000 })).toBe('1RM estimado: 82,3 kg (antes 76)');
+  });
+});
+
+describe('editing a finished workout', () => {
+  it('reads and sets local start time and length (Madrid, across DST)', () => {
+    const w = workout('2026-10-24', [], { startedAt: '2026-10-24T16:30:00.000Z', endedAt: '2026-10-24T17:45:00.000Z' });
+    expect(startClock(w)).toBe('18:30');
+    expect(durationMinutes(w)).toBe(75);
+    const moved = withTimes(w, '2026-10-25', '18:30', 60);
+    expect(moved).toMatchObject({ day: '2026-10-25', startedAt: '2026-10-25T17:30:00.000Z', endedAt: '2026-10-25T18:30:00.000Z' });
+    expect(startClock(moved)).toBe('18:30');
+  });
+
+  it('keeps complete sets as done and drops the rest', () => {
+    const w = workout('2026-12-14', [
+      exercise('a', [set(60, 8), { ...set(60, 8), reps: null, done: false }, set(50, 10, { done: false })]),
+      exercise('b', [{ ...set(1, 1), weightG: null, reps: null }]),
+    ]);
+    const cleaned = cleanEdited(w, (_, s) => isSetComplete('weightReps', s), new Date('2026-12-15T10:00:00.000Z'));
+    expect(cleaned.exercises.map((e) => [e.exerciseId, e.sets.map((s) => [s.reps, s.done])])).toEqual([['a', [[8, true], [10, true]]]]);
+    expect(cleaned.updatedAt).toBe('2026-12-15T10:00:00.000Z');
   });
 });

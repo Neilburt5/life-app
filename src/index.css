@@ -504,3 +504,16 @@ fieldset:disabled .chips { opacity: 0.55; }
 }
 .records .record-row { display: flex; flex-direction: column; padding: 10px 0; }
 .records .plain-list li + li { border-top: 1px solid var(--line); }
+
+/* History */
+.badge { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--paper); font-size: 0.85rem; font-weight: 700; }
+.day-line::first-letter { text-transform: uppercase; }
+.set-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.set-lines li { display: flex; align-items: center; gap: 12px; }
+.set-tag {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--paper);
+  font-size: 0.85rem; font-weight: 750; font-variant-numeric: tabular-nums;
+}
+.set-tag.is-drop { background: color-mix(in srgb, var(--accent-training) 20%, #ffffff); color: #1f4a94; }
+.set-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.field-row.two { grid-template-columns: 1fr 1fr; }

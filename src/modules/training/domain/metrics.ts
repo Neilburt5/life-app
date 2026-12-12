@@ -112,6 +112,25 @@ export interface PersonalRecord {
  */
 export function workoutRecords(workout: Workout, workouts: Workout[], logTypeOf: (exerciseId: string) => LogType): PersonalRecord[] {
   const before = bestsByExercise(history(workouts).filter((w) => w.id !== workout.id && w.startedAt < workout.startedAt));
+  return recordsAgainst(before, workout, logTypeOf);
+}
+
+/** Records of every finished workout (id -> records), in one chronological pass. */
+export function recordsByWorkout(workouts: Workout[], logTypeOf: (exerciseId: string) => LogType): Map<string, PersonalRecord[]> {
+  const out = new Map<string, PersonalRecord[]>();
+  const running = new Map<string, ExerciseBests>();
+  for (const w of [...history(workouts)].reverse()) {
+    out.set(w.id, recordsAgainst(running, w, logTypeOf));
+    for (const { exerciseId, set } of doneSets(w)) {
+      let b = running.get(exerciseId);
+      if (!b) running.set(exerciseId, (b = emptyBests()));
+      addToBests(b, set);
+    }
+  }
+  return out;
+}
+
+function recordsAgainst(before: Map<string, ExerciseBests>, workout: Workout, logTypeOf: (exerciseId: string) => LogType): PersonalRecord[] {
   const now = bestsByExercise([{ ...workout, status: 'done' }]);
   const records: PersonalRecord[] = [];
   for (const [exerciseId, cur] of now) {
