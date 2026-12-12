@@ -1,15 +1,31 @@
 import type Dexie from 'dexie';
-import type { BackupTables, TableSpec } from './backupFormat';
+import type { BackupTables, ExportOptions, TableSpec } from './backupFormat';
 
 /** Reads every backed-up table in one consistent read transaction. */
-export async function exportTables(db: Dexie, specs: TableSpec[]): Promise<BackupTables> {
+export async function exportTables(db: Dexie, specs: TableSpec[], options: ExportOptions = { photos: true }): Promise<BackupTables> {
   if (specs.length === 0) return {};
   const tables = specs.map((s) => db.table(s.name));
-  return db.transaction('r', tables, async () => {
+  const raw = await db.transaction('r', tables, async () => {
     const out: BackupTables = {};
     for (const spec of specs) out[spec.name] = await db.table(spec.name).toArray();
     return out;
   });
+  // Encoding (e.g. photos to base64) is async, so it runs after the read transaction.
+  const out: BackupTables = {};
+  for (const spec of specs) {
+    const rows = raw[spec.name];
+    if (!spec.toBackup) {
+      out[spec.name] = rows;
+      continue;
+    }
+    const encoded: unknown[] = [];
+    for (const row of rows) {
+      const e = await spec.toBackup(row, options);
+      if (e !== null) encoded.push(e);
+    }
+    out[spec.name] = encoded;
+  }
+  return out;
 }
 
 /**
@@ -26,7 +42,8 @@ export async function importTables(
   if (specs.length === 0) return { added, skipped };
   await db.transaction('rw', specs.map((s) => db.table(s.name)), async () => {
     for (const spec of specs) {
-      const rows = (data[spec.name] ?? []) as Record<string, unknown>[];
+      const fromFile = data[spec.name] ?? [];
+      const rows = (spec.fromBackup ? fromFile.map(spec.fromBackup) : fromFile) as Record<string, unknown>[];
       if (rows.length === 0) continue;
       const table = db.table(spec.name);
       const existing = await table.bulkGet(rows.map((r) => r[spec.key] as string));

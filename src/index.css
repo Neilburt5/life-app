@@ -545,3 +545,17 @@ fieldset:disabled .chips { opacity: 0.55; }
 .chart-table th { font-size: 0.78rem; color: var(--ink-soft); font-weight: 650; }
 .weight-form { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; align-items: end; }
 .weight-form .unit-input { min-height: 50px; border-radius: 12px; }
+
+/* Photos */
+.photo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.photo-thumb { display: flex; flex-direction: column; gap: 4px; text-decoration: none; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
+.photo-thumb img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: var(--paper); }
+.photo-full { width: 100%; border-radius: 14px; background: var(--paper); }
+.file-btn { position: relative; overflow: hidden; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.file-btn.is-busy { opacity: 0.6; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.compare-side { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.compare-side img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; border-radius: 12px; background: var(--paper); }
+.compare-side select { width: 100%; min-height: 44px; padding: 0 8px; font-weight: 600; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 10px; }
+.compare-gap { text-align: center; }

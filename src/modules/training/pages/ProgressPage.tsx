@@ -5,6 +5,7 @@ import { LineChart } from '../../../shared/charts/LineChart';
 import { addDays, formatDayLong, formatDayShort, parseIsoDay, todayIso, toIsoDay } from '../../../shared/dates';
 import { Chips, DeleteButton, Errors, Field, Loading } from '../../../shared/ui';
 import { UnitInput } from '../components/SetInputs';
+import { PhotosPanel } from '../components/PhotosPanel';
 import { TrainingHeader } from '../components/TrainingHeader';
 import { trainingRepo } from '../data/repository';
 import { describeExercise } from '../domain/catalog';
@@ -24,6 +25,7 @@ export function ProgressPage() {
     <div className="screen">
       <TrainingHeader />
       <BodyWeightPanel data={data} />
+      <PhotosPanel />
       <section className="panel" aria-label="Ejercicios">
         <div className="panel-head"><h2>Ejercicios</h2></div>
         {exercises.length === 0 ? (

@@ -7,8 +7,8 @@
 
 export const BACKUP_APP = 'life-app';
 /** Bump when a table or field is added, and keep reading older versions. */
-/** v1: no tables. v2 (phase 1): finance tables. v3 (phase 2): habits, habitLogs. v4 (phase 3): exercises, routines, workouts, bodyWeights. */
-export const BACKUP_SCHEMA_VERSION = 4;
+/** v1: no tables. v2 (phase 1): finance tables. v3 (phase 2): habits, habitLogs. v4 (phase 3): exercises, routines, workouts, bodyWeights. v5: progressPhotos, meals (photos as data URLs). */
+export const BACKUP_SCHEMA_VERSION = 5;
 
 export interface TableSpec {
   /** Dexie table name; also the key in the backup file. */
@@ -17,7 +17,17 @@ export interface TableSpec {
   key: string;
   /** Spanish label used in error messages. */
   label: string;
+  /** Checks a row as it is in the backup file (after toBackup). */
   isValid: (row: unknown) => boolean;
+  /** Stored row -> JSON-safe row (e.g. Blob -> data URL). null leaves the row out (backup without photos). */
+  toBackup?: (row: unknown, options: ExportOptions) => Promise<unknown | null>;
+  /** Backup row -> stored row (e.g. data URL -> Blob). */
+  fromBackup?: (row: unknown) => unknown;
+}
+
+export interface ExportOptions {
+  /** Include photos (big). Without them, photo rows are left out and photo fields emptied. */
+  photos: boolean;
 }
 
 export type BackupTables = Record<string, unknown[]>;

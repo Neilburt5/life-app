@@ -107,3 +107,30 @@ export interface BodyWeight {
   grams: number;
   updatedAt: string;
 }
+
+/** A progress photo: JPEG, long side 1080 px, stored as a Blob. In the backup, a data URL. */
+export interface ProgressPhoto {
+  id: string;
+  day: IsoDay;
+  blob: Blob;
+  width: number;
+  height: number;
+  note: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
+
+/** A meal: what and when, optional photo. No calories. */
+export interface Meal {
+  id: string;
+  day: IsoDay;
+  /** 'HH:MM' or null. */
+  time: string | null;
+  type: MealType;
+  text: string;
+  photo: Blob | null;
+  createdAt: string;
+  updatedAt: string;
+}

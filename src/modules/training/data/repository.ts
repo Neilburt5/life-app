@@ -1,6 +1,6 @@
 import { type LifeDatabase, db as defaultDb } from '../../../data/db';
 import type { IsoDay } from '../../../shared/dates';
-import type { CustomExercise, Routine, Workout } from '../domain/types';
+import type { CustomExercise, Meal, ProgressPhoto, Routine, Workout } from '../domain/types';
 import type { ExerciseDraft } from '../domain/validation';
 import { duplicateRoutine, finishWorkout, hasDoneSets, routineFromWorkout, startWorkout } from '../domain/workout';
 
@@ -171,6 +171,43 @@ export function createTrainingRepository(db: LifeDatabase, clock: () => Date = (
 
     async deleteBodyWeight(day: IsoDay): Promise<void> {
       await db.bodyWeights.delete(day);
+    },
+
+    /* ---------- Progress photos ---------- */
+
+    async addPhoto(photo: Pick<ProgressPhoto, 'day' | 'blob' | 'width' | 'height' | 'note'>): Promise<string> {
+      const now = nowIso();
+      const id = newId();
+      await db.progressPhotos.add({ ...photo, id, createdAt: now, updatedAt: now });
+      return id;
+    },
+
+    async updatePhoto(id: string, patch: Partial<Pick<ProgressPhoto, 'day' | 'note'>>): Promise<void> {
+      await db.progressPhotos.update(id, { ...patch, updatedAt: nowIso() });
+    },
+
+    async deletePhoto(id: string): Promise<void> {
+      await db.progressPhotos.delete(id);
+    },
+
+    /* ---------- Meals ---------- */
+
+    async saveMeal(draft: Pick<Meal, 'day' | 'time' | 'type' | 'text' | 'photo'> & { id?: string }): Promise<string> {
+      const now = nowIso();
+      const data = { day: draft.day, time: draft.time, type: draft.type, text: draft.text.trim(), photo: draft.photo };
+      if (draft.id) {
+        const existing = await db.meals.get(draft.id);
+        if (!existing) throw new Error('La comida ya no existe.');
+        await db.meals.put({ ...existing, ...data, updatedAt: now });
+        return existing.id;
+      }
+      const id = newId();
+      await db.meals.add({ ...data, id, createdAt: now, updatedAt: now });
+      return id;
+    },
+
+    async deleteMeal(id: string): Promise<void> {
+      await db.meals.delete(id);
     },
   };
 }

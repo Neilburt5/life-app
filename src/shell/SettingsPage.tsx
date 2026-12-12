@@ -48,7 +48,7 @@ export function SettingsPage() {
 
   const exportExcel = async () => {
     try {
-      const tables = await exportTables(db, allTableSpecs());
+      const tables = await exportTables(db, allTableSpecs(), { photos: false });
       const outcome = await shareFile(buildWorkbookBlob(buildSheets(tables, MODULES)), EXPORT_FILENAME);
       setMessage(outcomeText[outcome]);
     } catch {

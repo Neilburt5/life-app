@@ -1,7 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
 import type { Habit, HabitLog } from '../modules/habits/domain/types';
-import type { BodyWeight, CustomExercise, Routine, Workout } from '../modules/training/domain/types';
+import type { BodyWeight, CustomExercise, Meal, ProgressPhoto, Routine, Workout } from '../modules/training/domain/types';
 
 export const DB_NAME = 'life-app';
 
@@ -25,6 +25,8 @@ export class LifeDatabase extends Dexie {
   routines!: Table<Routine, string>;
   workouts!: Table<Workout, string>;
   bodyWeights!: Table<BodyWeight, string>;
+  progressPhotos!: Table<ProgressPhoto, string>;
+  meals!: Table<Meal, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -52,6 +54,11 @@ export class LifeDatabase extends Dexie {
       routines: 'id',
       workouts: 'id, status, day, routineId',
       bodyWeights: 'day',
+    });
+    // v5 (phase 3): progress photos and meals (photos as Blobs).
+    this.version(5).stores({
+      progressPhotos: 'id, day',
+      meals: 'id, day',
     });
   }
 }
