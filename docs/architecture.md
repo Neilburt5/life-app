@@ -1,13 +1,13 @@
 # Architecture
 
 ```text
-UI          src/modules/<module>/pages, components      src/shell (tab bar, Más, Ajustes)
+UI          src/modules/<module>/pages, components      src/shell (tab bar, Más, Ajustes, update prompt)
    ↓
-Hooks       src/modules/<module>/hooks (live Dexie queries via dexie-react-hooks)
+Hooks       src/modules/<module>/hooks, src/data/hooks.ts (live Dexie queries via dexie-react-hooks)
    ↓
-Domain      src/modules/<module>/domain (pure TS, tested)
-Data        src/data (db.ts: the single Dexie DB, repositories)
-Services    src/services (backup file, Excel, share sheet, storage persistence, PWA)
+Domain      src/modules/<module>/domain, src/shared (pure TS, tested)
+Data        src/data (db.ts: the single Dexie DB; backupFormat.ts pure; backupStore.ts Dexie; modules.ts registry)
+Services    src/services (backup file, Excel, share sheet, storage persistence)
 ```
 
 ## Modules
@@ -22,18 +22,24 @@ Services    src/services (backup file, Excel, share sheet, storage persistence, 
 | Avisos push | `server/` + `src/modules/habits` | 5 |
 | Inversiones | `src/modules/trading` | 6 |
 
+## Routes (HashRouter)
+
+`/` Hoy · `/habitos` · `/entreno` · `/finanzas` · `/mas` → `/chino`, `/ajustes` (Inversiones: "Próximamente").
+
 ## Cross-module backup and Excel
 
-Each module exports a `BackupSection` (table names, validators, Excel sheets). `src/data/backup.ts` assembles them into one file:
+Each module registers a `ModuleData` in `src/data/modules.ts`: its `TableSpec`s (table, primary key, validator) and its Excel sheets.
 
 ```json
-{ "app": "life-app", "schemaVersion": n, "exportedAt": "...", "<table>": [ ... ], ... }
+{ "app": "life-app", "schemaVersion": 1, "exportedAt": "...", "tables": { "<table>": [ ... ] } }
 ```
 
-Restore validates everything first, then adds only records whose primary key is missing.
+- `parseBackup` validates every row; one bad row rejects the file. Missing tables read as empty.
+- `importTables` adds only rows whose primary key is missing, all in one transaction.
+- Excel: one sheet per record type (from each module) + `INFO`.
 
-## Data model (Dexie)
+## Data model (Dexie `life-app`)
 
-Filled in per phase. Each `version(n)` is listed here with what it added.
+Each `version(n)` is listed here with what it added.
 
-- **v1 (Phase 0):** `meta` (key/value settings, e.g. last backup date).
+- **v1 (Phase 0):** `meta` (key → value; device-local settings such as `lastBackup`; not backed up).

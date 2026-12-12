@@ -20,3 +20,11 @@ Each decision records what and why. Never delete one; supersede it with a new en
 ## Technical decisions taken during development
 
 (Appended as they are taken.)
+- **T1 Generic backup by table registry** (Phase 0). Each module declares its tables (`TableSpec`: name, primary key, validator) and Excel sheets in `src/data/modules.ts`. The file is `{app, schemaVersion, exportedAt, tables: {<table>: rows}}`. Restore validates every row first, then adds only rows whose primary key is missing, in one transaction. *Why:* one backup for all modules without each module re-implementing merge logic; adding a module cannot break the others. Blob fields (photos, Phase 3) will add optional encode/decode hooks to `TableSpec`.
+- **T2 A table missing from a backup reads as empty.** *Why:* older backups predate newer modules; they must still restore.
+- **T3 Last backup date lives in the `meta` table**, which is device-local and not backed up. *Why:* everything in one database; it says when *this* device was backed up.
+- **T4 Excel always has an INFO sheet.** *Why:* SheetJS cannot write an empty workbook, and it records when the export was made.
+- **T5 Module accents:** Hábitos amber `#e0a13a`, Entreno blue `#4a7fd6`, Finanzas mint, Chino terracotta `#b0663c`, Inversiones violet `#8a6cc4`. Used only on icons and charts. The active tab is marked with ink and a mint bar, because green is reserved for money.
+- **T6 Icons are rasterized by `scripts/make-icons.mjs`** (Node only, no dependencies) from the same geometry as `public/icon.svg`. *Why:* no image tooling on the dev machine and no extra dependency for six PNGs.
+- **T7 Tests are type-checked** (`tsconfig.app.json` includes `tests`) and `strict` is on explicitly.
+- **T8 `.gitattributes` forces LF.** *Why:* development happens on Windows; CI and diffs stay clean.
