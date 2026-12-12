@@ -1,6 +1,8 @@
 import type { BackupTables, TableSpec } from './backupFormat';
 import type { SheetRows } from '../services/excelExport';
+import type { IsoDay } from '../shared/dates';
 import { financeModule } from '../modules/finance/module';
+import { habitsModule } from '../modules/habits/module';
 
 /**
  * What each module contributes to the global backup and the Excel export.
@@ -10,9 +12,9 @@ export interface ModuleData {
   id: string;
   tables: TableSpec[];
   /** Excel sheets for this module: sheet name -> one row per record. */
-  sheets?: (data: BackupTables) => Record<string, SheetRows>;
+  sheets?: (data: BackupTables, today: IsoDay) => Record<string, SheetRows>;
 }
 
-export const MODULES: ModuleData[] = [financeModule];
+export const MODULES: ModuleData[] = [financeModule, habitsModule];
 
 export const allTableSpecs = (modules: ModuleData[] = MODULES): TableSpec[] => modules.flatMap((m) => m.tables);

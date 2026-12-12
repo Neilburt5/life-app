@@ -7,6 +7,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
+    // Habits and trading depend on local days and DST: tests always run in Spain's time zone.
+    env: { TZ: 'Europe/Madrid' },
   },
   base: '/life-app/',
   define: {

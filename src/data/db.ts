@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
+import type { Habit, HabitLog } from '../modules/habits/domain/types';
 
 export const DB_NAME = 'life-app';
 
@@ -17,6 +18,8 @@ export class LifeDatabase extends Dexie {
   financeSubscriptions!: Table<Subscription, string>;
   financeInvestments!: Table<Investment, string>;
   financeMerchantRules!: Table<MerchantRule, string>;
+  habits!: Table<Habit, string>;
+  habitLogs!: Table<HabitLog, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -32,6 +35,11 @@ export class LifeDatabase extends Dexie {
       financeSubscriptions: 'id, nextCharge',
       financeInvestments: 'id',
       financeMerchantRules: 'merchant',
+    });
+    // v3 (phase 2): Hábitos. habitLogs id = `${habitId}|${day}`.
+    this.version(3).stores({
+      habits: 'id',
+      habitLogs: 'id, habitId, day',
     });
   }
 }
