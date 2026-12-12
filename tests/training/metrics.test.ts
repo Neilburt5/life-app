@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LIBRARY } from '../../src/modules/training/domain/catalog';
 import {
-  bodyWeightSeries, epley1RM, exerciseProgress, lastPerformance, recordsByWorkout, workoutRecords, workoutSeconds, workoutVolume,
+  bodyWeightSeries, epley1RM, exerciseProgress, exercisesWithHistory, lastPerformance, recordsByWorkout, weightSummary, workoutRecords, workoutSeconds, workoutVolume,
 } from '../../src/modules/training/domain/metrics';
 import type { LogType } from '../../src/modules/training/domain/types';
 import { exercise, set, workout } from './factories';
@@ -131,5 +131,29 @@ describe('records of the whole history', () => {
     for (const w of ws.slice(0, 3)) expect(all.get(w.id)).toEqual(workoutRecords(w, ws, logTypeOf));
     expect(all.get(ws[0].id)).toEqual([]);
     expect(all.get(ws[2].id)?.map((r) => r.kind)).toEqual(['oneRm', 'repsAtWeight', 'reps']);
+  });
+});
+
+describe('progress lists', () => {
+  it('lists exercises with history, most recent first', () => {
+    const ws = [
+      workout('2026-11-01', [exercise(BENCH, [set(80, 5)]), exercise('lib-remo-barra', [set(60, 8, { done: false })])]),
+      workout('2026-11-08', [exercise('lib-sentadilla', [set(100, 5)]), exercise(BENCH, [set(80, 5)])]),
+    ];
+    expect(exercisesWithHistory(ws)).toEqual([
+      { exerciseId: 'lib-sentadilla', sessions: 1, lastDay: '2026-11-08' },
+      { exerciseId: BENCH, sessions: 2, lastDay: '2026-11-08' },
+    ]);
+  });
+
+  it('summarises body weight against 30 days before', () => {
+    const series = bodyWeightSeries([
+      { day: '2026-11-01', grams: 75_000, updatedAt: '' },
+      { day: '2026-11-20', grams: 74_000, updatedAt: '' },
+      { day: '2026-12-05', grams: 73_000, updatedAt: '' },
+    ]);
+    expect(weightSummary(series)).toMatchObject({ last: { day: '2026-12-05', avg7G: 73_000 }, change30G: -2_000 });
+    expect(weightSummary(series.slice(1))?.change30G).toBeNull();
+    expect(weightSummary([])).toBeNull();
   });
 });

@@ -15,9 +15,11 @@ import { HabitForm } from './modules/habits/pages/HabitForm';
 import { HabitsPage } from './modules/habits/pages/HabitsPage';
 import { TodayPage } from './modules/today/pages/TodayPage';
 import { ExerciseForm } from './modules/training/pages/ExerciseForm';
+import { ExerciseProgress } from './modules/training/pages/ExerciseProgress';
 import { ExerciseLibrary } from './modules/training/pages/ExerciseLibrary';
 import { HistoryPage } from './modules/training/pages/HistoryPage';
 import { LiveWorkout } from './modules/training/pages/LiveWorkout';
+import { ProgressPage } from './modules/training/pages/ProgressPage';
 import { RoutineForm } from './modules/training/pages/RoutineForm';
 import { TrainingPage } from './modules/training/pages/TrainingPage';
 import { WorkoutDetail } from './modules/training/pages/WorkoutDetail';
@@ -43,6 +45,8 @@ export default function App() {
           <Route path="/entreno/historial" element={<HistoryPage />} />
           <Route path="/entreno/historial/:id" element={<WorkoutDetail />} />
           <Route path="/entreno/historial/:id/editar" element={<WorkoutEdit />} />
+          <Route path="/entreno/progreso" element={<ProgressPage />} />
+          <Route path="/entreno/progreso/:exerciseId" element={<ExerciseProgress />} />
           <Route path="/entreno/ejercicios" element={<ExerciseLibrary />} />
           <Route path="/entreno/ejercicio/nuevo" element={<ExerciseForm />} />
           <Route path="/entreno/ejercicio/:id" element={<ExerciseForm />} />

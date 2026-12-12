@@ -6,6 +6,7 @@ import { PageHeader } from '../../../shared/ui';
 const sections = [
   { to: '/entreno', label: 'Entrenar', end: true },
   { to: '/entreno/historial', label: 'Historial', end: true },
+  { to: '/entreno/progreso', label: 'Progreso', end: true },
 ];
 
 export function TrainingHeader({ action }: { action?: ReactNode }) {

@@ -208,3 +208,31 @@ export function bodyWeightSeries(entries: BodyWeight[]): WeightPoint[] {
     return { day: e.day, grams: e.grams, avg7G: Math.round(sum / n) };
   });
 }
+
+/** Exercises with at least one finished session, most recent first. */
+export function exercisesWithHistory(workouts: Workout[]): { exerciseId: string; sessions: number; lastDay: IsoDay }[] {
+  const out = new Map<string, { exerciseId: string; sessions: number; lastDay: IsoDay }>();
+  for (const w of history(workouts)) {
+    const ids = new Set(w.exercises.filter((e) => e.sets.some((s) => s.done)).map((e) => e.exerciseId));
+    for (const id of ids) {
+      const cur = out.get(id);
+      if (cur) cur.sessions += 1;
+      else out.set(id, { exerciseId: id, sessions: 1, lastDay: w.day });
+    }
+  }
+  return [...out.values()];
+}
+
+export interface WeightSummary {
+  last: WeightPoint;
+  /** Change of the 7-day average against the last entry at least 30 days older; null without one. */
+  change30G: number | null;
+}
+
+export function weightSummary(series: WeightPoint[]): WeightSummary | null {
+  if (series.length === 0) return null;
+  const last = series[series.length - 1];
+  const limit = addDays(last.day, -30);
+  const old = [...series].reverse().find((p) => p.day <= limit);
+  return { last, change30G: old ? last.avg7G - old.avg7G : null };
+}

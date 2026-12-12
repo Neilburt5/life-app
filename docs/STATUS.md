@@ -47,7 +47,7 @@ Owner choices: routines with weekdays (Hoy proposes them), normal + drop sets, r
 - [x] Step 2: exercise library (search, muscle filter, own exercises: archive if used), routines (weekdays, normal/drop sets, targets, rest, reorder, duplicate), exercise picker with quick create
 - [x] Step 3: live workout (from a routine or empty; "last time" per set, one tap to copy it; ✓ starts the rest timer with beep; add/remove/reorder exercises and sets; draft saved on every change; finish screen with duration, volume, records and "update the routine")
 - [x] Step 4: history by month with records count, workout detail (sets, records), edit (name, date, start time, minutes, exercises, sets), two-tap delete
-- [ ] Step 5: progress charts and body weight
+- [x] Step 5: Progreso: body weight (one per day, edit/delete, last / 7-day average / 30-day change, chart 3 m · 1 y · all) and per-exercise progress (bests, 1RM + heaviest weight chart, sessions); hand-made SVG chart with legend, end labels, tap crosshair and table view
 - [ ] Step 6: progress photos
 - [ ] Step 7: meals
 - [ ] Step 8: backup with photos (size warning, without photos), Excel sheets, Hoy card
