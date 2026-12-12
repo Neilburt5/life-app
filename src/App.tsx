@@ -14,6 +14,9 @@ import { HabitDetail } from './modules/habits/pages/HabitDetail';
 import { HabitForm } from './modules/habits/pages/HabitForm';
 import { HabitsPage } from './modules/habits/pages/HabitsPage';
 import { TodayPage } from './modules/today/pages/TodayPage';
+import { ExerciseForm } from './modules/training/pages/ExerciseForm';
+import { ExerciseLibrary } from './modules/training/pages/ExerciseLibrary';
+import { RoutineForm } from './modules/training/pages/RoutineForm';
 import { TrainingPage } from './modules/training/pages/TrainingPage';
 import { MorePage } from './shell/MorePage';
 import { SettingsPage } from './shell/SettingsPage';
@@ -32,6 +35,11 @@ export default function App() {
           <Route path="/habitos/:id" element={<HabitDetail />} />
           <Route path="/habitos/:id/editar" element={<HabitForm />} />
           <Route path="/entreno" element={<TrainingPage />} />
+          <Route path="/entreno/ejercicios" element={<ExerciseLibrary />} />
+          <Route path="/entreno/ejercicio/nuevo" element={<ExerciseForm />} />
+          <Route path="/entreno/ejercicio/:id" element={<ExerciseForm />} />
+          <Route path="/entreno/rutina/nueva" element={<RoutineForm />} />
+          <Route path="/entreno/rutina/:id" element={<RoutineForm />} />
           <Route path="/finanzas" element={<FinanceHome />} />
           <Route path="/finanzas/movimientos" element={<Movements />} />
           <Route path="/finanzas/nuevo" element={<TransactionForm />} />

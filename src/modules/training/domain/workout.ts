@@ -1,9 +1,12 @@
-import { toIsoDay, weekdayOf, type IsoDay } from '../../../shared/dates';
+import { toIsoDay, WEEKDAY_SHORT, weekdayOf, type IsoDay, type Weekday } from '../../../shared/dates';
 import type { Routine, RoutineExercise, RoutineSet, SetValues, Workout, WorkoutExercise, WorkoutSet } from './types';
 
 export type NewId = () => string;
 
 export const DEFAULT_REST_SEC = 90;
+
+/** Rest options offered in routines and workouts, seconds. */
+export const REST_CHOICES = [0, 30, 45, 60, 90, 120, 150, 180, 240, 300];
 
 export const emptyValues = (): SetValues => ({ weightG: null, reps: null, seconds: null, meters: null });
 
@@ -96,4 +99,18 @@ export function move<T>(items: T[], index: number, delta: -1 | 1): T[] {
   const out = [...items];
   [out[index], out[to]] = [out[to], out[index]];
   return out;
+}
+
+/** 'L · J', 'Sin día fijo'. */
+export function describeDays(days: Weekday[]): string {
+  if (days.length === 0) return 'Sin día fijo';
+  if (days.length === 7) return 'Todos los días';
+  return [...days].sort((a, b) => a - b).map((d) => WEEKDAY_SHORT[d - 1]).join(' · ');
+}
+
+/** '4 ejercicios · 14 series' */
+export function describeRoutine(r: Pick<Routine, 'exercises'>): string {
+  const sets = r.exercises.reduce((n, e) => n + e.sets.length, 0);
+  const ex = r.exercises.length;
+  return `${ex} ${ex === 1 ? 'ejercicio' : 'ejercicios'} · ${sets} ${sets === 1 ? 'serie' : 'series'}`;
 }

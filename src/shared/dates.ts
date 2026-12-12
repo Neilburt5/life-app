@@ -4,6 +4,11 @@ export type IsoDay = string;
 /** ISO weekday: 1 = Monday … 7 = Sunday. */
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
+/** Indexed by weekday − 1. */
+export const WEEKDAY_SHORT = ['L', 'M', 'X', 'J', 'V', 'S', 'D'] as const;
+/** Plural, for "los lunes". */
+export const WEEKDAY_LONG = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados', 'domingos'] as const;
+
 export function weekdayOf(day: IsoDay): Weekday {
   const js = parseIsoDay(day).getDay();
   return (js === 0 ? 7 : js) as Weekday;

@@ -36,9 +36,9 @@ export function formatKm(meters: number): string {
   return (meters / 1000).toLocaleString('es-ES', { maximumFractionDigits: 2, useGrouping: false });
 }
 
-/** '1:30' -> 90, '45' -> 45, '1:02:03' -> 3723. */
+/** '1:30' -> 90, '45' -> 45, '1:02:03' -> 3723. A comma or dot also separates (iPhone decimal keypad): '1,30' -> 90. */
 export function parseDuration(text: string): number | null {
-  const t = text.trim();
+  const t = text.trim().replace(/[.,]/g, ':');
   if (!/^\d+(:\d{1,2}){0,2}$/.test(t)) return null;
   const parts = t.split(':').map(Number);
   if (parts.slice(1).some((p) => p >= 60)) return null;

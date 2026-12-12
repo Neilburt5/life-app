@@ -188,3 +188,18 @@ export function searchExercises(exercises: Exercise[], query: string, muscle: Mu
     .filter((e) => (muscle === null || e.muscle === muscle) && words.every((w) => normalizeName(e.name).includes(w)))
     .sort((a, b) => a.name.localeCompare(b.name, 'es'));
 }
+
+/** What shows when an id is not found (an own exercise deleted from another device's backup). */
+export function unknownExercise(id: string): Exercise {
+  return { id, name: 'Ejercicio desconocido', muscle: 'fullBody', equipment: 'other', logType: 'weightReps' };
+}
+
+/** Library + own exercises by id. */
+export function exerciseIndex(custom: Exercise[]): Map<string, Exercise> {
+  return new Map([...LIBRARY, ...custom].map((e) => [e.id, e]));
+}
+
+/** 'Pecho · Barra' */
+export function describeExercise(e: Exercise): string {
+  return `${MUSCLE_LABELS[e.muscle]} · ${EQUIPMENT_LABELS[e.equipment]}`;
+}

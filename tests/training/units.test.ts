@@ -32,6 +32,8 @@ describe('training units', () => {
     expect(parseDuration('45')).toBe(45);
     expect(parseDuration('1:02:03')).toBe(3723);
     expect(parseDuration('1:75')).toBeNull();
+    expect(parseDuration('1,30')).toBe(90);
+    expect(parseDuration('25.00')).toBe(1500);
     expect(formatDuration(90)).toBe('1:30');
     expect(formatDuration(3723)).toBe('1:02:03');
     expect(formatDuration(45)).toBe('0:45');
