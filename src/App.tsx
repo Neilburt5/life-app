@@ -16,6 +16,7 @@ import { HabitsPage } from './modules/habits/pages/HabitsPage';
 import { TodayPage } from './modules/today/pages/TodayPage';
 import { ExerciseForm } from './modules/training/pages/ExerciseForm';
 import { ExerciseLibrary } from './modules/training/pages/ExerciseLibrary';
+import { LiveWorkout } from './modules/training/pages/LiveWorkout';
 import { RoutineForm } from './modules/training/pages/RoutineForm';
 import { TrainingPage } from './modules/training/pages/TrainingPage';
 import { MorePage } from './shell/MorePage';
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/habitos/:id" element={<HabitDetail />} />
           <Route path="/habitos/:id/editar" element={<HabitForm />} />
           <Route path="/entreno" element={<TrainingPage />} />
+          <Route path="/entreno/en-curso" element={<LiveWorkout />} />
           <Route path="/entreno/ejercicios" element={<ExerciseLibrary />} />
           <Route path="/entreno/ejercicio/nuevo" element={<ExerciseForm />} />
           <Route path="/entreno/ejercicio/:id" element={<ExerciseForm />} />

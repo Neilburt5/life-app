@@ -45,7 +45,7 @@ Live: https://neilburt5.github.io/life-app/
 Owner choices: routines with weekdays (Hoy proposes them), normal + drop sets, rest timer with beep.
 - [x] Step 1: Dexie v4 (exercises, routines, workouts, bodyWeights) in the backup (schemaVersion 4); library of ~100 exercises; units, Epley, volume, records, last time, progress, 7-day average, live-workout operations; tests
 - [x] Step 2: exercise library (search, muscle filter, own exercises: archive if used), routines (weekdays, normal/drop sets, targets, rest, reorder, duplicate), exercise picker with quick create
-- [ ] Step 3: live workout
+- [x] Step 3: live workout (from a routine or empty; "last time" per set, one tap to copy it; ✓ starts the rest timer with beep; add/remove/reorder exercises and sets; draft saved on every change; finish screen with duration, volume, records and "update the routine")
 - [ ] Step 4: history
 - [ ] Step 5: progress charts and body weight
 - [ ] Step 6: progress photos

@@ -1,16 +1,26 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { todayIso } from '../../../shared/dates';
 import { Empty, Loading } from '../../../shared/ui';
+import { useNow } from '../../../shared/useNow';
 import { TrainingHeader } from '../components/TrainingHeader';
 import { trainingRepo } from '../data/repository';
+import { workoutSeconds } from '../domain/metrics';
+import { formatDuration } from '../domain/units';
 import { describeDays, describeRoutine, move, routinesForDay } from '../domain/workout';
 import { useTrainingData } from '../hooks/useTrainingData';
 
 /** Entrenar: today's routine, the routine list and the exercise library. */
 export function TrainingPage() {
   const data = useTrainingData();
+  const navigate = useNavigate();
+  const now = useNow(1000, !!data?.active);
   if (!data) return <Loading />;
-  const { routines, custom } = data;
+  const { routines, custom, active } = data;
+  const start = async (routineId: string | null) => {
+    await trainingRepo.startWorkout(routineId);
+    navigate('/entreno/en-curso');
+  };
+  const startButton = (routineId: string) => !active && <button type="button" className="btn-small" onClick={() => start(routineId)}>Empezar</button>;
   const todays = routinesForDay(routines, todayIso());
   const ownCount = custom.filter((e) => !e.archived).length;
 
@@ -20,15 +30,25 @@ export function TrainingPage() {
     <div className="screen">
       <TrainingHeader action={<Link to="/entreno/rutina/nueva" className="btn-small">Nueva rutina</Link>} />
 
+      {active ? (
+        <Link to="/entreno/en-curso" className="live-banner">
+          <span className="tx-text"><span className="tx-title">Entreno en curso · {active.name}</span><span className="tx-sub">{formatDuration(workoutSeconds(active, now))}</span></span>
+          <span className="btn-small">Continuar</span>
+        </Link>
+      ) : (
+        <button type="button" className="btn btn-secondary" onClick={() => start(null)}>Empezar entreno vacío</button>
+      )}
+
       {todays.length > 0 && (
         <section className="panel" aria-label="Hoy toca">
           <div className="panel-head"><h2>Hoy toca</h2></div>
           <ul className="plain-list">
             {todays.map((r) => (
               <li key={r.id}>
-                <Link to={`/entreno/rutina/${r.id}`} className="plain-row">
-                  <span className="tx-text"><span className="tx-title">{r.name}</span><span className="tx-sub">{describeRoutine(r)}</span></span>
-                </Link>
+                <div className="routine-row">
+                  <Link to={`/entreno/rutina/${r.id}`} className="routine-main"><span className="tx-title">{r.name}</span><span className="tx-sub">{describeRoutine(r)}</span></Link>
+                  {startButton(r.id)}
+                </div>
               </li>
             ))}
           </ul>
@@ -47,6 +67,7 @@ export function TrainingPage() {
                   <span className="tx-title">{r.name}</span>
                   <span className="tx-sub">{describeDays(r.days)} · {describeRoutine(r)}</span>
                 </Link>
+                {startButton(r.id)}
                 <div className="reorder">
                   <button type="button" className="icon-btn" disabled={i === 0} onClick={() => reorder(i, -1)} aria-label={`Subir ${r.name}`}>↑</button>
                   <button type="button" className="icon-btn" disabled={i === routines.length - 1} onClick={() => reorder(i, 1)} aria-label={`Bajar ${r.name}`}>↓</button>

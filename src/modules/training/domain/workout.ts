@@ -114,3 +114,50 @@ export function describeRoutine(r: Pick<Routine, 'exercises'>): string {
   const ex = r.exercises.length;
   return `${ex} ${ex === 1 ? 'ejercicio' : 'ejercicios'} · ${sets} ${sets === 1 ? 'serie' : 'series'}`;
 }
+
+/* ---------- Live workout edits (pure; the page saves the result as the draft) ---------- */
+
+const mapExercise = (w: Workout, exId: string, fn: (e: WorkoutExercise) => WorkoutExercise): Workout => ({
+  ...w,
+  exercises: w.exercises.map((e) => (e.id === exId ? fn(e) : e)),
+});
+
+export function patchSet(w: Workout, exId: string, setId: string, patch: Partial<WorkoutSet>): Workout {
+  return mapExercise(w, exId, (e) => ({ ...e, sets: e.sets.map((s) => (s.id === setId ? { ...s, ...patch } : s)) }));
+}
+
+export function addSetTo(w: Workout, exId: string, newId: NewId): Workout {
+  return mapExercise(w, exId, (e) => ({ ...e, sets: [...e.sets, nextSet(e, newId)] }));
+}
+
+export function removeSet(w: Workout, exId: string, setId: string): Workout {
+  return mapExercise(w, exId, (e) => ({ ...e, sets: e.sets.filter((s) => s.id !== setId) }));
+}
+
+export function patchExercise(w: Workout, exId: string, patch: Partial<Pick<WorkoutExercise, 'restSec' | 'note'>>): Workout {
+  return mapExercise(w, exId, (e) => ({ ...e, ...patch }));
+}
+
+/** Adds exercises at the end, each with one empty set. */
+export function addExercises(w: Workout, exerciseIds: string[], newId: NewId, restSec: number = DEFAULT_REST_SEC): Workout {
+  const added = exerciseIds.map((exerciseId): WorkoutExercise => ({
+    id: newId(), exerciseId, restSec, note: '', sets: [{ id: newId(), kind: 'normal', ...emptyValues(), done: false }],
+  }));
+  return { ...w, exercises: [...w.exercises, ...added] };
+}
+
+export function removeExercise(w: Workout, exId: string): Workout {
+  return { ...w, exercises: w.exercises.filter((e) => e.id !== exId) };
+}
+
+export function moveExercise(w: Workout, index: number, delta: -1 | 1): Workout {
+  return { ...w, exercises: move(w.exercises, index, delta) };
+}
+
+/** Counts for the live header and the finish screen. */
+export function setCounts(w: Workout): { done: number; pending: number } {
+  let done = 0;
+  let pending = 0;
+  for (const e of w.exercises) for (const s of e.sets) if (s.done) done += 1; else pending += 1;
+  return { done, pending };
+}

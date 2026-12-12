@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { LIBRARY, searchExercises } from '../../src/modules/training/domain/catalog';
+import { describeRecord } from '../../src/modules/training/domain/describe';
+import { describeSet, isSetComplete, setNumbers } from '../../src/modules/training/domain/sets';
 import {
-  duplicateRoutine, finishWorkout, hasDoneSets, move, nextSet, routineFromWorkout, routinesForDay, startWorkout,
+  addExercises, addSetTo, duplicateRoutine, finishWorkout, hasDoneSets, move, moveExercise, nextSet, patchExercise, patchSet,
+  removeExercise, removeSet, routineFromWorkout, routinesForDay, setCounts, startWorkout,
 } from '../../src/modules/training/domain/workout';
 import { exercise, routine, set, workout } from './factories';
 
@@ -107,5 +110,59 @@ describe('routines', () => {
     const same = ['a', 'b'];
     expect(move(same, 0, -1)).toBe(same);
     expect(move(same, 1, 1)).toBe(same);
+  });
+});
+
+describe('live edits', () => {
+  const base = () => workout('2026-12-14', [exercise('a', [set(60, 8, { done: false })]), exercise('b', [])], { status: 'active', endedAt: null });
+
+  it('patches, adds and removes sets without touching other exercises', () => {
+    let w = base();
+    const [a, b] = w.exercises;
+    w = patchSet(w, a.id, a.sets[0].id, { done: true, reps: 9 });
+    expect(w.exercises[0].sets[0]).toMatchObject({ done: true, reps: 9, weightG: 60000 });
+    w = addSetTo(w, a.id, newId);
+    expect(w.exercises[0].sets[1]).toMatchObject({ weightG: 60000, reps: 9, done: false });
+    w = removeSet(w, a.id, a.sets[0].id);
+    expect(w.exercises[0].sets).toHaveLength(1);
+    expect(w.exercises[1]).toBe(b);
+    expect(setCounts(w)).toEqual({ done: 0, pending: 1 });
+  });
+
+  it('adds, moves and removes exercises', () => {
+    let w = addExercises(base(), ['c'], newId, 60);
+    expect(w.exercises.map((e) => e.exerciseId)).toEqual(['a', 'b', 'c']);
+    expect(w.exercises[2]).toMatchObject({ restSec: 60, sets: [{ kind: 'normal', weightG: null, done: false }] });
+    w = moveExercise(w, 2, -1);
+    expect(w.exercises.map((e) => e.exerciseId)).toEqual(['a', 'c', 'b']);
+    w = patchExercise(w, w.exercises[0].id, { restSec: 180 });
+    expect(w.exercises[0].restSec).toBe(180);
+    w = removeExercise(w, w.exercises[1].id);
+    expect(w.exercises.map((e) => e.exerciseId)).toEqual(['a', 'b']);
+  });
+});
+
+describe('record text', () => {
+  it('describes each record kind', () => {
+    expect(describeRecord({ exerciseId: 'x', kind: 'weight', value: 82500, previous: 80000 })).toBe('Peso máximo: 82,5 kg (antes 80)');
+    expect(describeRecord({ exerciseId: 'x', kind: 'repsAtWeight', value: 9, previous: 8, weightG: 70000 })).toBe('9 reps con 70 kg (antes 8)');
+    expect(describeRecord({ exerciseId: 'x', kind: 'seconds', value: 75, previous: 60 })).toBe('Más tiempo: 1:15 (antes 1:00)');
+  });
+});
+
+describe('set helpers', () => {
+  it('numbers sets, describes them and checks completeness', () => {
+    expect(setNumbers([{ kind: 'normal' }, { kind: 'drop' }, { kind: 'normal' }, { kind: 'drop' }])).toEqual([1, 1, 2, 2]);
+    expect(describeSet('weightReps', { weightG: 60000, reps: 8, seconds: null, meters: null })).toBe('60 × 8');
+    expect(describeSet('distanceTime', { weightG: null, reps: null, seconds: 1500, meters: 5200 })).toBe('5,2 km · 25:00');
+    expect(isSetComplete('weightReps', { weightG: 0, reps: 10, seconds: null, meters: null })).toBe(true);
+    expect(isSetComplete('weightReps', { weightG: 60000, reps: null, seconds: null, meters: null })).toBe(false);
+    expect(isSetComplete('time', { weightG: null, reps: null, seconds: 0, meters: null })).toBe(false);
+  });
+});
+
+describe('estimated 1RM text', () => {
+  it('rounds to 0,1 kg', () => {
+    expect(describeRecord({ exerciseId: 'x', kind: 'oneRm', value: 82_333, previous: 76_000 })).toBe('1RM estimado: 82,3 kg (antes 76)');
   });
 });
