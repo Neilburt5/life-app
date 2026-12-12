@@ -28,3 +28,9 @@ Each decision records what and why. Never delete one; supersede it with a new en
 - **T6 Icons are rasterized by `scripts/make-icons.mjs`** (Node only, no dependencies) from the same geometry as `public/icon.svg`. *Why:* no image tooling on the dev machine and no extra dependency for six PNGs.
 - **T7 Tests are type-checked** (`tsconfig.app.json` includes `tests`) and `strict` is on explicitly.
 - **T8 `.gitattributes` forces LF.** *Why:* development happens on Windows; CI and diffs stay clean.
+- **T9 Finance tables are prefixed** (`financeAccounts`, `financeTransactions`, `financeSubscriptions`, `financeInvestments`, `financeMerchantRules`), Dexie v2, same indexes as finance-tracker v2. *Why:* Entreno and Inversiones will also have "transactions"-like and "accounts"-like data.
+- **T10 Module-local repositories** live in `src/modules/<module>/data/`; `src/data` holds only the shared database, the backup machinery and the module registry. *Why:* each module stays self-contained, as it was in finance-tracker.
+- **T11 No default account at startup** (finance-tracker created "Cuenta corriente" on launch). Finanzas with no accounts shows "Importar copia de Mis Finanzas" or "Empezar desde cero"; forms redirect there. *Why:* importing the old backup must not leave an extra empty account behind.
+- **T12 Old Mis Finanzas backups** are read by the original validator (`legacyBackup.ts`, schemaVersion 1 and 2) and merged with the original additive logic (merchant rules added silently, local choices kept). The same row validators check the finance tables in the life-app backup. Backup schemaVersion is now 2.
+- **T13 Backup nudge moved to Hoy only**; the finance summary no longer shows its own. The Excel sheets for Finanzas are unchanged (MOVIMIENTOS, CUENTAS, SUSCRIPCIONES, INVERSIONES).
+- **T14 Persistent storage** is requested again after a successful backup; the footer explains that iOS often declines it and the backup is the protection.

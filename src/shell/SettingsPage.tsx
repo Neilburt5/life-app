@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { exportTables, importTables } from '../data/backupStore';
 import { countRows, parseBackup } from '../data/backupFormat';
 import { db } from '../data/db';
@@ -8,7 +9,9 @@ import { allTableSpecs, MODULES } from '../data/modules';
 import { backupFilename, buildBackupBlob } from '../services/backupFile';
 import { buildSheets, buildWorkbookBlob, EXPORT_FILENAME } from '../services/excelExport';
 import { shareFile } from '../services/shareFile';
-import { isStoragePersisted } from '../services/storagePersistence';
+import { isStoragePersisted, requestPersistentStorage } from '../services/storagePersistence';
+import { repo as financeRepo } from '../modules/finance/data/repository';
+import { parseFinanceTrackerBackup } from '../modules/finance/domain/legacyBackup';
 import { PageHeader } from '../shared/ui';
 
 const outcomeText = { shared: 'Listo.', downloaded: 'Descargado.', cancelled: 'Cancelado.' } as const;
@@ -18,6 +21,7 @@ export function SettingsPage() {
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const lastBackup = useLastBackup();
   const fileInput = useRef<HTMLInputElement>(null);
+  const legacyInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     void isStoragePersisted().then(setPersisted);
@@ -34,6 +38,8 @@ export function SettingsPage() {
         return;
       }
       await markBackupDone();
+      // Safari is likelier to grant persistent storage after the user acts on their data.
+      if (!persisted) setPersisted(await requestPersistentStorage());
       setMessage(`Copia guardada (${countRows(tables)} registros). Guárdala en Archivos o iCloud Drive.`);
     } catch {
       setMessage('No se pudo crear la copia. Tus datos siguen intactos.');
@@ -61,6 +67,20 @@ export function SettingsPage() {
       setMessage(`Restaurado: ${added} registros añadidos${skipped ? `, ${skipped} ya estaban` : ''}.`);
     } catch {
       setMessage('No se pudo restaurar la copia. No se ha cambiado nada.');
+    }
+  };
+
+  const importLegacy = async (file: File) => {
+    try {
+      const parsed = parseFinanceTrackerBackup(await file.text());
+      if (!parsed.ok) {
+        setMessage(parsed.error);
+        return;
+      }
+      const { added, skipped } = await financeRepo.importFinanceTrackerBackup(parsed.data);
+      setMessage(`Mis Finanzas importada: ${added} registros añadidos${skipped ? `, ${skipped} ya estaban` : ''}.`);
+    } catch {
+      setMessage('No se pudo importar la copia. No se ha cambiado nada.');
     }
   };
 
@@ -97,6 +117,24 @@ export function SettingsPage() {
       </section>
 
       <section className="panel stack">
+        <h2>Finanzas</h2>
+        <p className="muted">Trae todo lo que tenías en la app Mis Finanzas: cuentas, movimientos, suscripciones, inversiones y reglas de comercios. Exporta antes una copia desde Mis Finanzas.</p>
+        <button type="button" className="btn btn-secondary" onClick={() => legacyInput.current?.click()}>Importar copia de Mis Finanzas</button>
+        <input
+          ref={legacyInput}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) void importLegacy(file);
+            e.target.value = '';
+          }}
+        />
+        <Link to="/finanzas/apple-pay" className="btn btn-secondary">Importar pagos de Apple Pay</Link>
+      </section>
+
+      <section className="panel stack">
         <h2>Avisos</h2>
         <p className="muted">Los recordatorios de tus hábitos llegarán como notificaciones en la Fase 5.</p>
         <button type="button" className="btn btn-secondary" disabled>Activar avisos</button>
@@ -107,7 +145,7 @@ export function SettingsPage() {
       <section className="stack">
         <p className="build">Versión {new Date(__BUILD_TIME__).toLocaleString('es-ES')}</p>
         {persisted !== null && (
-          <p className="build">{persisted ? 'Almacenamiento protegido' : 'Almacenamiento sin proteger: guarda copias a menudo'}</p>
+          <p className="build">{persisted ? 'Almacenamiento protegido' : 'iOS no ha marcado los datos como protegidos. Es normal: tu copia de seguridad es la protección.'}</p>
         )}
       </section>
     </div>

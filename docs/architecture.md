@@ -6,7 +6,7 @@ UI          src/modules/<module>/pages, components      src/shell (tab bar, Más
 Hooks       src/modules/<module>/hooks, src/data/hooks.ts (live Dexie queries via dexie-react-hooks)
    ↓
 Domain      src/modules/<module>/domain, src/shared (pure TS, tested)
-Data        src/data (db.ts: the single Dexie DB; backupFormat.ts pure; backupStore.ts Dexie; modules.ts registry)
+Data        src/modules/<module>/data (repositories), src/data (db.ts: the single Dexie DB; backupFormat.ts pure; backupStore.ts Dexie; modules.ts registry)
 Services    src/services (backup file, Excel, share sheet, storage persistence)
 ```
 
@@ -26,6 +26,8 @@ Services    src/services (backup file, Excel, share sheet, storage persistence)
 
 `/` Hoy · `/habitos` · `/entreno` · `/finanzas` · `/mas` → `/chino`, `/ajustes` (Inversiones: "Próximamente").
 
+Finanzas: `/finanzas` (Resumen), `/finanzas/movimientos`, `/finanzas/suscripciones`, `/finanzas/patrimonio`, forms under `/finanzas/{nuevo,movimiento/:id,suscripcion/…,cuenta/…,inversion/…}`, `/finanzas/apple-pay`.
+
 ## Cross-module backup and Excel
 
 Each module registers a `ModuleData` in `src/data/modules.ts`: its `TableSpec`s (table, primary key, validator) and its Excel sheets.
@@ -43,3 +45,16 @@ Each module registers a `ModuleData` in `src/data/modules.ts`: its `TableSpec`s 
 Each `version(n)` is listed here with what it added.
 
 - **v1 (Phase 0):** `meta` (key → value; device-local settings such as `lastBackup`; not backed up).
+- **v2 (Phase 1):** Finanzas, from finance-tracker v2.
+
+```text
+financeAccounts       id, name, kind (checking|savings|cash|other), openingBalance, archived, createdAt
+financeTransactions   id, type (expense|income|transfer), amount (>0 cents), date, accountId, toAccountId,
+                      category (null for transfers), note, subscriptionId, importKey (Apple Pay), createdAt, updatedAt
+financeSubscriptions  id, name, amount, period (weekly|monthly|quarterly|yearly), nextCharge, billingDay,
+                      category, accountId, active, createdAt, updatedAt
+financeInvestments    id, name, kind, invested, value, valuedOn, note, createdAt, updatedAt
+financeMerchantRules  merchant (normalized), category, updatedAt
+```
+
+Finance domain decisions carried over from finance-tracker: derived balances, transfers are neither income nor expense, fixed categories, subscriptions never create movements by themselves ("Cobrado" / "Saltar"), investments valued by hand, accounts with movements are archived instead of deleted, Apple Pay import via a Shortcuts text file with the whole line as dedupe key.

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLastBackup, useRecordCount } from '../../../data/hooks';
 import { backupNudge } from '../../../shared/backupNudge';
 import { formatDayLong, todayIso } from '../../../shared/dates';
+import { TodayFinanceCard } from '../../finance/components/TodayFinanceCard';
 
 export function TodayPage() {
   const today = todayIso();
@@ -25,10 +26,10 @@ export function TodayPage() {
         </Link>
       )}
 
+      <TodayFinanceCard today={today} />
+
       <div className="empty">
-        <p>Tu día, de un vistazo. Aquí verás los hábitos que te tocan hoy, tu entreno, las tarjetas de chino por repasar y tu gasto del mes.</p>
-        <p>Cada bloque aparecerá cuando su módulo esté listo.</p>
-        <Link className="btn btn-secondary" to="/ajustes">Ver copia de seguridad y Excel</Link>
+        <p>Pronto verás aquí también los hábitos que te tocan hoy, tu entreno y las tarjetas de chino por repasar.</p>
       </div>
     </div>
   );

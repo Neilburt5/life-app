@@ -1,6 +1,14 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ChinesePage } from './modules/chinese/pages/ChinesePage';
-import { FinancePage } from './modules/finance/pages/FinancePage';
+import { AccountForm } from './modules/finance/pages/AccountForm';
+import { ApplePayImport } from './modules/finance/pages/ApplePayImport';
+import { FinanceHome } from './modules/finance/pages/FinanceHome';
+import { InvestmentForm } from './modules/finance/pages/InvestmentForm';
+import { Movements } from './modules/finance/pages/Movements';
+import { SubscriptionForm } from './modules/finance/pages/SubscriptionForm';
+import { Subscriptions } from './modules/finance/pages/Subscriptions';
+import { TransactionForm } from './modules/finance/pages/TransactionForm';
+import { Wealth } from './modules/finance/pages/Wealth';
 import { HabitsPage } from './modules/habits/pages/HabitsPage';
 import { TodayPage } from './modules/today/pages/TodayPage';
 import { TrainingPage } from './modules/training/pages/TrainingPage';
@@ -17,7 +25,19 @@ export default function App() {
           <Route path="/" element={<TodayPage />} />
           <Route path="/habitos" element={<HabitsPage />} />
           <Route path="/entreno" element={<TrainingPage />} />
-          <Route path="/finanzas" element={<FinancePage />} />
+          <Route path="/finanzas" element={<FinanceHome />} />
+          <Route path="/finanzas/movimientos" element={<Movements />} />
+          <Route path="/finanzas/nuevo" element={<TransactionForm />} />
+          <Route path="/finanzas/movimiento/:id" element={<TransactionForm />} />
+          <Route path="/finanzas/suscripciones" element={<Subscriptions />} />
+          <Route path="/finanzas/suscripcion/nueva" element={<SubscriptionForm />} />
+          <Route path="/finanzas/suscripcion/:id" element={<SubscriptionForm />} />
+          <Route path="/finanzas/patrimonio" element={<Wealth />} />
+          <Route path="/finanzas/cuenta/nueva" element={<AccountForm />} />
+          <Route path="/finanzas/cuenta/:id" element={<AccountForm />} />
+          <Route path="/finanzas/inversion/nueva" element={<InvestmentForm />} />
+          <Route path="/finanzas/inversion/:id" element={<InvestmentForm />} />
+          <Route path="/finanzas/apple-pay" element={<ApplePayImport />} />
           <Route path="/mas" element={<MorePage />} />
           <Route path="/chino" element={<ChinesePage />} />
           <Route path="/ajustes" element={<SettingsPage />} />

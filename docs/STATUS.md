@@ -2,8 +2,8 @@
 
 | Phase | Content | State |
 |---|---|---|
-| 0 | Repo, PWA, deploy, module structure, tab bar, empty Hoy, Ajustes with global backup and Excel | Done, waiting for iPhone check |
-| 1 | Finanzas migrated + import of the old Mis Finanzas backup | Not started |
+| 0 | Repo, PWA, deploy, module structure, tab bar, empty Hoy, Ajustes with global backup and Excel | Done |
+| 1 | Finanzas migrated + import of the old Mis Finanzas backup | Done, waiting for iPhone check |
 | 2 | Hábitos (no push) | Not started |
 | 3 | Entreno, comidas, progreso | Not started |
 | 4 | Chino with Anki import | Not started |
@@ -21,3 +21,12 @@ Live: https://neilburt5.github.io/life-app/
 - [x] Global JSON backup (module registry, additive restore) and Excel export (INFO + module sheets)
 - [x] Backup reminder on Hoy (≥10 records, never or >30 days)
 - [x] 21 tests
+
+## Phase 1 — done (2026-12-12)
+- [x] finance-tracker code moved to `src/modules/finance` (domain, repository, hooks, components, pages) without behaviour changes
+- [x] Dexie v2 with prefixed finance tables; finance in the global backup (schemaVersion 2) and Excel
+- [x] Finanzas tab: Resumen · Movimientos · Suscripciones · Patrimonio switcher and floating "+"
+- [x] Ajustes → "Importar copia de Mis Finanzas" (finance-tracker schemaVersion 1 and 2, merchant rules included) and Apple Pay import
+- [x] Hoy: this month's spending and savings
+- [x] finance-tracker tests ported and adapted; 78 tests
+- [ ] Owner confirms the migration; then the old app can be retired
