@@ -7,7 +7,8 @@
 
 export const BACKUP_APP = 'life-app';
 /** Bump when a table or field is added, and keep reading older versions. */
-export const BACKUP_SCHEMA_VERSION = 1;
+/** v1: no tables. v2 (phase 1): finance tables. */
+export const BACKUP_SCHEMA_VERSION = 2;
 
 export interface TableSpec {
   /** Dexie table name; also the key in the backup file. */

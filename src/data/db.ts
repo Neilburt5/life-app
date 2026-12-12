@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie';
+import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
 
 export const DB_NAME = 'life-app';
 
@@ -8,9 +9,14 @@ export interface MetaEntry {
   value: unknown;
 }
 
-/** The single database for every module. */
+/** The single database for every module. Module tables carry the module name as prefix. */
 export class LifeDatabase extends Dexie {
   meta!: Table<MetaEntry, string>;
+  financeAccounts!: Table<Account, string>;
+  financeTransactions!: Table<Transaction, string>;
+  financeSubscriptions!: Table<Subscription, string>;
+  financeInvestments!: Table<Investment, string>;
+  financeMerchantRules!: Table<MerchantRule, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -18,6 +24,14 @@ export class LifeDatabase extends Dexie {
     // Every new table or field must also be added to its module's backup tables and Excel sheets.
     this.version(1).stores({
       meta: 'key',
+    });
+    // v2 (phase 1): Finanzas, migrated from finance-tracker (its v2 indexes).
+    this.version(2).stores({
+      financeAccounts: 'id, kind',
+      financeTransactions: 'id, date, accountId, toAccountId, category, subscriptionId, importKey',
+      financeSubscriptions: 'id, nextCharge',
+      financeInvestments: 'id',
+      financeMerchantRules: 'merchant',
     });
   }
 }
