@@ -3,8 +3,8 @@
 | Phase | Content | State |
 |---|---|---|
 | 0 | Repo, PWA, deploy, module structure, tab bar, empty Hoy, Ajustes with global backup and Excel | Done |
-| 1 | Finanzas migrated + import of the old Mis Finanzas backup | Done, waiting for iPhone check |
-| 2 | Hábitos (no push) | Not started |
+| 1 | Finanzas migrated + import of the old Mis Finanzas backup | Done (confirmed on iPhone) |
+| 2 | Hábitos (no push) | Planning |
 | 3 | Entreno, comidas, progreso | Not started |
 | 4 | Chino with Anki import | Not started |
 | 5 | Push reminders (Cloudflare Worker) | Not started |
@@ -29,4 +29,4 @@ Live: https://neilburt5.github.io/life-app/
 - [x] Ajustes → "Importar copia de Mis Finanzas" (finance-tracker schemaVersion 1 and 2, merchant rules included) and Apple Pay import
 - [x] Hoy: this month's spending and savings
 - [x] finance-tracker tests ported and adapted; 78 tests
-- [ ] Owner confirms the migration; then the old app can be retired
+- [x] Owner confirmed the migration on the iPhone (2026-12-12); the old app may be retired
