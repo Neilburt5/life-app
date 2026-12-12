@@ -1,0 +1,99 @@
+import { toIsoDay, weekdayOf, type IsoDay } from '../../../shared/dates';
+import type { Routine, RoutineExercise, RoutineSet, SetValues, Workout, WorkoutExercise, WorkoutSet } from './types';
+
+export type NewId = () => string;
+
+export const DEFAULT_REST_SEC = 90;
+
+export const emptyValues = (): SetValues => ({ weightG: null, reps: null, seconds: null, meters: null });
+
+const pickValues = (s: SetValues): SetValues => ({ weightG: s.weightG, reps: s.reps, seconds: s.seconds, meters: s.meters });
+
+/** Routines planned for `day`, in list order. */
+export function routinesForDay(routines: Routine[], day: IsoDay): Routine[] {
+  const wd = weekdayOf(day);
+  return routines.filter((r) => r.days.includes(wd)).sort((a, b) => a.position - b.position);
+}
+
+/** A live workout from a routine (its sets as targets, not done) or empty. */
+export function startWorkout(routine: Routine | null, now: Date, newId: NewId): Workout {
+  const iso = now.toISOString();
+  return {
+    id: newId(),
+    status: 'active',
+    name: routine?.name ?? 'Entreno',
+    routineId: routine?.id ?? null,
+    day: toIsoDay(now),
+    startedAt: iso,
+    endedAt: null,
+    note: '',
+    exercises: (routine?.exercises ?? []).map((re) => ({
+      id: newId(),
+      exerciseId: re.exerciseId,
+      restSec: re.restSec,
+      note: '',
+      sets: re.sets.map((s) => ({ id: newId(), kind: s.kind, ...pickValues(s), done: false })),
+    })),
+    createdAt: iso,
+    updatedAt: iso,
+  };
+}
+
+/** A new set for an exercise: copies the previous set's values so the next one is one tap away. */
+export function nextSet(exercise: WorkoutExercise, newId: NewId, kind: WorkoutSet['kind'] = 'normal'): WorkoutSet {
+  const last = exercise.sets[exercise.sets.length - 1];
+  return { id: newId(), kind, ...(last ? pickValues(last) : emptyValues()), done: false };
+}
+
+/** Keeps only done sets and exercises that have any; sets the end time. */
+export function finishWorkout(workout: Workout, now: Date): Workout {
+  const iso = now.toISOString();
+  return {
+    ...workout,
+    status: 'done',
+    endedAt: iso,
+    updatedAt: iso,
+    exercises: workout.exercises
+      .map((e) => ({ ...e, sets: e.sets.filter((s) => s.done) }))
+      .filter((e) => e.sets.length > 0),
+  };
+}
+
+/** Whether a finished workout has anything worth keeping. */
+export const hasDoneSets = (workout: Workout): boolean => workout.exercises.some((e) => e.sets.some((s) => s.done));
+
+/** The routine updated with what was done: exercises, order, sets and rest from the workout. */
+export function routineFromWorkout(routine: Routine, workout: Workout, now: Date): Routine {
+  const exercises: RoutineExercise[] = workout.exercises
+    .filter((e) => e.sets.some((s) => s.done))
+    .map((e) => ({
+      id: e.id,
+      exerciseId: e.exerciseId,
+      restSec: e.restSec,
+      sets: e.sets.filter((s) => s.done).map((s): RoutineSet => ({ kind: s.kind, ...pickValues(s) })),
+    }));
+  return { ...routine, exercises, updatedAt: now.toISOString() };
+}
+
+/** A copy of a routine with a new name, placed last. */
+export function duplicateRoutine(routine: Routine, position: number, now: Date, newId: NewId): Routine {
+  const iso = now.toISOString();
+  return {
+    ...routine,
+    id: newId(),
+    name: `${routine.name} (copia)`,
+    position,
+    exercises: routine.exercises.map((e) => ({ ...e, id: newId(), sets: e.sets.map((s) => ({ ...s })) })),
+    createdAt: iso,
+    updatedAt: iso,
+  };
+}
+
+/** Moves item `index` one place up (-1) or down (+1). Out-of-range moves return the same array. */
+export function move<T>(items: T[], index: number, delta: -1 | 1): T[] {
+  const to = index + delta;
+  if (index < 0 || index >= items.length || to < 0 || to >= items.length) return items;
+  const out = [...items];
+  [out[index], out[to]] = [out[to], out[index]];
+  return out;
+}

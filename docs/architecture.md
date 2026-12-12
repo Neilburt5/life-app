@@ -69,3 +69,16 @@ habits     id, name, icon (emoji), color, kind (check|count), target, unit, step
            startDate, archived, createdAt, updatedAt
 habitLogs  id ('habitId|YYYY-MM-DD'), habitId, day, value (day total), updatedAt     indexes: habitId, day
 ```
+- **v4 (Phase 3):** Entreno. Integers only: weight in grams, distance in metres, time in seconds.
+  The ~100 library exercises ship with the app (`training/domain/catalog.ts`, ids `lib-…`, stable forever);
+  `exercises` holds only own exercises.
+
+```text
+exercises    id, name, muscle, equipment, logType (weightReps|reps|time|distanceTime), archived, createdAt, updatedAt
+routines     id, name, days [1..7], position, createdAt, updatedAt,
+             exercises [{id, exerciseId, restSec, sets [{kind (normal|drop), weightG, reps, seconds, meters}]}]
+workouts     id, status (active|done), name, routineId, day, startedAt, endedAt, note, createdAt, updatedAt,
+             exercises [{id, exerciseId, restSec, note, sets [{id, kind, weightG, reps, seconds, meters, done}]}]
+                                                                         indexes: status, day, routineId
+bodyWeights  day (key), grams, updatedAt
+```

@@ -1,10 +1,9 @@
-import type { IsoDay } from '../../../shared/dates';
+import type { IsoDay, Weekday } from '../../../shared/dates';
+
+export type { Weekday };
 
 /** 'check': done / not done. 'count': add up to a target (e.g. 8 glasses of water). */
 export type HabitKind = 'check' | 'count';
-
-/** ISO weekday: 1 = Monday … 7 = Sunday. */
-export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export type Frequency =
   | { type: 'daily' }

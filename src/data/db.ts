@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
 import type { Habit, HabitLog } from '../modules/habits/domain/types';
+import type { BodyWeight, CustomExercise, Routine, Workout } from '../modules/training/domain/types';
 
 export const DB_NAME = 'life-app';
 
@@ -20,6 +21,10 @@ export class LifeDatabase extends Dexie {
   financeMerchantRules!: Table<MerchantRule, string>;
   habits!: Table<Habit, string>;
   habitLogs!: Table<HabitLog, string>;
+  exercises!: Table<CustomExercise, string>;
+  routines!: Table<Routine, string>;
+  workouts!: Table<Workout, string>;
+  bodyWeights!: Table<BodyWeight, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -40,6 +45,13 @@ export class LifeDatabase extends Dexie {
     this.version(3).stores({
       habits: 'id',
       habitLogs: 'id, habitId, day',
+    });
+    // v4 (phase 3): Entreno. `exercises` holds only own exercises (the library ships with the app).
+    this.version(4).stores({
+      exercises: 'id',
+      routines: 'id',
+      workouts: 'id, status, day, routineId',
+      bodyWeights: 'day',
     });
   }
 }

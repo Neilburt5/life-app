@@ -4,8 +4,8 @@
 |---|---|---|
 | 0 | Repo, PWA, deploy, module structure, tab bar, empty Hoy, Ajustes with global backup and Excel | Done |
 | 1 | Finanzas migrated + import of the old Mis Finanzas backup | Done (confirmed on iPhone) |
-| 2 | Hábitos (no push) | Done, waiting for iPhone check |
-| 3 | Entreno, comidas, progreso | Not started |
+| 2 | Hábitos (no push) | Done (confirmed on iPhone) |
+| 3 | Entreno, comidas, progreso | In progress |
 | 4 | Chino with Anki import | Not started |
 | 5 | Push reminders (Cloudflare Worker) | Not started |
 | 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Not started |
@@ -39,3 +39,15 @@ Live: https://neilburt5.github.io/life-app/
 - [x] Detail: current/best streak, 30-day %, 4-month calendar, edit any past day
 - [x] Hoy: every habit due today, done and pending, markable
 - [x] 112 tests
+- [x] Owner confirmed on the iPhone (2026-12-13)
+
+## Phase 3 — in progress
+Owner choices: routines with weekdays (Hoy proposes them), normal + drop sets, rest timer with beep.
+- [x] Step 1: Dexie v4 (exercises, routines, workouts, bodyWeights) in the backup (schemaVersion 4); library of ~100 exercises; units, Epley, volume, records, last time, progress, 7-day average, live-workout operations; tests
+- [ ] Step 2: library and routines UI
+- [ ] Step 3: live workout
+- [ ] Step 4: history
+- [ ] Step 5: progress charts and body weight
+- [ ] Step 6: progress photos
+- [ ] Step 7: meals
+- [ ] Step 8: backup with photos (size warning, without photos), Excel sheets, Hoy card

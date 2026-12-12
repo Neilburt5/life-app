@@ -40,3 +40,11 @@ Each decision records what and why. Never delete one; supersede it with a new en
 - **T18 One row per habit and day** (`habitLogs`, id `habitId|day`) with the day's total; 0 deletes the row. Undo = tap the check again / "−" one step. Past days are edited by selecting them in the detail calendar.
 - **T19 Completion % over the last 30 days**: done / planned days; "X per week": done / (times × days ÷ 7), capped at 100 %. A pending today is left out so it never lowers the figure.
 - **T20 Tests run with `TZ=Europe/Madrid`** (vitest `env`), with DST cases for 29 Mar and 25 Oct 2026.
+- **T21 Training units are integers** (grams, metres, seconds), like money in cents; the UI shows kg and km with decimal commas. *Why:* exact sums for volume, no float drift.
+- **T22 The exercise library is code, not data.** ~100 exercises in `catalog.ts` with stable `lib-…` ids; only own exercises are stored (and backed up). An own exercise that is in use is archived instead of deleted. *Why:* the library can grow with app updates without migrations.
+- **T23 Sets are 'normal' or 'drop'** (owner's choice). Both count for volume and records.
+- **T24 Routines have weekdays** (owner's choice); Hoy proposes the routines planned for today, else shows the last workout.
+- **T25 The live workout is a `workouts` row with status 'active'**, saved on every change. Finishing keeps only done sets; with nothing done it is discarded. "Last time" and records ignore the draft. If a restore brings a second draft, the newest one is shown.
+- **T26 Records** compare a workout with every earlier finished workout: heaviest weight, best Epley 1RM (`w × (1 + reps/30)`, 1 rep = w) and more reps at a weight already lifted; reps / time / distance for the other log types. An exercise done for the first time sets no records.
+- **T27 Body weight: one entry per day** (`day` is the key; a second entry the same day replaces it). The 7-day average uses the entries in the 7 calendar days ending on each entry.
+- **T28 No vibration on iPhone:** Safari does not support `navigator.vibrate`. The rest timer ends with an on-screen alert and a short beep (Web Audio; silent if the phone is muted). With the app closed or the screen locked it cannot alert; the timer is computed from timestamps and is right when the app is opened again.

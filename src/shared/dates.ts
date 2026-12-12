@@ -1,6 +1,18 @@
 /** A local calendar day, 'YYYY-MM-DD'. */
 export type IsoDay = string;
 
+/** ISO weekday: 1 = Monday … 7 = Sunday. */
+export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+export function weekdayOf(day: IsoDay): Weekday {
+  const js = parseIsoDay(day).getDay();
+  return (js === 0 ? 7 : js) as Weekday;
+}
+
+/** Monday of the week that contains `day`. */
+export function weekStart(day: IsoDay): IsoDay {
+  return addDays(day, 1 - weekdayOf(day));
+}
 
 /** Today as a local calendar day. */
 export function todayIso(now: Date = new Date()): IsoDay {

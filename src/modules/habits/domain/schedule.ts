@@ -1,16 +1,7 @@
-import { addDays, parseIsoDay, type IsoDay } from '../../../shared/dates';
-import type { ClockTime, DayValues, Habit, HabitLog, Weekday } from './types';
+import { addDays, weekdayOf, weekStart, type IsoDay } from '../../../shared/dates';
+import type { ClockTime, DayValues, Habit, HabitLog } from './types';
 
-/** 1 = Monday … 7 = Sunday. */
-export function weekdayOf(day: IsoDay): Weekday {
-  const js = parseIsoDay(day).getDay();
-  return (js === 0 ? 7 : js) as Weekday;
-}
-
-/** Monday of the week that contains `day`. */
-export function weekStart(day: IsoDay): IsoDay {
-  return addDays(day, 1 - weekdayOf(day));
-}
+export { weekdayOf, weekStart };
 
 export function isDone(habit: Pick<Habit, 'target'>, value: number): boolean {
   return value >= habit.target;
