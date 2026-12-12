@@ -1,0 +1,69 @@
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { formatDayLong, todayIso } from '../../../shared/dates';
+import { Loading, PageHeader } from '../../../shared/ui';
+import { HabitCalendar } from '../components/HabitCalendar';
+import { HabitControl } from '../components/HabitControl';
+import { HabitIcon } from '../components/HabitIcon';
+import { daysLabel, describeFrequency, describeProgress, describeReminder } from '../domain/describe';
+import { expectedTime } from '../domain/schedule';
+import { completionRate, streaks } from '../domain/stats';
+import { useHabitsData } from '../hooks/useHabitsData';
+
+export function HabitDetail() {
+  const { id } = useParams();
+  const data = useHabitsData();
+  const today = todayIso();
+  const [selected, setSelected] = useState(today);
+  if (!data) return <Loading />;
+  const habit = data.habits.find((h) => h.id === id);
+  if (!habit) return <div className="screen"><PageHeader title="Hábito" back /><p className="muted">Este hábito ya no existe.</p></div>;
+
+  const values = data.valuesOf(habit.id);
+  const s = streaks(habit, values, today);
+  const rate = completionRate(habit, values, today);
+  const time = expectedTime(habit);
+  const selectedValue = values.get(selected) ?? 0;
+
+  return (
+    <div className="screen">
+      <PageHeader title={habit.name} back action={<Link to={`/habitos/${habit.id}/editar`} className="btn-small">Editar</Link>} />
+
+      <div className="habit-summary">
+        <HabitIcon icon={habit.icon} color={habit.color} />
+        <p className="muted">
+          {describeFrequency(habit.frequency)} · {time ?? 'Cuando quieras'}
+          {habit.kind === 'count' && ` · ${habit.target} ${habit.unit}`.trimEnd()}
+          {habit.archived && ' · Archivado'}
+        </p>
+      </div>
+
+      <dl className="strip">
+        <div><dt>Racha actual</dt><dd className="money">{daysLabel(s.current)}</dd></div>
+        <div><dt>Mejor racha</dt><dd className="money">{daysLabel(s.best)}</dd></div>
+        <div><dt>Últimos 30 días</dt><dd className="money">{rate === null ? '—' : `${Math.round(rate * 100)} %`}</dd></div>
+      </dl>
+
+      <section className="panel day-editor" aria-label="Día elegido">
+        <div>
+          <span className="day-title">{selected === today ? 'Hoy' : formatDayLong(selected)}</span>
+          <span className="tx-sub">{describeProgress(habit, selectedValue)}</span>
+        </div>
+        <HabitControl habit={habit} day={selected} value={selectedValue} />
+      </section>
+      <p className="muted small">Toca un día del calendario para marcarlo o corregirlo.</p>
+
+      <HabitCalendar habit={habit} values={values} today={today} selected={selected} onSelect={setSelected} />
+
+      {habit.reminders.length > 0 && (
+        <section className="panel">
+          <div className="panel-head"><h2>Recordatorios</h2></div>
+          <ul className="plain-list">
+            {habit.reminders.map((r) => <li key={r.id} className="plain-row">{describeReminder(r)}</li>)}
+          </ul>
+          <p className="muted small">Los avisos al móvil llegan en la Fase 5.</p>
+        </section>
+      )}
+    </div>
+  );
+}

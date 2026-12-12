@@ -9,6 +9,9 @@ import { SubscriptionForm } from './modules/finance/pages/SubscriptionForm';
 import { Subscriptions } from './modules/finance/pages/Subscriptions';
 import { TransactionForm } from './modules/finance/pages/TransactionForm';
 import { Wealth } from './modules/finance/pages/Wealth';
+import { ArchivedHabits } from './modules/habits/pages/ArchivedHabits';
+import { HabitDetail } from './modules/habits/pages/HabitDetail';
+import { HabitForm } from './modules/habits/pages/HabitForm';
 import { HabitsPage } from './modules/habits/pages/HabitsPage';
 import { TodayPage } from './modules/today/pages/TodayPage';
 import { TrainingPage } from './modules/training/pages/TrainingPage';
@@ -24,6 +27,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<TodayPage />} />
           <Route path="/habitos" element={<HabitsPage />} />
+          <Route path="/habitos/nuevo" element={<HabitForm />} />
+          <Route path="/habitos/archivados" element={<ArchivedHabits />} />
+          <Route path="/habitos/:id" element={<HabitDetail />} />
+          <Route path="/habitos/:id/editar" element={<HabitForm />} />
           <Route path="/entreno" element={<TrainingPage />} />
           <Route path="/finanzas" element={<FinanceHome />} />
           <Route path="/finanzas/movimientos" element={<Movements />} />

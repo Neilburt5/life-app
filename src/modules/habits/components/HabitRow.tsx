@@ -1,0 +1,35 @@
+import { Link } from 'react-router-dom';
+import type { IsoDay } from '../../../shared/dates';
+import { daysLabel, describeFrequency, describeProgress } from '../domain/describe';
+import { doneInWeek, expectedTime, isDone } from '../domain/schedule';
+import { streaks } from '../domain/stats';
+import type { DayValues, Habit } from '../domain/types';
+import { HabitControl } from './HabitControl';
+import { HabitIcon } from './HabitIcon';
+
+/** A habit on a day's list: icon, name, time and progress, and its one-tap control. */
+export function HabitRow({ habit, values, day, today, showControl = true }: { habit: Habit; values: DayValues; day: IsoDay; today: IsoDay; showControl?: boolean }) {
+  const value = values.get(day) ?? 0;
+  const time = expectedTime(habit);
+  const parts: string[] = [time ?? 'Cuando quieras'];
+  if (!showControl) parts.push(describeFrequency(habit.frequency));
+  else {
+    if (habit.kind === 'count') parts.push(describeProgress(habit, value));
+    if (habit.frequency.type === 'perWeek') parts.push(`${doneInWeek(habit, values, day)}/${habit.frequency.times} esta semana`);
+  }
+  const streak = streaks(habit, values, today).current;
+  if (streak > 0) parts.push(`racha ${daysLabel(streak)}`);
+
+  return (
+    <li className={`habit-row ${showControl && isDone(habit, value) ? 'is-done' : ''}`}>
+      <Link to={`/habitos/${habit.id}`} className="habit-main">
+        <HabitIcon icon={habit.icon} color={habit.color} />
+        <span className="tx-text">
+          <span className="tx-title">{habit.name}</span>
+          <span className="tx-sub">{parts.join(' · ')}</span>
+        </span>
+      </Link>
+      {showControl && <HabitControl habit={habit} day={day} value={value} />}
+    </li>
+  );
+}
