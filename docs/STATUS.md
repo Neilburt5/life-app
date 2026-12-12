@@ -49,5 +49,5 @@ Owner choices: routines with weekdays (Hoy proposes them), normal + drop sets, r
 - [x] Step 4: history by month with records count, workout detail (sets, records), edit (name, date, start time, minutes, exercises, sets), two-tap delete
 - [x] Step 5: Progreso: body weight (one per day, edit/delete, last / 7-day average / 30-day change, chart 3 m · 1 y · all) and per-exercise progress (bests, 1RM + heaviest weight chart, sessions); hand-made SVG chart with legend, end labels, tap crosshair and table view
 - [x] Step 6: progress photos (camera or library, resized to 1080 px JPEG 0.8, Blob in Dexie v5; date and note editable; compare two side by side); backup carries photos as data URLs (TableSpec toBackup/fromBackup), Excel leaves them out
-- [ ] Step 7: meals
+- [x] Step 7: Comidas: day switcher, meals by time (type guessed from the hour), text + optional photo, edit/delete
 - [ ] Step 8: backup with photos (size warning, without photos), Excel sheets, Hoy card

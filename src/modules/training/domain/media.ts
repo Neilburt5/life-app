@@ -70,3 +70,22 @@ export function validateMeal(d: Pick<Meal, 'day' | 'time' | 'text' | 'photo'>): 
   if (d.text.length > 1000) errors.push('La descripción es demasiado larga.');
   return errors;
 }
+
+/** The likely meal for a time of day: before 11:30 breakfast, before 17:00 lunch, from 20:00 dinner, else snack. */
+export function defaultMealType(clock: string): MealType {
+  if (clock < '11:30') return 'breakfast';
+  if (clock < '17:00') return 'lunch';
+  if (clock >= '20:00') return 'dinner';
+  return 'snack';
+}
+
+const TYPE_ORDER: Record<MealType, number> = { breakfast: 0, lunch: 1, snack: 2, dinner: 3 };
+
+/** Meals of a day: those with a time first, by time; then the ones without time, by meal type. */
+export function sortMeals<T extends Pick<Meal, 'time' | 'type' | 'createdAt'>>(meals: T[]): T[] {
+  return [...meals].sort((a, b) => {
+    if (a.time && b.time) return a.time.localeCompare(b.time) || a.createdAt.localeCompare(b.createdAt);
+    if (a.time !== b.time) return a.time ? -1 : 1;
+    return TYPE_ORDER[a.type] - TYPE_ORDER[b.type] || a.createdAt.localeCompare(b.createdAt);
+  });
+}

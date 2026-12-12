@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { formatMonth, shiftMonth } from './dates';
+import { addDays, formatDayLong, formatMonth, shiftMonth, type IsoDay } from './dates';
 
 export function PageHeader({ title, back, action }: { title: string; back?: boolean; action?: ReactNode }) {
   const navigate = useNavigate();
@@ -23,6 +23,18 @@ export function MonthSwitcher({ month, onChange }: { month: string; onChange: (m
       <button type="button" onClick={() => onChange(shiftMonth(month, -1))} aria-label="Mes anterior">‹</button>
       <span>{formatMonth(month)}</span>
       <button type="button" onClick={() => onChange(shiftMonth(month, 1))} aria-label="Mes siguiente">›</button>
+    </div>
+  );
+}
+
+/** ‹ day › ; never goes past `max` (usually today). */
+export function DaySwitcher({ day, onChange, max }: { day: IsoDay; onChange: (d: IsoDay) => void; max?: IsoDay }) {
+  const label = max && day === max ? 'Hoy' : formatDayLong(day);
+  return (
+    <div className="month-switcher day-switcher">
+      <button type="button" onClick={() => onChange(addDays(day, -1))} aria-label="Día anterior">‹</button>
+      <span>{label}</span>
+      <button type="button" disabled={!!max && day >= max} onClick={() => onChange(addDays(day, 1))} aria-label="Día siguiente">›</button>
     </div>
   );
 }

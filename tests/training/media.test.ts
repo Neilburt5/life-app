@@ -5,7 +5,7 @@ import { exportTables, importTables } from '../../src/data/backupStore';
 import { LifeDatabase } from '../../src/data/db';
 import { allTableSpecs } from '../../src/data/modules';
 import { createTrainingRepository } from '../../src/modules/training/data/repository';
-import { fitSize, validateMeal } from '../../src/modules/training/domain/media';
+import { defaultMealType, fitSize, sortMeals, validateMeal } from '../../src/modules/training/domain/media';
 import { base64Size, blobToDataUrl, dataUrlToBlob, isDataUrl } from '../../src/shared/blobCodec';
 
 const jpeg = (bytes: number[]) => new Blob([new Uint8Array(bytes)], { type: 'image/jpeg' });
@@ -83,5 +83,20 @@ describe('photos and meals in the backup', () => {
   it('rejects a photo row without a valid image', () => {
     const text = JSON.stringify({ app: 'life-app', schemaVersion: 5, exportedAt: 'x', tables: { progressPhotos: [{ id: 'p', day: '2026-12-14', blob: {}, width: 1, height: 1, note: '', createdAt: '', updatedAt: '' }] } });
     expect(parseBackup(text, allTableSpecs())).toMatchObject({ ok: false });
+  });
+});
+
+describe('meal helpers', () => {
+  it('guesses the meal from the time', () => {
+    expect(defaultMealType('08:15')).toBe('breakfast');
+    expect(defaultMealType('14:30')).toBe('lunch');
+    expect(defaultMealType('18:00')).toBe('snack');
+    expect(defaultMealType('21:45')).toBe('dinner');
+  });
+
+  it('orders by time, then the untimed ones by type', () => {
+    const m = (type: 'breakfast' | 'lunch' | 'dinner' | 'snack', time: string | null, createdAt = '1') => ({ type, time, createdAt });
+    expect(sortMeals([m('dinner', null), m('lunch', '14:00'), m('snack', null), m('breakfast', '08:00')]).map((x) => x.type))
+      .toEqual(['breakfast', 'lunch', 'snack', 'dinner']);
   });
 });

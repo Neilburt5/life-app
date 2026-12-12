@@ -7,6 +7,7 @@ const sections = [
   { to: '/entreno', label: 'Entrenar', end: true },
   { to: '/entreno/historial', label: 'Historial', end: true },
   { to: '/entreno/progreso', label: 'Progreso', end: true },
+  { to: '/entreno/comidas', label: 'Comidas', end: true },
 ];
 
 export function TrainingHeader({ action }: { action?: ReactNode }) {
@@ -14,7 +15,7 @@ export function TrainingHeader({ action }: { action?: ReactNode }) {
     <>
       <PageHeader title="Entreno" action={action} />
       {sections.length > 1 && (
-        <nav className="subnav" aria-label="Secciones de Entreno">
+        <nav className="subnav compact" aria-label="Secciones de Entreno">
           {sections.map((s) => (
             <NavLink key={s.to} to={s.to} end={s.end} replace className="subnav-item">{s.label}</NavLink>
           ))}

@@ -19,6 +19,8 @@ import { ExerciseProgress } from './modules/training/pages/ExerciseProgress';
 import { ExerciseLibrary } from './modules/training/pages/ExerciseLibrary';
 import { HistoryPage } from './modules/training/pages/HistoryPage';
 import { LiveWorkout } from './modules/training/pages/LiveWorkout';
+import { MealForm } from './modules/training/pages/MealForm';
+import { MealsPage } from './modules/training/pages/MealsPage';
 import { PhotoCompare } from './modules/training/pages/PhotoCompare';
 import { PhotoDetail } from './modules/training/pages/PhotoDetail';
 import { ProgressPage } from './modules/training/pages/ProgressPage';
@@ -51,6 +53,9 @@ export default function App() {
           <Route path="/entreno/progreso/:exerciseId" element={<ExerciseProgress />} />
           <Route path="/entreno/fotos/comparar" element={<PhotoCompare />} />
           <Route path="/entreno/fotos/:id" element={<PhotoDetail />} />
+          <Route path="/entreno/comidas" element={<MealsPage />} />
+          <Route path="/entreno/comida/nueva" element={<MealForm />} />
+          <Route path="/entreno/comida/:id" element={<MealForm />} />
           <Route path="/entreno/ejercicios" element={<ExerciseLibrary />} />
           <Route path="/entreno/ejercicio/nuevo" element={<ExerciseForm />} />
           <Route path="/entreno/ejercicio/:id" element={<ExerciseForm />} />
