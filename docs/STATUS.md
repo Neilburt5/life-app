@@ -10,7 +10,7 @@
 | 5 | Push reminders (Cloudflare Worker) | Done (confirmed on iPhone) |
 | 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Done, waiting for iPhone check |
 | 7 | Design: Home logo palette, dark mode, new icon and name, polish | Done, waiting for iPhone check |
-| 8 | Nutrición: kcal and protein in meals, Mis comidas, daily goal, maintenance estimate | Done, waiting for iPhone check |
+| 8 | Nutrición: kcal and protein in meals, Mis comidas, daily goal, maintenance estimate | Done (confirmed on iPhone) |
 | 9 | Habits that tick themselves (sources) + "límite" habits (screen time, typed by hand) + reminder opens the habit | Planned |
 | 10 | Inversiones v2 (portfolio.json, R from max loss, events, manual trades, rate per trade, periods, drawdown, discipline, notes) | Planned |
 | 11 | Salud via Shortcuts, sleep ↔ performance | Planned |
@@ -99,15 +99,15 @@ Owner choices: the logo's palette (warm black, cream, leaf green, gold) in light
 - [x] 244 tests
 - [ ] Owner check on the iPhone
 
-## Phase 8 — done (2026-12-14), waiting for iPhone check
+## Phase 8 — done (2026-12-14)
 Owner choices: only days marked "Día completo" count in the estimate; paces lose 0.25/0.5/0.75, gain 0.25/0.5 kg per week.
 - [x] Step 1: Dexie v8 (meals.kcal/proteinG, savedMeals, nutritionDays, nutritionSettings), backup v8, Excel (COMIDAS columns, MIS COMIDAS, DÍAS COMPLETOS, OBJETIVOS)
 - [x] Step 2: day totals, weight trend (EMA), maintenance estimate, suggested kcal; synthetic-series tests
 - [x] Step 3: kcal and protein in the meal form, Mis comidas (one tap, sorted by use, edit/delete), "Guardar como habitual"
 - [x] Step 4: Comidas shows the day against the goals and the "Día completo" mark; Hoy card
 - [x] Step 5: Gasto y objetivo (estimate or what is missing, 90-day history, goal and pace, suggested kcal, daily goals)
-- [x] 273 tests
-- [ ] Owner check on the iPhone
+- [x] 273 tests; Gasto y objetivo got its own row in Comidas and Progreso after the owner could not find it
+- [x] Owner confirmed on the iPhone (2026-12-14)
 
 ## Brief updated (2026-12-13): gap against what is built
 The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these features are new or differ from what was built. Order approved by the owner (T64): see the phase table at the top.
