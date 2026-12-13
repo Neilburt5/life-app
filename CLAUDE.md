@@ -26,7 +26,8 @@ Full spec: `docs/` (decisions, architecture, status).
 - Out of scope: calendar, email, golf.
 
 ## Design
-- finance-tracker visual language: cold paper `#f4f6f9`, navy ink `#1b2a4a`, green/red only for money, mint `#7fd1ae` accent, Public Sans, double accounting underline on totals. One discreet accent per module (icon + chart).
+- Palette of the Home logo (phase 7): light = ivory paper `#f5f1e9`, warm near-black ink `#1d1b17`; dark = warm black `#0f0e0c`, cream ink `#f1e8da`; leaf-green accent, gold details, green/red only for money. Public Sans, double accounting underline on totals. One discreet accent per module (icon + chart).
+- Every colour is a CSS variable in `src/index.css`; dark values under `:root[data-theme='dark']`. Appearance Automático · Claro · Oscuro in Ajustes.
 - Bottom tab bar: Hoy · Hábitos · Entreno · Finanzas · Más. "Más" → Chino, Inversiones, Ajustes.
 - Touch targets ≥ 44 px, big buttons in live workout, `inputMode="decimal"` on numbers, iPhone safe areas.
 - Short copy that says what happens ("Guardar entreno", not "Enviar"). Empty screens invite action.

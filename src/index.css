@@ -1,36 +1,43 @@
 /*
- * Mis Finanzas: a pocket ledger. Cool paper, navy ink, green/red only for money in and out.
- * The one signature: totals carry the accountant's double underline, in mint.
+ * Home: a warm ledger, in the new logo's colours (T59). Ivory paper and warm near-black ink by day,
+ * the logo's warm black and cream by night; leaf green is the brand accent, green/red only for money.
+ * The one signature: totals carry the accountant's double underline, in leaf green.
+ * Every colour is a variable (T58); [data-theme='dark'] below swaps the values.
  */
 :root {
-  --paper: #f4f6f9;
-  --card: #ffffff;
-  --ink: #1b2a4a;
-  --ink-soft: #4a5672;
-  --line: #dce1ea;
-  --line-strong: #b9c2d3;
-  --income: #17784c;
+  --paper: #f5f1e9;
+  --card: #fffdf9;
+  --ink: #1d1b17;
+  --ink-soft: #5f584c;
+  --line: #e7e0d3;
+  --line-strong: #cdc3b2;
+  --income: #1d7a45;
   --expense: #b3261e;
-  --mint: #7fd1ae;
-  --mint-soft: #e3f5ed;
-  --warn-bg: #fff3d6;
-  --warn-ink: #7a4b00;
+  --accent: #5b8c46;
+  --accent-soft: #e6eedb;
+  --gold: #c9963f;
+  --warn-bg: #fbf0d4;
+  --warn-ink: #74500a;
   --tabbar-h: 64px;
-  /* Surfaces and text on dark fills (hero, primary buttons, FAB). */
-  --on-ink: #ffffff;
-  --hero-muted: #c3cbe0;
-  --hero-line: rgba(255, 255, 255, 0.16);
-  --hero-chip: rgba(255, 255, 255, 0.14);
-  --sunken: #e6eaf1;
-  --income-soft: #e2f3ea;
-  --expense-soft: #fdecea;
-  --tabbar-bg: rgba(255, 255, 255, 0.94);
-  --banner-secondary: #34446a;
+  /* Text on ink fills (primary buttons, chips, FAB); on colour fills (habit, danger); the hero block. */
+  --on-ink: #fffdf9;
+  --on-color: #ffffff;
+  --hero-bg: #1d1b17;
+  --hero-ink: #f4eadb;
+  --hero-muted: #b8ad9b;
+  --hero-line: rgba(244, 234, 219, 0.16);
+  --hero-chip: rgba(244, 234, 219, 0.12);
+  --sunken: #ece6db;
+  --segment-on: var(--card);
+  --income-soft: #e1f0e5;
+  --expense-soft: #fbe9e6;
+  --tabbar-bg: rgba(255, 253, 249, 0.92);
+  --banner-secondary: #3a362f;
   --training-ink: #1f4a94;
   --knob: #ffffff;
-  --shadow-rgb: 27, 42, 74;
+  --shadow-rgb: 40, 32, 20;
   /* Chart marks (validated palette); text never uses them. */
-  --chart-grid: #e7ebf1;
+  --chart-grid: #ece6db;
   --chart-1: #4a7fd6;
   --chart-2: #d08a1e;
   --chart-chinese: #b0663c;
@@ -39,10 +46,10 @@
   /* Module accents: icon and chart only, never text or money. */
   --accent-habits: #e0a13a;
   --accent-training: #4a7fd6;
-  --accent-finance: #7fd1ae;
+  --accent-finance: #5b8c46;
   --accent-chinese: #b0663c;
   --accent-trading: #8a6cc4;
-  /* Mandarin tones (T41): text colours, >= 4.8:1 on white; the pinyin tone marks always carry the tone too. */
+  /* Mandarin tones (T41): text colours, >= 4.5:1 on the card; the pinyin tone marks always carry the tone too. */
   --tone-1: #2b63c6;
   --tone-2: #ad5300;
   --tone-3: #9b3a9e;
@@ -59,13 +66,58 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Dark: the logo's warm black, cream ink, brighter leaf. Chart steps re-validated on #1c1a17. */
+:root[data-theme='dark'] {
+  --paper: #0f0e0c;
+  --card: #1c1a17;
+  --ink: #f1e8da;
+  --ink-soft: #b0a594;
+  --line: #2e2b26;
+  --line-strong: #4b463e;
+  --income: #63c48a;
+  --expense: #f0776a;
+  --accent: #8dbd6c;
+  --accent-soft: #26301f;
+  --gold: #e0b062;
+  --warn-bg: #33290f;
+  --warn-ink: #f1d08c;
+  --on-ink: #1c1a17;
+  --hero-bg: #26231f;
+  --hero-muted: #a99e8c;
+  --hero-line: rgba(244, 234, 219, 0.12);
+  --hero-chip: rgba(244, 234, 219, 0.1);
+  --sunken: #26231e;
+  --segment-on: #3d3831;
+  --income-soft: #1d3526;
+  --expense-soft: #3d1f1b;
+  --tabbar-bg: rgba(22, 20, 18, 0.92);
+  --training-ink: #9dbcf0;
+  --knob: #f1e8da;
+  --shadow-rgb: 0, 0, 0;
+  --chart-grid: #2e2b26;
+  --chart-1: #6f9be8;
+  --chart-2: #cf8f36;
+  --chart-chinese: #d48a5c;
+  --chart-trading: #a68ad8;
+  --accent-training: #6f9be8;
+  --accent-finance: #8dbd6c;
+  --accent-chinese: #d48a5c;
+  --accent-trading: #a68ad8;
+  --tone-1: #82a9f2;
+  --tone-2: #f0a04b;
+  --tone-3: #d88fdb;
+  --tone-4: #d9b38c;
+  --tone-5: #a7adb9;
+  color-scheme: dark;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { margin: 0; min-height: 100%; background: var(--paper); }
 button, input, select { font: inherit; color: inherit; }
 button { -webkit-appearance: none; appearance: none; cursor: pointer; }
 a { color: inherit; }
 h1, h2 { margin: 0; }
-:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .app {
   max-width: 560px;
@@ -90,7 +142,7 @@ h1, h2 { margin: 0; }
 .total {
   text-decoration-line: underline;
   text-decoration-style: double;
-  text-decoration-color: var(--mint);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.28em;
   text-decoration-skip-ink: none;
@@ -114,17 +166,17 @@ h1, h2 { margin: 0; }
 .hero {
   display: flex; flex-direction: column; gap: 6px;
   padding: 22px 20px 20px;
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--hero-bg);
+  color: var(--hero-ink);
   border-radius: 20px;
 }
 .hero-label { font-size: 0.95rem; color: var(--hero-muted); }
-.hero-amount { font-size: 2.6rem; font-weight: 720; line-height: 1.15; padding-bottom: 6px; color: var(--on-ink); }
+.hero-amount { font-size: 2.6rem; font-weight: 720; line-height: 1.15; padding-bottom: 6px; color: var(--hero-ink); }
 .hero.compact .hero-amount { font-size: 2.1rem; }
 .hero-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; margin: 12px 0 0; padding-top: 14px; border-top: 1px solid var(--hero-line); }
 .hero-split dt { font-size: 0.8rem; color: var(--hero-muted); }
 .hero-split dd { margin: 2px 0 0; font-size: 1rem; }
-.hero-split .money { color: var(--on-ink); }
+.hero-split .money { color: var(--hero-ink); }
 
 /* ---------- Panels ---------- */
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
@@ -142,7 +194,7 @@ h1, h2 { margin: 0; }
 .strip dd { font-size: 1rem; }
 
 .nudge { display: block; padding: 14px 16px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 14px; font-weight: 600; text-decoration: none; }
-.notice { margin: 0; padding: 12px 14px; background: var(--mint-soft); border-radius: 12px; font-weight: 600; }
+.notice { margin: 0; padding: 12px 14px; background: var(--accent-soft); border-radius: 12px; font-weight: 600; }
 .empty { display: flex; flex-direction: column; gap: 14px; align-items: stretch; padding: 24px 16px; text-align: center; color: var(--ink-soft); background: var(--card); border: 1px dashed var(--line-strong); border-radius: 16px; }
 .empty p { margin: 0; }
 
@@ -198,7 +250,7 @@ h1, h2 { margin: 0; }
 .btn-primary { background: var(--ink); color: var(--on-ink); }
 .btn-secondary { background: var(--card); color: var(--ink); }
 .btn-danger { background: transparent; color: var(--expense); border-color: transparent; min-height: 48px; }
-.btn-danger.armed { background: var(--expense); color: var(--on-ink); border-color: var(--expense); }
+.btn-danger.armed { background: var(--expense); color: var(--on-color); border-color: var(--expense); }
 .btn:disabled { opacity: 0.45; }
 .btn-small {
   display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px;
@@ -232,7 +284,7 @@ h1, h2 { margin: 0; }
 
 .segmented { display: flex; gap: 4px; padding: 4px; background: var(--sunken); border-radius: 14px; }
 .segmented button { flex: 1; min-height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; font-weight: 650; font-size: 0.95rem; color: var(--ink-soft); }
-.segmented button[aria-pressed='true'] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.18); }
+.segmented button[aria-pressed='true'] { background: var(--segment-on); color: var(--ink); box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.18); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { min-height: 42px; padding: 0 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card); font-weight: 600; font-size: 0.95rem; }
@@ -277,9 +329,9 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
 .tab { display: flex; justify-content: center; min-height: 52px; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; font-size: 0.68rem; font-weight: 600; color: var(--ink-soft); text-decoration: none; }
 .tab-icon { width: 24px; height: 24px; }
 .tab.active { color: var(--ink); }
-/* Green is reserved for money, so the active tab uses ink plus a mint bar. */
+/* Green is reserved for money, so the active tab uses ink plus a leaf-green bar. */
 .tab.active { position: relative; }
-.tab.active::before { content: ''; position: absolute; top: 0; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--mint); }
+.tab.active::before { content: ''; position: absolute; top: 0; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
 
 /* ---------- Module rows (Más) ---------- */
 .nav-list { list-style: none; margin: 0; padding: 4px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
@@ -304,11 +356,11 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
   position: fixed; z-index: 20; left: 12px; right: 12px;
   bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--tabbar-h));
   display: flex; gap: 8px; align-items: center;
-  padding: 12px 14px; background: var(--ink); color: var(--on-ink); border-radius: 14px;
+  padding: 12px 14px; background: var(--hero-bg); color: var(--hero-ink); border-radius: 14px;
 }
 .banner span { flex: 1; font-weight: 600; }
 .banner button { min-height: 40px; padding: 0 14px; font-weight: 700; border: 0; border-radius: 10px; background: var(--card); color: var(--ink); }
-.banner button.secondary { background: var(--banner-secondary); color: var(--on-ink); }
+.banner button.secondary { background: var(--banner-secondary); color: var(--hero-ink); }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
@@ -349,14 +401,14 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
 }
 .habit-check {
   flex: none; width: 44px; height: 44px; border-radius: 50%;
-  border: 2.5px solid var(--habit); background: var(--card); color: var(--on-ink); font-size: 1.3rem; font-weight: 800;
+  border: 2.5px solid var(--habit); background: var(--card); color: var(--on-color); font-size: 1.3rem; font-weight: 800;
 }
 .habit-check.done { background: var(--habit); }
 .habit-count { flex: none; display: flex; align-items: center; gap: 6px; }
 .habit-minus, .habit-plus { min-width: 44px; height: 44px; border-radius: 999px; font-weight: 750; }
 .habit-minus { border: 1.5px solid var(--line-strong); background: var(--card); font-size: 1.3rem; }
 .habit-plus { padding: 0 12px; border: 2.5px solid var(--habit); background: var(--card); font-size: 1rem; }
-.habit-plus.done { background: var(--habit); color: var(--on-ink); }
+.habit-plus.done { background: var(--habit); color: var(--on-color); }
 .habit-summary { display: flex; align-items: center; gap: 12px; }
 .habit-summary p { flex: 1; }
 .day-editor { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -364,7 +416,7 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
 
 .emoji-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; }
 .emoji { min-height: 46px; font-size: 1.4rem; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); }
-.emoji[aria-pressed='true'] { border-color: var(--ink); background: var(--mint-soft); }
+.emoji[aria-pressed='true'] { border-color: var(--ink); background: var(--accent-soft); }
 .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
 .swatch { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--card); background: var(--habit); box-shadow: 0 0 0 1.5px var(--line-strong); }
 .swatch[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--ink); }
@@ -394,7 +446,7 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
   font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink);
 }
 .cal-day:disabled { color: var(--line-strong); }
-.cal-day.s-done { background: var(--habit); color: var(--on-ink); }
+.cal-day.s-done { background: var(--habit); color: var(--on-color); }
 .cal-day.s-extra { background: color-mix(in srgb, var(--habit) 45%, var(--card)); }
 .cal-day.s-partial { box-shadow: inset 0 0 0 2.5px var(--habit); }
 .cal-day.s-missed { background: var(--paper); color: var(--ink-soft); }
@@ -475,7 +527,7 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
 }
 .pick-check {
   flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-  border: 2px solid var(--line-strong); color: var(--on-ink); font-weight: 800;
+  border: 2px solid var(--line-strong); color: var(--on-color); font-weight: 800;
 }
 .pick-check.on { background: var(--ink); border-color: var(--ink); }
 .sheet-foot { padding: 10px 18px calc(env(safe-area-inset-bottom, 0px) + 12px); background: var(--paper); border-top: 1px solid var(--line); }
@@ -507,7 +559,7 @@ fieldset:disabled .chips { opacity: 0.55; }
   width: 48px; height: 48px; border-radius: 12px; border: 2px solid var(--line-strong); background: var(--card);
   font-size: 1.3rem; font-weight: 800; color: var(--line-strong);
 }
-.done-btn.on { background: var(--accent-training); border-color: var(--accent-training); color: var(--on-ink); }
+.done-btn.on { background: var(--accent-training); border-color: var(--accent-training); color: var(--on-color); }
 .set-row.is-done .unit-input, .set-row.is-done .set-kind { background: color-mix(in srgb, var(--accent-training) 12%, var(--card)); border-color: transparent; }
 .set-row.is-missing .unit-input { border-color: var(--expense); }
 .remove-ex { align-self: flex-start; border: 0; background: none; color: var(--ink-soft); min-height: 44px; padding: 0; }
@@ -517,16 +569,16 @@ fieldset:disabled .chips { opacity: 0.55; }
   position: fixed; z-index: 12; left: 12px; right: 12px; overflow: hidden;
   bottom: calc(env(safe-area-inset-bottom, 0px) + var(--tabbar-h) + 10px);
   display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 16px;
-  background: var(--ink); color: var(--on-ink); box-shadow: 0 6px 20px rgba(var(--shadow-rgb), 0.3);
+  background: var(--hero-bg); color: var(--hero-ink); box-shadow: 0 6px 20px rgba(var(--shadow-rgb), 0.3);
 }
 .rest-bar.is-done { background: var(--accent-training); }
-.rest-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--mint); transform-origin: left; }
+.rest-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); transform-origin: left; }
 .rest-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
 .rest-time { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
 .rest-label { font-size: 0.75rem; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .rest-btn {
   flex: none; min-width: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: 12px;
-  background: var(--hero-chip); color: var(--on-ink); font-weight: 700; font-size: 0.9rem;
+  background: var(--hero-chip); color: var(--hero-ink); font-weight: 700; font-size: 0.9rem;
 }
 .records .record-row { display: flex; flex-direction: column; padding: 10px 0; }
 .records .plain-list li + li { border-top: 1px solid var(--line); }
@@ -615,7 +667,7 @@ fieldset:disabled .chips { opacity: 0.55; }
 .small-note { font-size: 0.85rem; margin-top: 8px; }
 .hanzi-input { font-size: 1.6rem; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif; }
 .zh-preview { margin: -4px 0 0; font-size: 2rem; text-align: center; }
-.zh-added { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--mint-soft); font-weight: 600; }
+.zh-added { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--accent-soft); font-weight: 600; }
 .zh-duplicate { margin: -6px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--warn-ink); font-size: 0.9rem; }
 .zh-duplicate a { color: inherit; font-weight: 600; }
 .zh-due-total { margin: 0 0 6px; font-size: 1.05rem; }

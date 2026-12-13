@@ -16,6 +16,7 @@ import { PushSettings } from '../modules/reminders/components/PushSettings';
 import { usePhotoStats } from '../modules/training/hooks/usePhotoStats';
 import { formatBytes } from '../shared/formatBytes';
 import { PageHeader } from '../shared/ui';
+import { AppearanceSettings } from './AppearanceSettings';
 
 const outcomeText = { shared: 'Listo.', downloaded: 'Descargado.', cancelled: 'Cancelado.' } as const;
 
@@ -113,6 +114,8 @@ export function SettingsPage() {
   return (
     <div className="screen">
       <PageHeader title="Ajustes" back />
+
+      <AppearanceSettings />
 
       <section className="panel stack">
         <h2>Copia de seguridad</h2>

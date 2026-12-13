@@ -27,7 +27,7 @@ export function MorePage() {
       <ul className="nav-list">
         <Row to="/chino" icon="chinese" title="Chino" sub="Tarjetas y repaso diario" />
         <Row to="/inversiones" icon="trading" title="Inversiones" sub="Diario de trading del day-trader-skill" />
-        <Row to="/ajustes" icon="settings" title="Ajustes" sub="Copia de seguridad, Excel, avisos y versión" />
+        <Row to="/ajustes" icon="settings" title="Ajustes" sub="Apariencia, copia de seguridad, Excel y avisos" />
       </ul>
     </div>
   );
