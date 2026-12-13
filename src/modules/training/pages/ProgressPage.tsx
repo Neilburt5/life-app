@@ -14,6 +14,7 @@ import { formatKg } from '../domain/units';
 import { validateBodyWeight } from '../domain/validation';
 import { useTrainingData, type TrainingData } from '../hooks/useTrainingData';
 import { joinParts } from '../../../shared/text';
+import { EnergyLink } from '../../nutrition/components/EnergyLink';
 
 type Range = '3m' | '1y' | 'all';
 const RANGE_DAYS: Record<Range, number | null> = { '3m': 91, '1y': 365, all: null };
@@ -26,6 +27,7 @@ export function ProgressPage() {
     <div className="screen">
       <TrainingHeader />
       <BodyWeightPanel data={data} />
+      <EnergyLink />
       <PhotosPanel />
       <section className="panel" aria-label="Ejercicios">
         <div className="panel-head"><h2>Ejercicios</h2></div>

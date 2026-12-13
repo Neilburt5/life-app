@@ -7,6 +7,7 @@ import { DaySwitcher, Loading } from '../../../shared/ui';
 import { TrainingHeader } from '../components/TrainingHeader';
 import { joinParts } from '../../../shared/text';
 import { DaySummary } from '../../nutrition/components/DaySummary';
+import { EnergyLink } from '../../nutrition/components/EnergyLink';
 import { mealNumbers } from '../../nutrition/domain/format';
 import { MEAL_LABELS, sortMeals } from '../domain/media';
 
@@ -49,6 +50,7 @@ export function MealsPage() {
           ))}
         </ul>
       )}
+      <EnergyLink />
     </div>
   );
 }

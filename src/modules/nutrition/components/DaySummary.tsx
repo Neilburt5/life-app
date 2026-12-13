@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import type { IsoDay } from '../../../shared/dates';
 import { nutritionRepo } from '../data/repository';
 import { useNutritionDay } from '../hooks/useNutrition';
@@ -14,9 +13,9 @@ export function DaySummary({ day }: { day: IsoDay }) {
     <section className="panel stack" aria-label="Resumen del día">
       <div className="panel-head">
         <h2>Kcal y proteína</h2>
-        <Link to="/entreno/nutricion" className="link-quiet">{goal?.kcal ? 'Gasto y objetivo' : 'Poner objetivo'}</Link>
       </div>
       <NutritionBars totals={totals} goal={goal} />
+      {!goal?.kcal && !goal?.proteinG && <p className="muted small">Pon un objetivo en «Gasto y objetivo» (más abajo) para ver cuánto te falta cada día.</p>}
       {missingKcal > 0 && <p className="muted small">{missingKcal === 1 ? 'Una comida no tiene kcal' : `${missingKcal} comidas no tienen kcal`}: no suman.</p>}
       <button type="button" className="btn btn-secondary day-complete" aria-pressed={complete}
         onClick={() => void nutritionRepo.setDayComplete(day, !complete)}>
