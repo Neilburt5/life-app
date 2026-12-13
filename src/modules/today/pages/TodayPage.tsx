@@ -6,6 +6,7 @@ import { TodayChineseCard } from '../../chinese/components/TodayChineseCard';
 import { TodayFinanceCard } from '../../finance/components/TodayFinanceCard';
 import { TodayHabitsCard } from '../../habits/components/TodayHabitsCard';
 import { TodayTrainingCard } from '../../training/components/TodayTrainingCard';
+import { TodayNutritionCard } from '../../nutrition/components/TodayNutritionCard';
 import { TodayTradingCard } from '../../trading/components/TodayTradingCard';
 
 export function TodayPage() {
@@ -33,6 +34,7 @@ export function TodayPage() {
       <TodayHabitsCard today={today} />
 
       <TodayTrainingCard today={today} />
+      <TodayNutritionCard today={today} />
 
       <TodayChineseCard today={today} />
 

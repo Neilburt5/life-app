@@ -6,6 +6,7 @@ import { isIsoDay, todayIso } from '../../../shared/dates';
 import { DaySwitcher, Loading } from '../../../shared/ui';
 import { TrainingHeader } from '../components/TrainingHeader';
 import { joinParts } from '../../../shared/text';
+import { DaySummary } from '../../nutrition/components/DaySummary';
 import { mealNumbers } from '../../nutrition/domain/format';
 import { MEAL_LABELS, sortMeals } from '../domain/media';
 
@@ -23,6 +24,7 @@ export function MealsPage() {
     <div className="screen">
       <TrainingHeader action={<Link to={addTo} className="btn-small">Añadir</Link>} />
       <DaySwitcher day={day} onChange={setDay} max={today} />
+      <DaySummary day={day} />
       <Link className="btn btn-secondary" to={`/entreno/mis-comidas?dia=${day}`}>Añadir de Mis comidas</Link>
       {!meals ? (
         <Loading />
