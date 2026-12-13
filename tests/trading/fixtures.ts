@@ -32,7 +32,7 @@ export const timemachineJson = JSON.stringify({
 let n = 0;
 export const fill = (over: Partial<Fill>): Fill => ({
   id: `f${++n}`, account: 'paper', day: '2026-10-19', at: '2026-10-19T10:00:00-04:00', symbol: 'TSLA', side: 'buy', qty: 1, priceCents: 10000,
-  importedAt: '2026-12-13T10:00:00.000Z', ...over,
+  source: 'skill', eurPerUsd: null, importedAt: '2026-12-13T10:00:00.000Z', ...over,
 });
 
 export const plan = (over: Partial<TradePlan>): TradePlan => ({

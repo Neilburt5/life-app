@@ -3,7 +3,7 @@ import type { Account, Investment, MerchantRule, Subscription, Transaction } fro
 import type { Habit, HabitLog } from '../modules/habits/domain/types';
 import type { Card as ZhCard, Deck as ZhDeck, Note as ZhNote, ReviewLog as ZhReviewLog } from '../modules/chinese/domain/types';
 import type { NutritionDay, NutritionGoal, SavedMeal } from '../modules/nutrition/domain/types';
-import type { Fill as TradeFill, TradePlan } from '../modules/trading/domain/types';
+import type { Fill as TradeFill, TradeDecision, TradeLimits, TradeNote, TradePlan, TradePortfolio } from '../modules/trading/domain/types';
 import type { BodyWeight, CustomExercise, Meal, ProgressPhoto, Routine, Workout } from '../modules/training/domain/types';
 
 export const DB_NAME = 'life-app';
@@ -39,6 +39,10 @@ export class LifeDatabase extends Dexie {
   savedMeals!: Table<SavedMeal, string>;
   nutritionDays!: Table<NutritionDay, string>;
   nutritionSettings!: Table<NutritionGoal, string>;
+  tradeDecisions!: Table<TradeDecision, string>;
+  tradeNotes!: Table<TradeNote, string>;
+  tradePortfolios!: Table<TradePortfolio, string>;
+  tradeSettings!: Table<TradeLimits, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -103,6 +107,21 @@ export class LifeDatabase extends Dexie {
       .upgrade((tx) =>
         tx.table('habits').toCollection().modify((h: Record<string, unknown>) => {
           if (h.source === undefined) h.source = null;
+        }),
+      );
+    // v10 (phase 10): Inversiones v2. Fills gain source and eurPerUsd; decisions (events + approvals with max loss),
+    // per-trade notes, the last portfolio.json per account, discipline limits.
+    this.version(10)
+      .stores({
+        tradeDecisions: 'id, account, day',
+        tradeNotes: 'tradeId',
+        tradePortfolios: 'account',
+        tradeSettings: 'id',
+      })
+      .upgrade((tx) =>
+        tx.table('tradeFills').toCollection().modify((f: Record<string, unknown>) => {
+          if (f.source === undefined) f.source = 'skill';
+          if (f.eurPerUsd === undefined) f.eurPerUsd = null;
         }),
       );
   }

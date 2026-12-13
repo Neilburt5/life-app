@@ -12,13 +12,13 @@ export function createTradingRepository(db: LifeDatabase, clock: () => Date = ()
   return {
     db,
 
-    /** Adds the fills that are not there yet; never changes or removes any. */
-    async importFills(drafts: FillDraft[], account: TradeAccount): Promise<{ added: number; existing: number }> {
+    /** Adds the fills that are not there yet; never changes or removes any. `eurPerUsd`: the rate typed at import. */
+    async importFills(drafts: FillDraft[], account: TradeAccount, eurPerUsd: number | null = null): Promise<{ added: number; existing: number }> {
       const ids = fillIds(drafts, account);
       const importedAt = nowIso();
       return db.transaction('rw', db.tradeFills, async () => {
         const have = await db.tradeFills.bulkGet(ids);
-        const fresh: Fill[] = drafts.flatMap((d, i) => (have[i] ? [] : [{ ...d, id: ids[i], account, importedAt }]));
+        const fresh: Fill[] = drafts.flatMap((d, i) => (have[i] ? [] : [{ ...d, id: ids[i], account, source: 'skill' as const, eurPerUsd, importedAt }]));
         await db.tradeFills.bulkAdd(fresh);
         return { added: fresh.length, existing: drafts.length - fresh.length };
       });

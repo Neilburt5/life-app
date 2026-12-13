@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import Dexie from 'dexie';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildBackup, parseBackup } from '../../src/data/backupFormat';
 import { exportTables, importTables } from '../../src/data/backupStore';
@@ -7,7 +8,9 @@ import { allTableSpecs, MODULES } from '../../src/data/modules';
 import { buildSheets } from '../../src/services/excelExport';
 import { createTradingRepository, type TradingRepository } from '../../src/modules/trading/data/repository';
 import { parseSkillFile, type FillDraft, type PlanDraft } from '../../src/modules/trading/domain/skillFiles';
-import { brokerJson, planJson, timemachineJson } from './fixtures';
+import { fillFromBackup, isFill, isTradeDecision, isTradeLimits, isTradeNote, isTradePortfolio } from '../../src/modules/trading/domain/validation';
+import { DEFAULT_LIMITS, type TradeDecision } from '../../src/modules/trading/domain/types';
+import { brokerJson, fill, planJson, timemachineJson } from './fixtures';
 
 let repo: TradingRepository;
 let counter = 0;
@@ -67,6 +70,67 @@ describe('trading repository', () => {
     expect(sheets.OPERACIONES.map((r) => [r.Símbolo, r['Resultado USD'], r.R])).toEqual([
       ['TSLA', 46.72, 0.99], ['AAPL', -24, null], ['MSFT', null, null],
     ]);
+  });
+
+  it('stores the rate typed at import on each new fill', async () => {
+    await repo.importFills(fills().slice(0, 1), 'real', 0.92);
+    expect(await repo.db.tradeFills.toArray()).toMatchObject([{ source: 'skill', eurPerUsd: 0.92 }]);
+  });
+
+  it('reads fills from backups older than v10 as from the skill, without rate', () => {
+    const old: Record<string, unknown> = { ...fill({}) };
+    delete old.source;
+    delete old.eurPerUsd;
+    expect(isFill(old)).toBe(true);
+    expect(fillFromBackup(old)).toMatchObject({ source: 'skill', eurPerUsd: null });
+    expect(isFill({ ...old, source: 'broker' })).toBe(false);
+    expect(isFill({ ...old, eurPerUsd: 0 })).toBe(false);
+  });
+
+  it('upgrades fills stored by v7–v9', async () => {
+    const name = `trading-old-${Math.random()}`;
+    const old = new Dexie(name);
+    old.version(7).stores({ meta: 'key', tradeFills: 'id, account, day', tradePlans: 'id, day' });
+    const row: Record<string, unknown> = { ...fill({ id: 'f-old' }) };
+    delete row.source;
+    delete row.eurPerUsd;
+    await old.table('tradeFills').add(row);
+    old.close();
+    const upgraded = new LifeDatabase(name);
+    expect(await upgraded.tradeFills.get('f-old')).toMatchObject({ source: 'skill', eurPerUsd: null });
+    upgraded.close();
+  });
+
+  it('validates the new v10 rows', () => {
+    const decision: TradeDecision = {
+      id: 'd', account: 'paper', day: '2026-10-19', at: '2026-10-19T10:15:00-04:00', status: 'failed', symbol: 'TSLA', side: 'buy', qty: 8,
+      maxLossCents: null, stopCents: null, text: 'BUY 8 TSLA', importedAt: 'x',
+    };
+    expect(isTradeDecision(decision)).toBe(true);
+    expect(isTradeDecision({ ...decision, status: 'filled' })).toBe(false);
+    expect(isTradeNote({ tradeId: 't', note: '', setup: 'orb', eurPerUsd: null, maxLossCents: null, updatedAt: 'x' })).toBe(true);
+    expect(isTradeNote({ tradeId: 't', note: '', setup: '', eurPerUsd: 150, maxLossCents: null, updatedAt: 'x' })).toBe(false);
+    expect(isTradePortfolio({ account: 'real', cashCents: -500, positions: [{ symbol: 'TSLA', shares: 1.5, costCents: 54630 }], eurPerUsd: 0.92, importedAt: 'x' })).toBe(true);
+    expect(isTradePortfolio({ account: 'real', cashCents: 0, positions: [{ symbol: '', shares: 1, costCents: 1 }], eurPerUsd: 0.92, importedAt: 'x' })).toBe(false);
+    expect(isTradeLimits({ ...DEFAULT_LIMITS, updatedAt: 'x' })).toBe(true);
+    expect(isTradeLimits({ ...DEFAULT_LIMITS, noEntriesBefore: '16:00', updatedAt: 'x' })).toBe(false);
+  });
+
+  it('exports events, the portfolio and the owner notes to Excel', async () => {
+    await repo.importFills(fills(), 'paper', 0.9);
+    const first = (await repo.db.tradeFills.orderBy('id').toArray()).find((f) => f.symbol === 'TSLA' && f.side === 'buy')!;
+    const tables = await exportTables(repo.db, allTableSpecs());
+    tables.tradeNotes = [{ tradeId: first.id, note: 'Entré tarde', setup: 'bandera', eurPerUsd: 0.95, maxLossCents: null, updatedAt: 'x' }];
+    tables.tradeDecisions = [
+      { id: 'a', account: 'paper', day: '2026-10-19', at: '2026-10-19T10:14:00-04:00', status: 'approved', symbol: 'TSLA', side: 'buy', qty: 8, maxLossCents: 4704, stopCents: 35832, text: 'BUY 8 TSLA', importedAt: 'x' },
+      { id: 'b', account: 'paper', day: '2026-10-19', at: '2026-10-19T11:00:00-04:00', status: 'failed', symbol: 'AAPL', side: 'buy', qty: 2, maxLossCents: null, stopCents: null, text: 'BUY 2 AAPL', importedAt: 'x' },
+    ];
+    tables.tradePortfolios = [{ account: 'real', cashCents: 50000, positions: [{ symbol: 'MSFT', shares: 2, costCents: 84000 }], eurPerUsd: 0.92, importedAt: '2026-12-13T10:00:00.000Z' }];
+    const sheets = buildSheets(tables, MODULES, new Date('2026-12-13T10:00:00'));
+    expect(sheets.EVENTOS).toEqual([expect.objectContaining({ Cuenta: 'Paper', Estado: 'Fallida', Símbolo: 'AAPL', Orden: 'BUY 2 AAPL' })]);
+    expect(sheets.CARTERA.map((r) => [r.Concepto, r['Coste USD']])).toEqual([['Efectivo', 500], ['MSFT', 840]]);
+    expect(sheets.OPERACIONES[0]).toMatchObject({ Símbolo: 'TSLA', Setup: 'bandera', 'Cambio EUR/USD': 0.95, 'Resultado EUR': 44.38, Nota: 'Entré tarde', Origen: 'Skill' });
+    expect(sheets.OPERACIONES[1]).toMatchObject({ 'Cambio EUR/USD': 0.9, Nota: null });
   });
 
   it('rejects broken rows in a backup', () => {

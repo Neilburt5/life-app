@@ -10,7 +10,7 @@ import type { Fill, PlanOdds, Side, TradeAccount, TradePlan } from './types';
  * Nothing here talks to a broker (D11).
  */
 
-export type FillDraft = Omit<Fill, 'id' | 'account' | 'importedAt'>;
+export type FillDraft = Omit<Fill, 'id' | 'account' | 'importedAt' | 'source' | 'eurPerUsd'>;
 export type PlanDraft = Omit<TradePlan, 'id' | 'importedAt'>;
 
 export type SkillFile =
