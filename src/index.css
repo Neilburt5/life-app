@@ -23,6 +23,12 @@
   --accent-finance: #7fd1ae;
   --accent-chinese: #b0663c;
   --accent-trading: #8a6cc4;
+  /* Mandarin tones (T41): text colours, >= 4.8:1 on white; the pinyin tone marks always carry the tone too. */
+  --tone-1: #2b63c6;
+  --tone-2: #ad5300;
+  --tone-3: #9b3a9e;
+  --tone-4: #74380f;
+  --tone-5: #5f6779;
 
   color-scheme: light;
   font-family: 'Public Sans Variable', system-ui, -apple-system, sans-serif;
@@ -187,12 +193,13 @@ h1, h2 { margin: 0; }
 .field { display: flex; flex-direction: column; gap: 8px; border: 0; padding: 0; margin: 0; }
 .field-label { font-size: 0.9rem; font-weight: 650; color: var(--ink-soft); }
 .field-hint { font-size: 0.8rem; color: var(--ink-soft); }
-.field input[type='text'], .field input[type='date'], .date-row input[type='date'] {
+.field input[type='text'], .field input[type='date'], .date-row input[type='date'], .field select {
   width: 100%; min-height: 50px; padding: 0 14px;
   font-size: 1.05rem; background: var(--card);
   border: 1.5px solid var(--line-strong); border-radius: 12px;
 }
-.field input:focus, .money-input input:focus { border-color: var(--ink); outline: none; }
+.field select { min-width: 0; color: var(--ink); appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 34px; }
+.field input:focus, .field select:focus, .money-input input:focus { border-color: var(--ink); outline: none; }
 
 .money-input { display: flex; flex-direction: column; gap: 8px; }
 .money-input-row { display: flex; align-items: baseline; gap: 8px; padding: 0 14px; background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 12px; }
@@ -575,3 +582,24 @@ fieldset:disabled .chips { opacity: 0.55; }
 .subnav.compact { gap: 4px; }
 .subnav.compact .subnav-item { flex: 1 0 auto; justify-content: center; padding: 0 10px; font-size: 0.88rem; }
 .today-last { display: block; padding-top: 8px; text-decoration: none; }
+
+/* ---------- Chino ---------- */
+.tone-1 { color: var(--tone-1); }
+.tone-2 { color: var(--tone-2); }
+.tone-3 { color: var(--tone-3); }
+.tone-4 { color: var(--tone-4); }
+.tone-5 { color: var(--tone-5); }
+.hanzi { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif; font-weight: 500; }
+.note-row { gap: 14px; }
+.note-hanzi { flex: none; font-size: 1.6rem; line-height: 1.1; min-width: 2.2em; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-meaning { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.small-note { font-size: 0.85rem; margin-top: 8px; }
+.hanzi-input { font-size: 1.6rem; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif; }
+.zh-preview { margin: -4px 0 0; font-size: 2rem; text-align: center; }
+.zh-added { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--mint-soft); font-weight: 600; }
+.zh-duplicate { margin: -6px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--warn-ink); font-size: 0.9rem; }
+.zh-duplicate a { color: inherit; font-weight: 600; }
+.zh-due-total { margin: 0 0 6px; font-size: 1.05rem; }
+.zh-due-total strong { font-size: 2rem; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.zh-counts { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--ink-soft); }
+.zh-counts b { color: var(--ink); font-variant-numeric: tabular-nums; }

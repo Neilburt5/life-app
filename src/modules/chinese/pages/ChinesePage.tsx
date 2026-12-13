@@ -1,5 +1,61 @@
-import { ComingSoon } from '../../../shared/ComingSoon';
+import { Link } from 'react-router-dom';
+import { Empty, Loading } from '../../../shared/ui';
+import { todayIso } from '../../../shared/dates';
+import { ChineseHeader } from '../components/ChineseHeader';
+import { buildQueue, queueCounts } from '../domain/queue';
+import { useCards, useDayLogs, useDecks } from '../hooks/useChinese';
 
+/** Estudiar: what is due today, per deck. */
 export function ChinesePage() {
-  return <ComingSoon title="Chino" icon="chinese" back text="Tarjetas con repaso espaciado e importación de mazos de Anki. Llega en la Fase 4." />;
+  const now = new Date();
+  const decks = useDecks();
+  const cards = useCards();
+  const logs = useDayLogs(todayIso(now));
+  if (!decks || !cards || !logs) return <><ChineseHeader /><Loading /></>;
+
+  if (decks.length === 0) {
+    return (
+      <div className="screen">
+        <ChineseHeader />
+        <Empty text="Crea un mazo y añade palabras para empezar a repasar." to="/chino/mazo/nuevo" cta="Crear mazo" />
+      </div>
+    );
+  }
+
+  const total = queueCounts(buildQueue(cards, decks, logs, now));
+  return (
+    <div className="screen">
+      <ChineseHeader />
+      <section className="panel" aria-label="Hoy">
+        <p className="zh-due-total"><strong>{total.total}</strong> {total.total === 1 ? 'tarjeta' : 'tarjetas'} para hoy</p>
+        <DueCounts counts={total} />
+      </section>
+      <ul className="nav-list">
+        {decks.map((d) => {
+          const c = queueCounts(buildQueue(cards, decks, logs, now, d.id));
+          return (
+            <li key={d.id}>
+              <Link to={`/chino/mazo/${d.id}`} className="nav-row">
+                <span className="tx-text">
+                  <span className="tx-title">{d.name}</span>
+                  <DueCounts counts={c} small />
+                </span>
+                <span className="nav-chevron" aria-hidden="true">›</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function DueCounts({ counts, small }: { counts: { fresh: number; learning: number; review: number }; small?: boolean }) {
+  return (
+    <span className={`zh-counts ${small ? 'tx-sub' : ''}`}>
+      <span>Nuevas <b>{counts.fresh}</b></span>
+      <span>Aprendiendo <b>{counts.learning}</b></span>
+      <span>Repaso <b>{counts.review}</b></span>
+    </span>
+  );
 }

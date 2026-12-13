@@ -1,0 +1,22 @@
+import type { ReactNode } from 'react';
+import { NavLink } from 'react-router-dom';
+import { PageHeader } from '../../../shared/ui';
+
+/** Sections of Chino; they appear as each one is built. */
+const sections = [
+  { to: '/chino', label: 'Estudiar' },
+  { to: '/chino/mazos', label: 'Mazos' },
+];
+
+export function ChineseHeader({ action }: { action?: ReactNode }) {
+  return (
+    <>
+      <PageHeader title="Chino" back action={action} />
+      <nav className="subnav" aria-label="Secciones de Chino">
+        {sections.map((s) => (
+          <NavLink key={s.to} to={s.to} end replace className="subnav-item">{s.label}</NavLink>
+        ))}
+      </nav>
+    </>
+  );
+}

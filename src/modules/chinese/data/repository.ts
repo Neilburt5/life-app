@@ -124,4 +124,16 @@ export function createChineseRepository(db: LifeDatabase, clock: () => Date = ()
 
 export type ChineseRepository = ReturnType<typeof createChineseRepository>;
 
-export const chineseRepository = createChineseRepository(defaultDb);
+export const chineseRepo = createChineseRepository(defaultDb);
+
+const LAST_DECK_KEY = 'chinese.lastDeck';
+
+/** The deck last used for a new note (device-local, not backed up). */
+export async function getLastDeck(): Promise<string | null> {
+  const entry = await defaultDb.meta.get(LAST_DECK_KEY);
+  return typeof entry?.value === 'string' ? entry.value : null;
+}
+
+export async function setLastDeck(deckId: string): Promise<void> {
+  await defaultDb.meta.put({ key: LAST_DECK_KEY, value: deckId });
+}
