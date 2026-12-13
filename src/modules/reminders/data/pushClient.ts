@@ -2,8 +2,8 @@ import type { DeviceSync, RegisterResponse, SubscriptionJson } from '../../../..
 import { db } from '../../../data/db';
 import type { ReminderSettings } from '../domain/pushPlan';
 
-/** The push Worker (server/). Empty until it is deployed: avisos then show as unavailable. */
-export const PUSH_API_URL = '';
+/** The push Worker (server/, deployed with wrangler). Empty would show avisos as unavailable. */
+export const PUSH_API_URL = 'https://life-app-push.life-app-push.workers.dev';
 /** VAPID public key (the private one is a Worker secret). */
 export const VAPID_PUBLIC_KEY = 'BH_mVgGTyLuSIt3xJZI8s2wFXVx9-snG1g9cgODOGd-rrofxvWKU0PpRlOOu-CDZ0Sv4dcrfN053PJCJx9dqx1o';
 

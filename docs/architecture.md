@@ -32,6 +32,16 @@ Chino (lazy-loaded): `/chino` (Estudiar), `/chino/estudiar[?mazo=]`, `/chino/maz
 
 Finanzas: `/finanzas` (Resumen), `/finanzas/movimientos`, `/finanzas/suscripciones`, `/finanzas/patrimonio`, forms under `/finanzas/{nuevo,movimiento/:id,suscripcion/…,cuenta/…,inversion/…}`, `/finanzas/apple-pay`.
 
+## Push Worker (`server/`, phase 5)
+
+Cloudflare Worker `life-app-push` (https://life-app-push.life-app-push.workers.dev), deployed with `cd server && npx wrangler deploy`.
+- `POST /devices` {subscription} → {id, token}; `PUT /devices/:id` (Bearer token) {timeZone, reminders, skips, subscription?}; `POST /devices/:id/test`; `DELETE /devices/:id`; `GET /health`.
+- Cron `* * * * *`: for each device, reminders due at that local minute and not skipped are pushed.
+- KV namespace `STATE`, key `devices`: {id: {tokenHash, subscription, timeZone, reminders, skips, createdAt, updatedAt}}.
+- Secret `VAPID_PRIVATE_JWK` (never in the repo); vars `VAPID_PUBLIC_KEY`, `VAPID_SUBJECT`, `ALLOWED_ORIGINS`.
+- Shared protocol: `server/src/protocol.ts` (imported by the app). App side: `src/modules/reminders` (plan, client, `PushSync`, Ajustes section), `public/push-sw.js`.
+- Device-local `meta`: `push.device`, `push.settings`, `push.lastSync`.
+
 ## Cross-module backup and Excel
 
 Each module registers a `ModuleData` in `src/data/modules.ts`: its `TableSpec`s (table, primary key, validator) and its Excel sheets.

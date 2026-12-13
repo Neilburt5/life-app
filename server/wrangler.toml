@@ -11,6 +11,8 @@ crons = ["* * * * *"]
 [vars]
 VAPID_SUBJECT = "https://neilburt5.github.io/life-app/"
 ALLOWED_ORIGINS = "https://neilburt5.github.io,http://127.0.0.1:4181,http://localhost:5173"
-# VAPID_PUBLIC_KEY is set below once the keys exist.
+VAPID_PUBLIC_KEY = "BH_mVgGTyLuSIt3xJZI8s2wFXVx9-snG1g9cgODOGd-rrofxvWKU0PpRlOOu-CDZ0Sv4dcrfN053PJCJx9dqx1o"
 
-# [[kv_namespaces]] is added when the namespace is created.
+[[kv_namespaces]]
+binding = "STATE"
+id = "ffac0366e34b4624996016ecfa776fac"

@@ -6,8 +6,8 @@
 | 1 | Finanzas migrated + import of the old Mis Finanzas backup | Done (confirmed on iPhone) |
 | 2 | Hábitos (no push) | Done (confirmed on iPhone) |
 | 3 | Entreno, comidas, progreso | Done (confirmed on iPhone) |
-| 4 | Chino with Anki import | Done, waiting for iPhone check |
-| 5 | Push reminders (Cloudflare Worker) | Not started |
+| 4 | Chino with Anki import | Done (confirmed on iPhone) |
+| 5 | Push reminders (Cloudflare Worker) | Done, waiting for iPhone check |
 | 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Not started |
 
 Live: https://neilburt5.github.io/life-app/
@@ -63,4 +63,12 @@ Owner choices: tone colours option a (1 blue, 2 orange, 3 violet, 4 dark brown, 
 - [x] Step 5: Anki import (.apkg/.colpkg: anki2, anki21, anki21b), field mapping per note type, destination deck(s), progress kept, duplicates skipped, pinyin generated when missing
 - [x] Step 6: docs; Chino pages lazy-loaded
 - [x] 209 tests
+- [x] Owner confirmed on the iPhone (2026-12-13)
+
+## Phase 5 — done (2026-12-13), waiting for iPhone check
+Owner choices: skip reminders already done (habit done today, weekly quota met, no Chino cards left, recent backup); habits + daily Chino + backup reminders; texts emoji + name.
+- [x] Step 1: Worker `server/` (Cloudflare, free plan): Web Push (RFC 8291) and VAPID (RFC 8292) with WebCrypto, checked against the RFC example; per-minute cron in the device's time zone; token-protected device API; one KV key; tests
+- [x] Step 2: app: Ajustes → Avisos (enable from a tap, test, disable, Chino and backup reminders with time), background sync of reminders and skips, service worker shows notifications and opens the app
+- [x] Step 3: deployed: https://life-app-push.life-app-push.workers.dev (KV `STATE`, secret `VAPID_PRIVATE_JWK`); end-to-end test push accepted by a real push service
+- [x] 223 tests
 - [ ] Owner check on the iPhone
