@@ -6,7 +6,7 @@ import { exportTables, importTables } from '../../src/data/backupStore';
 import { LifeDatabase } from '../../src/data/db';
 import { allTableSpecs, MODULES } from '../../src/data/modules';
 import { buildSheets } from '../../src/services/excelExport';
-import { formatSleep } from '../../src/modules/health/domain/format';
+import { formatSleep, formatSleepShort } from '../../src/modules/health/domain/format';
 import { isHealthDay } from '../../src/modules/health/domain/validation';
 import type { HealthDay } from '../../src/modules/health/domain/types';
 import { loadSourceFacts } from '../../src/modules/habits/data/sourceFacts';
@@ -56,6 +56,7 @@ describe('Salud data', () => {
 
   it('formats sleep', () => {
     expect([45, 420, 410].map(formatSleep)).toEqual(['45 min', '7 h', '6 h 50 min']);
+    expect([45, 420, 405].map(formatSleepShort)).toEqual(['0 h 45', '7 h', '6 h 45']);
   });
 });
 

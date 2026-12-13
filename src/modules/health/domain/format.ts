@@ -6,4 +6,10 @@ export function formatSleep(min: number): string {
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
 }
 
+/** 400 → "6 h 40", 420 → "7 h": for tight places. */
+export function formatSleepShort(min: number): string {
+  const m = min % 60;
+  return m === 0 ? `${Math.floor(min / 60)} h` : `${Math.floor(min / 60)} h ${String(m).padStart(2, '0')}`;
+}
+
 export const formatSteps = (n: number): string => new Intl.NumberFormat('es-ES').format(n);

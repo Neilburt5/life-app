@@ -40,14 +40,19 @@ export function parseNumber(text: string): Num {
   return Number.isFinite(n) ? n : BAD;
 }
 
-/** Sleep: "7:30" (h:mm), "7,5" (hours, up to 24) or "450" (minutes, above 24) → minutes. */
+/**
+ * Sleep: "7:30" (h:mm), "7,5" (hours, up to 24), "450" (minutes, up to a day) or "27000" (seconds, what
+ * Shortcuts gives when it adds up sample durations) → minutes.
+ */
 export function parseSleep(text: string): Num {
   const t = text.trim();
   const hm = t.match(/^(\d{1,2}):(\d{2})$/);
   if (hm) return Number(hm[2]) < 60 ? Number(hm[1]) * 60 + Number(hm[2]) : BAD;
+  const words = t.match(/^(\d{1,2})\s*h\s*(\d{1,2})\s*min$/i); // "7 h 30 min"
+  if (words) return Number(words[2]) < 60 ? Number(words[1]) * 60 + Number(words[2]) : BAD;
   const n = parseNumber(t);
   if (n === null || n === BAD) return n;
-  return Math.round(n <= 24 ? n * 60 : n);
+  return Math.round(n <= 24 ? n * 60 : n <= 24 * 60 ? n : n / 60);
 }
 
 const inRange = (n: Num, min: number, max: number): Num => (n === null || n === BAD ? n : n >= min && n <= max ? Math.round(n) : BAD);

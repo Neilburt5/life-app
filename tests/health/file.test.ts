@@ -26,7 +26,7 @@ describe('salud.txt', () => {
   it('reads numbers as Shortcuts may write them', () => {
     expect(['9532', '9.532', '12.345.678', '9532,4', '7.5', '54 lpm', '', '1,234.5', 'abc'].map(parseNumber).map((n) => (typeof n === 'symbol' ? 'bad' : n)))
       .toEqual([9532, 9532, 12345678, 9532.4, 7.5, 54, null, 1234.5, 'bad']);
-    expect(['7:30', '7,5', '7.5', '450', '', '7:75'].map(parseSleep).map((n) => (typeof n === 'symbol' ? 'bad' : n))).toEqual([450, 450, 450, 450, null, 'bad']);
+    expect(['7:30', '7,5', '7.5', '450', '27000', '7 h 30 min', '450 min', '7 h', '', '7:75'].map(parseSleep).map((n) => (typeof n === 'symbol' ? 'bad' : n))).toEqual([450, 450, 450, 450, 450, 450, 450, 420, null, 'bad']);
   });
 
   it('skips empty, comment and header lines, and lists what makes no sense', () => {

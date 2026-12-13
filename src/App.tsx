@@ -24,6 +24,7 @@ import { MealsPage } from './modules/training/pages/MealsPage';
 import { SavedMealForm } from './modules/nutrition/pages/SavedMealForm';
 import { SavedMealsPage } from './modules/nutrition/pages/SavedMealsPage';
 import { EnergyPage } from './modules/nutrition/pages/EnergyPage';
+import { HealthPage } from './modules/health/pages/HealthPage';
 import { PhotoCompare } from './modules/training/pages/PhotoCompare';
 import { PhotoDetail } from './modules/training/pages/PhotoDetail';
 import { ProgressPage } from './modules/training/pages/ProgressPage';
@@ -80,6 +81,7 @@ export default function App() {
           <Route path="/entreno/comida/:id" element={<MealForm />} />
           <Route path="/entreno/mis-comidas" element={<SavedMealsPage />} />
           <Route path="/entreno/nutricion" element={<EnergyPage />} />
+          <Route path="/entreno/salud" element={<HealthPage />} />
           <Route path="/entreno/mis-comidas/nueva" element={<SavedMealForm />} />
           <Route path="/entreno/mis-comidas/:id" element={<SavedMealForm />} />
           <Route path="/entreno/ejercicios" element={<ExerciseLibrary />} />

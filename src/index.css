@@ -183,6 +183,9 @@ button.link-quiet { border: 0; background: none; min-height: 44px; text-align: l
 .hero-split dt { font-size: 0.8rem; color: var(--hero-muted); }
 .hero-split dd { margin: 2px 0 0; font-size: 1rem; }
 .hero-split .money { color: var(--hero-ink); }
+.hero-before { font-size: 0.8rem; color: var(--hero-muted); }
+.hero-split dd.hero-before { margin-top: 2px; font-size: 0.8rem; }
+span.hero-before { display: block; margin-top: 10px; }
 
 /* ---------- Panels ---------- */
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--card-shadow); }
