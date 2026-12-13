@@ -12,7 +12,7 @@
 | 7 | Design: Home logo palette, dark mode, new icon and name, polish | Done, waiting for iPhone check |
 | 8 | Nutrición: kcal and protein in meals, Mis comidas, daily goal, maintenance estimate | Done (confirmed on iPhone) |
 | 9 | Habits that tick themselves (sources) + "límite" habits (screen time, typed by hand) + reminder opens the habit | Done (confirmed on iPhone) |
-| 10 | Inversiones v2 (portfolio.json, R from max loss, events, manual trades, rate per trade, periods, drawdown, discipline, notes) | Planned |
+| 10 | Inversiones v2 (portfolio.json, R from max loss, events, manual trades, rate per trade, periods, drawdown, discipline, notes) | Done, waiting for iPhone check |
 | 11 | Salud via Shortcuts, sleep ↔ performance | Planned |
 | 12 | Tu semana + Sunday push | Planned |
 | 13 | Chino: stroke-order writing, "origen" field | Planned |
@@ -119,6 +119,17 @@ Owner choice: a limit day with nothing logged is "sin apuntar" (grey): no streak
 - [x] 292 tests
 - [x] Owner confirmed on the iPhone (2026-12-13)
 
+## Phase 10 — done (2026-12-13), waiting for iPhone check
+Owner choice: Finanzas shows the last real portfolio.json (cash + shares at cost) at its import rate (a).
+- [x] Step 1: Dexie v10 / backup v10: fills source + rate, tradeDecisions, tradeNotes, tradePortfolios, tradeSettings; Excel EVENTOS, CARTERA, new OPERACIONES columns (T69)
+- [x] Step 2: import broker.json decisions (approvals with max loss, events), portfolio.json, EUR/USD rate at import (pre-filled with the last one)
+- [x] Step 3: R from the approved max loss (plan as fallback), New York ↔ Madrid by rule, periods, max drawdown, discipline (T70)
+- [x] Step 4: Diario: Madrid times, USD + EUR, manual trades (add, close, delete), trade screen with note, setup, own rate and max loss, events list
+- [x] Step 5: Estadísticas: Semana · Mes · Todo with ‹ ›, EUR total, max drawdown, Disciplina panel, editable limits (5 $ / 15 $ / 3, 09:45–15:30 New York)
+- [x] Step 6: "Trading (real)" in Finanzas from the last real portfolio.json, updated on each import (T71)
+- [x] 316 tests
+- [ ] Owner check on the iPhone
+
 ## Brief updated (2026-12-13): gap against what is built
 The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these features are new or differ from what was built. Order approved by the owner (T64): see the phase table at the top.
 
@@ -142,17 +153,17 @@ The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these fe
 - [ ] Weekly screen (Sundays on Hoy + past weeks): training done vs planned, sets per muscle, records, habits %, kcal/protein, weight trend, TDEE, sleep, steps, spending/saving, Chinese reviews and streak; ↑/↓ vs last week; Sunday 20:00 push (time configurable)
 
 **Inversiones (differs from T54–T57)**
-- [ ] Import `portfolio.json` too; Finanzas link becomes "Trading (bróker)" = cash + positions of the last real portfolio at the typed rate (today: money in + closed P&L)
-- [ ] R = result ÷ planned max loss from broker.json (today: from plan.json risk per share)
-- [ ] Rejected/failed orders kept as events (Excel EVENTOS)
-- [ ] Manual trades
-- [ ] EUR/USD rate typed at import, editable per trade; show USD and EUR; times shown in Madrid
-- [ ] Stats by period (week, month, all), max drawdown
-- [ ] Discipline: % with stop, days over the daily loss limit, trades outside the time window; limits configurable
-- [ ] Per-trade note and setup tag
+- [x] Import `portfolio.json` too; Finanzas link becomes "Trading (bróker)" = cash + positions of the last real portfolio at the typed rate (today: money in + closed P&L)
+- [x] R = result ÷ planned max loss from broker.json (today: from plan.json risk per share)
+- [x] Rejected/failed orders kept as events (Excel EVENTOS)
+- [x] Manual trades
+- [x] EUR/USD rate typed at import, editable per trade; show USD and EUR; times shown in Madrid
+- [x] Stats by period (week, month, all), max drawdown
+- [x] Discipline: % with stop, days over the daily loss limit, trades outside the time window; limits configurable
+- [x] Per-trade note and setup tag (phase 10)
 
 **Tiempo de uso (owner request, 2026-12-13, not in the brief)**
-- [ ] Daily screen time from the iPhone into Hábitos: a "límite" habit (at most N, e.g. 2 h) that counts as met when under and as missed when over. No Shortcuts action on the owner's iPhone: typed by hand each night (T64). Missed is shown with a ✕ in ink, not red (red is only for money).
+- [x] (phase 9) Daily screen time from the iPhone into Hábitos: a "límite" habit (at most N, e.g. 2 h) that counts as met when under and as missed when over. No Shortcuts action on the owner's iPhone: typed by hand each night (T64). Missed is shown with a ✕ in ink, not red (red is only for money).
 
 **Avisos**
 - [ ] `docs/push.md`: step-by-step Worker deploy for a first-timer (today a short section in architecture.md)

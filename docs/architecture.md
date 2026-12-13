@@ -33,7 +33,7 @@ Chino (lazy-loaded): `/chino` (Estudiar), `/chino/estudiar[?mazo=]`, `/chino/maz
 
 Finanzas: `/finanzas` (Resumen), `/finanzas/movimientos`, `/finanzas/suscripciones`, `/finanzas/patrimonio`, forms under `/finanzas/{nuevo,movimiento/:id,suscripcion/…,cuenta/…,inversion/…}`, `/finanzas/apple-pay`.
 
-Inversiones: `/inversiones` (Diario), `/inversiones/estadisticas`, `/inversiones/importar`. Pages load lazily.
+Inversiones: `/inversiones` (Diario), `/inversiones/estadisticas`, `/inversiones/importar`, `/inversiones/nueva` (manual trade), `/inversiones/operacion/:id` (trade: note, setup, rate, max loss). Pages load lazily.
 
 ## Push Worker (`server/`, phase 5)
 
@@ -147,3 +147,14 @@ habits     … + kind check|count|limit (limit: target = maximum, 0 allowed; uni
 habitLogs  value 0 is kept as a row for a manual untick of a source day, and for a limit logged as 0
 ```
 Days a source marks are derived (`habits/domain/sources.ts` → effective values), never stored; `habits/data/sourceFacts.ts` reads only the tables the linked habits need.
+- **v10 (Phase 10):** Inversiones v2 (T69–T71). The upgrade sets `source: 'skill'`, `eurPerUsd: null` on old fills; older backups read the same.
+
+```text
+tradeFills       … + source (skill | manual), eurPerUsd (rate typed at import | null)
+tradeDecisions   id, account, day, at, status (approved|declined|placed|denied|failed), symbol, side, qty,
+                 maxLossCents, stopCents, text, importedAt                    indexes: account, day
+tradeNotes       tradeId (key = opening fill id), note, setup, eurPerUsd, maxLossCents, updatedAt
+tradePortfolios  account (key; only the last one), cashCents, positions [{symbol, shares, costCents}], eurPerUsd, importedAt
+tradeSettings    id ('limits'), maxLossPerTradeCents, maxDailyLossCents, maxTradesPerDay, noEntriesBefore, noEntriesAfter (NY), updatedAt
+```
+R, setup, stop, periods, drawdown and discipline are derived (`trading/domain/trades.ts`, `discipline.ts`); New York ↔ Madrid by rule in `trading/domain/time.ts`.
