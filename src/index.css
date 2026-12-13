@@ -164,6 +164,7 @@ h1, h2 { margin: 0; }
   border: 0; background: transparent; font-size: 2rem; line-height: 1; color: var(--ink);
 }
 .link-quiet { font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); text-decoration: none; padding: 8px 0; }
+button.link-quiet { border: 0; background: none; min-height: 44px; text-align: left; }
 
 /* ---------- Hero (the passbook page) ---------- */
 .hero {
@@ -777,6 +778,15 @@ fieldset:disabled .chips { opacity: 0.55; }
 .trade-day::first-letter { text-transform: uppercase; }
 .trade-time { font-size: 0.82rem; font-weight: 500; }
 .row-link { color: inherit; }
+.period-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.period-nav .btn-small { min-width: 44px; min-height: 40px; font-size: 1.2rem; }
+.period-nav .btn-small:disabled { opacity: 0.35; }
+.period-title { font-weight: 700; text-align: center; }
+.period-title::first-letter { text-transform: uppercase; }
+.hero-sub { display: block; font-size: 1rem; font-weight: 600; opacity: 0.85; font-variant-numeric: tabular-nums; }
+.discipline-row { font-weight: 500; min-height: 44px; padding: 8px 0; }
+.discipline-row .right { flex: none; font-weight: 650; font-variant-numeric: tabular-nums; }
+.discipline-bad { font-weight: 800; }
 .form-section { margin: 8px 0 -4px; font-size: 1rem; font-weight: 700; }
 .trade-facts { display: flex; flex-direction: column; gap: 6px; margin: 0; }
 .trade-facts div { display: flex; gap: 10px; align-items: baseline; }
