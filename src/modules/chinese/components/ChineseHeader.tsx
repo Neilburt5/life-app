@@ -6,6 +6,7 @@ import { PageHeader } from '../../../shared/ui';
 const sections = [
   { to: '/chino', label: 'Estudiar' },
   { to: '/chino/mazos', label: 'Mazos' },
+  { to: '/chino/estadisticas', label: 'Estadísticas' },
 ];
 
 export function ChineseHeader({ action }: { action?: ReactNode }) {

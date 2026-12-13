@@ -633,3 +633,7 @@ fieldset:disabled .chips { opacity: 0.55; }
 .grade-label { font-weight: 700; font-size: 0.95rem; }
 .study-done { display: flex; flex-direction: column; gap: 10px; }
 .study-done p { margin: 0; }
+.zh-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+.zh-tiles div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.zh-tiles dt { font-size: 0.82rem; color: var(--ink-soft); }
+.zh-tiles dd { margin: 0; font-size: 1.5rem; font-weight: 720; font-variant-numeric: tabular-nums; }

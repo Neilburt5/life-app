@@ -37,3 +37,8 @@ export function useNoteCounts(): Map<string, number> | undefined {
     return counts;
   }, []);
 }
+
+/** Every answer ever given (stats). */
+export function useAllLogs(): ReviewLog[] | undefined {
+  return useLiveQuery(() => db.zhReviews.toArray(), []);
+}
