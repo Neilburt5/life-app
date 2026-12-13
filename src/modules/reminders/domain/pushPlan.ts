@@ -1,6 +1,7 @@
 import type { DeviceSync, PushReminder, Weekday } from '../../../../server/src/protocol';
 import { addDays, daysBetween, type IsoDay, toIsoDay, weekStart } from '../../../shared/dates';
 import { NUDGE_MAX_AGE_DAYS, NUDGE_MIN_RECORDS } from '../../../shared/backupNudge';
+import { describeLimit } from '../../habits/domain/describe';
 import { doneInWeek, isDone } from '../../habits/domain/schedule';
 import type { DayValues, Habit } from '../../habits/domain/types';
 
@@ -16,7 +17,7 @@ export interface PushPlanInput {
   today: IsoDay;
   timeZone: string;
   habits: Habit[];
-  /** habitId -> day -> value (at least this week). */
+  /** habitId -> day -> value (at least this week), including the days a habit's source marks. */
   values: Map<string, DayValues>;
   settings: ReminderSettings;
   /** Chino: null without cards; else how many cards are left today. */
@@ -30,11 +31,17 @@ const BASE = '/life-app/#';
 /** A skip date far enough to mean "until the app says otherwise". */
 export const SKIP_FOREVER = '9999-12-31';
 
-const unitText = (h: Habit) => (h.kind === 'count' ? `Objetivo: ${h.target}${h.unit ? ` ${h.unit}` : ''}` : '¿Hecho hoy?');
+function unitText(h: Habit): string {
+  if (h.kind === 'count') return `Objetivo: ${h.target}${h.unit ? ` ${h.unit}` : ''}`;
+  if (h.kind === 'limit') return `${describeLimit(h)}. Apunta el de hoy.`;
+  return '¿Hecho hoy?';
+}
 
 /**
  * What the Worker gets: one push reminder per habit reminder, plus Chino and backup,
  * and the skip date of each group. Only texts, times and dates leave the phone.
+ * A habit reminder opens the habit's own screen. A habit is quiet for the day once done (by hand
+ * or by its source) and, for limits, once today's amount is logged (even if over).
  */
 export function buildPushSync(input: PushPlanInput): DeviceSync {
   const { today, habits, values, settings } = input;
@@ -47,14 +54,14 @@ export function buildPushSync(input: PushPlanInput): DeviceSync {
     const days: Weekday[] = h.frequency.type === 'weekdays' ? [...h.frequency.days] : [];
     for (const r of h.reminders) {
       reminders.push({
-        id: `${group}:${r.id}`, title: `${h.icon} ${h.name}`.trim(), body: unitText(h), url: `${BASE}/`, group,
+        id: `${group}:${r.id}`, title: `${h.icon} ${h.name}`.trim(), body: unitText(h), url: `${BASE}/habitos/${h.id}`, group,
         schedule: r.type === 'at' ? { type: 'at', time: r.time, days } : { type: 'every', hours: r.hours, from: r.from, to: r.to, days },
       });
     }
     const v = values.get(h.id) ?? new Map<IsoDay, number>();
     if (today < h.startDate) skips[group] = addDays(h.startDate, -1);
     else if (h.frequency.type === 'perWeek' && doneInWeek(h, v, today, today) >= h.frequency.times) skips[group] = addDays(weekStart(today), 6);
-    else if (isDone(h, v.get(today))) skips[group] = today;
+    else if (isDone(h, v.get(today)) || (h.kind === 'limit' && v.has(today))) skips[group] = today;
   }
 
   if (settings.chinese && input.chineseLeft !== null) {

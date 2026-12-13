@@ -21,8 +21,8 @@ describe('push plan', () => {
       habit({ id: 'none', reminders: [] }),
     ] });
     expect(sync.reminders).toEqual([
-      { id: 'habit:h:r1', title: '📖 Leer', body: '¿Hecho hoy?', url: '/life-app/#/', group: 'habit:h', schedule: { type: 'at', time: '21:00', days: [] } },
-      { id: 'habit:w:e', title: '💧 Agua', body: 'Objetivo: 8 vasos', url: '/life-app/#/', group: 'habit:w', schedule: { type: 'every', hours: 2, from: '09:00', to: '21:00', days: [1, 3] } },
+      { id: 'habit:h:r1', title: '📖 Leer', body: '¿Hecho hoy?', url: '/life-app/#/habitos/h', group: 'habit:h', schedule: { type: 'at', time: '21:00', days: [] } },
+      { id: 'habit:w:e', title: '💧 Agua', body: 'Objetivo: 8 vasos', url: '/life-app/#/habitos/w', group: 'habit:w', schedule: { type: 'every', hours: 2, from: '09:00', to: '21:00', days: [1, 3] } },
     ]);
     expect(sync.skips).toEqual({});
   });
@@ -40,6 +40,15 @@ describe('push plan', () => {
       habit({ id: 'later', startDate: '2026-12-20' }),
     ] });
     expect(sync.skips).toEqual({ 'habit:done': '2026-12-16', 'habit:week': '2026-12-20', 'habit:later': '2026-12-19' });
+  });
+
+  it('limits: asks to log today, quiet once logged (even over); opens the habit', () => {
+    const phone = habit({ id: 'p', name: 'Móvil', icon: '📱', kind: 'limit', target: 120, unit: 'min' });
+    const pending = buildPushSync({ ...base, habits: [phone] });
+    expect(pending.reminders[0]).toMatchObject({ body: 'Como mucho 2 h. Apunta el de hoy.', url: '/life-app/#/habitos/p' });
+    expect(pending.skips).toEqual({});
+    const over = buildPushSync({ ...base, habits: [phone], values: new Map([['p', new Map([['2026-12-16', 200]])]]) });
+    expect(over.skips).toEqual({ 'habit:p': '2026-12-16' });
   });
 
   it('adds Chino when there are cards, quiet once nothing is left today', () => {
