@@ -12,6 +12,7 @@ import { shareFile } from '../services/shareFile';
 import { isStoragePersisted, requestPersistentStorage } from '../services/storagePersistence';
 import { repo as financeRepo } from '../modules/finance/data/repository';
 import { parseFinanceTrackerBackup } from '../modules/finance/domain/legacyBackup';
+import { PushSettings } from '../modules/reminders/components/PushSettings';
 import { usePhotoStats } from '../modules/training/hooks/usePhotoStats';
 import { formatBytes } from '../shared/formatBytes';
 import { PageHeader } from '../shared/ui';
@@ -177,11 +178,7 @@ export function SettingsPage() {
         <Link to="/finanzas/apple-pay" className="btn btn-secondary">Importar pagos de Apple Pay</Link>
       </section>
 
-      <section className="panel stack">
-        <h2>Avisos</h2>
-        <p className="muted">Los recordatorios de tus hábitos llegarán como notificaciones en la Fase 5.</p>
-        <button type="button" className="btn btn-secondary" disabled>Activar avisos</button>
-      </section>
+      <PushSettings />
 
       {message && <p className="notice" role="status">{message}</p>}
 

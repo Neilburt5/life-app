@@ -43,6 +43,8 @@ export default defineConfig({
       workbox: {
         // wasm: sql.js for the Anki import, so it works offline too.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2,wasm}'],
+        // Push and notification taps (phase 5), added to the generated service worker.
+        importScripts: ['push-sw.js'],
       },
     }),
   ],

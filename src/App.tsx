@@ -32,6 +32,7 @@ import { MorePage } from './shell/MorePage';
 import { SettingsPage } from './shell/SettingsPage';
 import { TabBar } from './shell/TabBar';
 import { UpdatePrompt } from './shell/UpdatePrompt';
+import { PushSync } from './modules/reminders/hooks/usePush';
 import { Loading } from './shared/ui';
 
 // Chino loads on first visit (it brings the FSRS scheduler); its files are precached, so it works offline.
@@ -104,6 +105,7 @@ export default function App() {
       </main>
       <TabBar />
       <UpdatePrompt />
+      <PushSync />
     </HashRouter>
   );
 }
