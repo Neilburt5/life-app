@@ -1,6 +1,6 @@
 import { WEEKDAY_LONG, WEEKDAY_SHORT } from './catalog';
 import { reminderTimes } from './schedule';
-import type { Frequency, Habit, Reminder } from './types';
+import type { Frequency, Habit, HabitKind, HabitSource, Reminder } from './types';
 
 export function describeFrequency(f: Frequency): string {
   switch (f.type) {
@@ -29,6 +29,23 @@ export function describeReminder(r: Reminder): string {
 export function describeProgress(habit: Pick<Habit, 'kind' | 'target' | 'unit'>, value: number): string {
   if (habit.kind === 'check') return value >= habit.target ? 'Hecho' : 'Pendiente';
   return `${value}/${habit.target}${habit.unit ? ` ${habit.unit}` : ''}`;
+}
+
+export const KIND_LABEL: Record<HabitKind, string> = { check: 'Sí/No', count: 'Cantidad', limit: 'Límite' };
+
+/** "Entreno terminado: Pierna", "2 comidas con kcal"… `routineName` undefined = the routine was deleted. */
+export function describeSource(source: HabitSource, routineName?: string): string {
+  switch (source.type) {
+    case 'training':
+      if (source.routineId === null) return 'Entreno terminado';
+      return `Entreno terminado: ${routineName ?? 'rutina borrada'}`;
+    case 'chinese':
+      return 'Repasos de chino terminados';
+    case 'finance':
+      return 'Movimiento apuntado en Finanzas';
+    case 'meals':
+      return `${source.count} ${source.count === 1 ? 'comida' : 'comidas'} con kcal`;
+  }
 }
 
 export const daysLabel = (n: number) => `${n} ${n === 1 ? 'día' : 'días'}`;

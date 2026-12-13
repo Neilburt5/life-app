@@ -3,7 +3,7 @@ import { buildPushSync, SKIP_FOREVER, type PushPlanInput } from '../../src/modul
 import type { Habit } from '../../src/modules/habits/domain/types';
 
 const habit = (over: Partial<Habit>): Habit => ({
-  id: 'h', name: 'Leer', icon: '📖', color: '#000', kind: 'check', target: 1, unit: '', step: 1, frequency: { type: 'daily' }, time: null,
+  id: 'h', name: 'Leer', icon: '📖', color: '#000', kind: 'check', target: 1, unit: '', step: 1, frequency: { type: 'daily' }, time: null, source: null,
   reminders: [{ id: 'r1', type: 'at', time: '21:00' }], startDate: '2026-01-01', archived: false, createdAt: '', updatedAt: '', ...over,
 });
 

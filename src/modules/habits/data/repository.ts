@@ -14,7 +14,8 @@ function clean(d: HabitDraft): HabitDraft {
     name: d.name.trim(),
     unit: check ? '' : d.unit.trim(),
     target: check ? 1 : d.target,
-    step: check ? 1 : d.step,
+    step: d.kind === 'count' ? d.step : 1,
+    source: check ? d.source : null,
     frequency: d.frequency.type === 'weekdays' ? { type: 'weekdays', days: [...d.frequency.days].sort((a, b) => a - b) } : d.frequency,
   };
 }

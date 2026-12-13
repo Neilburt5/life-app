@@ -1,7 +1,7 @@
 import type { BackupTables } from '../../data/backupFormat';
 import type { SheetRows } from '../../services/excelExport';
 import type { IsoDay } from '../../shared/dates';
-import { describeFrequency, describeReminder } from './domain/describe';
+import { describeFrequency, describeReminder, describeSource, KIND_LABEL } from './domain/describe';
 import { expectedTime, groupLogs } from './domain/schedule';
 import { completionRate, streaks } from './domain/stats';
 import type { Habit, HabitLog } from './domain/types';
@@ -12,6 +12,7 @@ export function habitSheets(tables: BackupTables, today: IsoDay): Record<string,
   const logs = (tables.habitLogs ?? []) as HabitLog[];
   const byHabit = groupLogs(logs);
   const byId = new Map(habits.map((h) => [h.id, h]));
+  const routineNames = new Map(((tables.routines ?? []) as { id: string; name: string }[]).map((r) => [r.id, r.name]));
 
   const habitRows = habits.map((h) => {
     const values = byHabit.get(h.id) ?? new Map();
@@ -20,13 +21,14 @@ export function habitSheets(tables: BackupTables, today: IsoDay): Record<string,
     return {
       Hábito: h.name,
       Icono: h.icon,
-      Tipo: h.kind === 'check' ? 'Sí/No' : 'Cantidad',
+      Tipo: KIND_LABEL[h.kind],
       Objetivo: h.target,
       Unidad: h.unit || null,
       'Suma por toque': h.step,
       Frecuencia: describeFrequency(h.frequency),
       'Hora prevista': expectedTime(h),
       Recordatorios: h.reminders.map(describeReminder).join('; ') || null,
+      'Se marca solo con': h.source ? describeSource(h.source, h.source.type === 'training' && h.source.routineId ? routineNames.get(h.source.routineId) : undefined) : null,
       Inicio: h.startDate,
       Archivado: h.archived ? 1 : 0,
       'Racha actual (días)': s.current,

@@ -1,8 +1,10 @@
 import { isIsoDay } from '../../../shared/dates';
 import { isClockTime } from './schedule';
-import type { Frequency, Habit, HabitLog, Reminder } from './types';
+import type { Frequency, Habit, HabitLog, HabitSource, Reminder } from './types';
 
-export type HabitDraft = Pick<Habit, 'name' | 'icon' | 'color' | 'kind' | 'target' | 'unit' | 'step' | 'frequency' | 'time' | 'reminders' | 'startDate'>;
+export type HabitDraft = Pick<Habit, 'name' | 'icon' | 'color' | 'kind' | 'target' | 'unit' | 'step' | 'frequency' | 'time' | 'reminders' | 'source' | 'startDate'>;
+
+export const MAX_MEALS_SOURCE = 10;
 
 const isInt = (v: unknown, min: number, max: number): v is number => Number.isInteger(v) && (v as number) >= min && (v as number) <= max;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -22,6 +24,21 @@ export function isReminder(v: unknown): v is Reminder {
   return false;
 }
 
+export function isHabitSource(v: unknown): v is HabitSource {
+  if (!isObj(v)) return false;
+  switch (v.type) {
+    case 'training':
+      return v.routineId === null || typeof v.routineId === 'string';
+    case 'chinese':
+    case 'finance':
+      return true;
+    case 'meals':
+      return isInt(v.count, 1, MAX_MEALS_SOURCE);
+    default:
+      return false;
+  }
+}
+
 /** Messages in Spanish for the form; empty when valid. */
 export function validateHabit(d: HabitDraft): string[] {
   const errors: string[] = [];
@@ -31,6 +48,8 @@ export function validateHabit(d: HabitDraft): string[] {
     if (!isInt(d.target, 1, 100_000)) errors.push('El objetivo tiene que ser un número entero mayor que 0.');
     if (!isInt(d.step, 1, 100_000)) errors.push('Lo que suma cada toque tiene que ser un número entero mayor que 0.');
   }
+  if (d.kind === 'limit' && !isInt(d.target, 0, 100_000)) errors.push('El límite tiene que ser un número entero, 0 o más.');
+  if (d.source !== null && (d.kind !== 'check' || !isHabitSource(d.source))) errors.push('Solo los hábitos Sí / No se pueden marcar solos.');
   const freqType: string = d.frequency.type;
   if (!isFrequency(d.frequency)) errors.push(freqType === 'weekdays' ? 'Elige al menos un día.' : 'La frecuencia no es válida.');
   if (d.time !== null && !isClockTime(d.time)) errors.push('La hora no es válida.');
@@ -39,14 +58,23 @@ export function validateHabit(d: HabitDraft): string[] {
   return errors;
 }
 
-/** Backup row validators. */
+const isTarget = (kind: unknown, target: unknown) =>
+  kind === 'limit' ? isInt(target, 0, 100_000) : (kind === 'check' || kind === 'count') && isInt(target, 1, 100_000);
+
+/** Backup row validators. `source` may be missing (backups before v9): read as null by habitFromBackup. */
 export function isHabit(v: unknown): v is Habit {
   return (
     isObj(v) && typeof v.id === 'string' && typeof v.name === 'string' && typeof v.icon === 'string' && typeof v.color === 'string' &&
-    (v.kind === 'check' || v.kind === 'count') && isInt(v.target, 1, 100_000) && typeof v.unit === 'string' && isInt(v.step, 1, 100_000) &&
+    isTarget(v.kind, v.target) && typeof v.unit === 'string' && isInt(v.step, 1, 100_000) &&
     isFrequency(v.frequency) && (v.time === null || isClockTime(v.time)) && Array.isArray(v.reminders) && v.reminders.every(isReminder) &&
+    (v.source === undefined || v.source === null || (v.kind === 'check' && isHabitSource(v.source))) &&
     isIsoDay(v.startDate) && typeof v.archived === 'boolean' && typeof v.createdAt === 'string' && typeof v.updatedAt === 'string'
   );
+}
+
+export function habitFromBackup(row: unknown): Habit {
+  const h = row as Habit;
+  return { ...h, source: h.source ?? null };
 }
 
 export function isHabitLog(v: unknown): v is HabitLog {

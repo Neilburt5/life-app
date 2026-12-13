@@ -54,6 +54,7 @@ function HabitEditor({ existing, defaultColor }: { existing?: Habit; defaultColo
       target: kind === 'count' ? toInt(target) : 1,
       step: kind === 'count' ? toInt(step) : 1,
       time: time === '' ? null : time,
+      source: existing?.source ?? null,
     };
     const found = validateHabit(draft);
     setErrors(found);

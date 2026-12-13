@@ -97,6 +97,14 @@ export class LifeDatabase extends Dexie {
           if (m.proteinG === undefined) m.proteinG = null;
         }),
       );
+    // v9 (phase 9): habits gain `source` (auto-tick; existing habits get null) and the 'limit' kind. No new index.
+    this.version(9)
+      .stores({})
+      .upgrade((tx) =>
+        tx.table('habits').toCollection().modify((h: Record<string, unknown>) => {
+          if (h.source === undefined) h.source = null;
+        }),
+      );
   }
 }
 
