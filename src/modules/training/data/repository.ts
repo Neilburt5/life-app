@@ -192,9 +192,12 @@ export function createTrainingRepository(db: LifeDatabase, clock: () => Date = (
 
     /* ---------- Meals ---------- */
 
-    async saveMeal(draft: Pick<Meal, 'day' | 'time' | 'type' | 'text' | 'photo'> & { id?: string }): Promise<string> {
+    async saveMeal(draft: Pick<Meal, 'day' | 'time' | 'type' | 'text' | 'photo'> & Partial<Pick<Meal, 'kcal' | 'proteinG'>> & { id?: string }): Promise<string> {
       const now = nowIso();
-      const data = { day: draft.day, time: draft.time, type: draft.type, text: draft.text.trim(), photo: draft.photo };
+      const data = {
+        day: draft.day, time: draft.time, type: draft.type, text: draft.text.trim(), photo: draft.photo,
+        kcal: draft.kcal ?? null, proteinG: draft.proteinG ?? null,
+      };
       if (draft.id) {
         const existing = await db.meals.get(draft.id);
         if (!existing) throw new Error('La comida ya no existe.');

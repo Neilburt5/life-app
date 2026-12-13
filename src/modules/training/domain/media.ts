@@ -23,6 +23,13 @@ const isStr = (v: unknown): v is string => typeof v === 'string';
 const isClock = (v: unknown) => isStr(v) && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
 const isSide = (v: unknown) => Number.isInteger(v) && (v as number) > 0 && (v as number) <= 10_000;
 
+/** Upper bounds for one meal (a typo guard, not nutrition advice). */
+export const MAX_MEAL_KCAL = 10_000;
+export const MAX_MEAL_PROTEIN_G = 1_000;
+const isIntIn = (v: unknown, max: number) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= max;
+/** null, or missing in backups older than v8. */
+const isOptIntIn = (v: unknown, max: number) => v === undefined || v === null || isIntIn(v, max);
+
 /* ---------- Backup form: photos as data URLs ---------- */
 
 export function isProgressPhotoRow(v: unknown): boolean {
@@ -36,7 +43,8 @@ export function isMealRow(v: unknown): boolean {
   return (
     isObj(v) && isStr(v.id) && isIsoDay(v.day) && (v.time === null || isClock(v.time)) &&
     (MEAL_TYPES as unknown[]).includes(v.type) && isStr(v.text) && v.text.length <= 1000 &&
-    (v.photo === null || isDataUrl(v.photo)) && isStr(v.createdAt) && isStr(v.updatedAt)
+    (v.photo === null || isDataUrl(v.photo)) && isOptIntIn(v.kcal, MAX_MEAL_KCAL) && isOptIntIn(v.proteinG, MAX_MEAL_PROTEIN_G) &&
+    isStr(v.createdAt) && isStr(v.updatedAt)
   );
 }
 
@@ -57,17 +65,19 @@ export async function mealToBackup(row: unknown, options: ExportOptions): Promis
 }
 
 export function mealFromBackup(row: unknown): unknown {
-  const m = row as Omit<Meal, 'photo'> & { photo: string | null };
-  return { ...m, photo: m.photo ? dataUrlToBlob(m.photo) : null };
+  const m = row as Omit<Meal, 'photo' | 'kcal' | 'proteinG'> & { photo: string | null; kcal?: number | null; proteinG?: number | null };
+  return { ...m, photo: m.photo ? dataUrlToBlob(m.photo) : null, kcal: m.kcal ?? null, proteinG: m.proteinG ?? null };
 }
 
 /** Meal form check. */
-export function validateMeal(d: Pick<Meal, 'day' | 'time' | 'text' | 'photo'>): string[] {
+export function validateMeal(d: Pick<Meal, 'day' | 'time' | 'text' | 'photo'> & Partial<Pick<Meal, 'kcal' | 'proteinG'>>): string[] {
   const errors: string[] = [];
   if (!isIsoDay(d.day)) errors.push('La fecha no es válida.');
   if (d.time !== null && !isClock(d.time)) errors.push('La hora no es válida.');
   if (d.text.trim() === '' && !d.photo) errors.push('Escribe qué has comido o añade una foto.');
   if (d.text.length > 1000) errors.push('La descripción es demasiado larga.');
+  if (d.kcal != null && !isIntIn(d.kcal, MAX_MEAL_KCAL)) errors.push(`Las kcal deben ser un número entero entre 0 y ${MAX_MEAL_KCAL.toLocaleString('es-ES')}.`);
+  if (d.proteinG != null && !isIntIn(d.proteinG, MAX_MEAL_PROTEIN_G)) errors.push(`La proteína debe ser un número entero de gramos entre 0 y ${MAX_MEAL_PROTEIN_G}.`);
   return errors;
 }
 

@@ -6,6 +6,7 @@ import { habitsModule } from '../modules/habits/module';
 import { trainingModule } from '../modules/training/module';
 import { chineseModule } from '../modules/chinese/module';
 import { tradingModule } from '../modules/trading/module';
+import { nutritionModule } from '../modules/nutrition/module';
 
 /**
  * What each module contributes to the global backup and the Excel export.
@@ -18,6 +19,6 @@ export interface ModuleData {
   sheets?: (data: BackupTables, today: IsoDay) => Record<string, SheetRows>;
 }
 
-export const MODULES: ModuleData[] = [financeModule, habitsModule, trainingModule, chineseModule, tradingModule];
+export const MODULES: ModuleData[] = [financeModule, habitsModule, trainingModule, chineseModule, tradingModule, nutritionModule];
 
 export const allTableSpecs = (modules: ModuleData[] = MODULES): TableSpec[] => modules.flatMap((m) => m.tables);

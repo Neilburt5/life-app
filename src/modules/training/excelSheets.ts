@@ -88,7 +88,7 @@ export function trainingSheets(tables: BackupTables): Record<string, SheetRows> 
   const byDay = new Map<string, Meal[]>();
   for (const m of meals) byDay.set(m.day, [...(byDay.get(m.day) ?? []), m]);
   const mealRows = [...byDay.keys()].sort().reverse().flatMap((day) =>
-    sortMeals(byDay.get(day) ?? []).map((m) => ({ Fecha: m.day, Hora: m.time, Tipo: MEAL_LABELS[m.type], Descripción: m.text, ID: m.id })),
+    sortMeals(byDay.get(day) ?? []).map((m) => ({ Fecha: m.day, Hora: m.time, Tipo: MEAL_LABELS[m.type], Descripción: m.text, Kcal: m.kcal ?? null, 'Proteína (g)': m.proteinG ?? null, ID: m.id })),
   );
 
   return {

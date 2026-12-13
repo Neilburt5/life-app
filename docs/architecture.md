@@ -128,3 +128,13 @@ tradePlans  id (day|symbol|side|entryTime), day, symbol, side, setup, entryTime,
 ```
 
 Device-local in `meta`: `trading.account` (account shown in Diario/Estadísticas), `trading.eurPerUsd` (last rate typed). The real account appears in Finanzas as the investment with id `trading-real`.
+
+- **v8 (Phase 8):** Nutrición (module `src/modules/nutrition`, screens inside Entreno). Meals gain `kcal` and `proteinG` (whole numbers or null; the upgrade sets null on old rows, older backups read as null). Totals, weight trend and the maintenance estimate are derived (T65).
+
+```text
+meals              … + kcal (int | null), proteinG (int g | null)
+savedMeals         id, name, type (MealType | null), text, kcal, proteinG, uses, lastUsedAt, createdAt, updatedAt
+nutritionDays      day (key), complete (bool), updatedAt          only complete days count in the estimate
+nutritionSettings  id ('goal'), kcal, proteinG (daily targets | null), weightGoal (lose|keep|gain | null),
+                   paceG (g/week: lose 250/500/750, gain 250/500, keep 0), updatedAt
+```

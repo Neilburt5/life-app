@@ -122,7 +122,7 @@ export interface ProgressPhoto {
 
 export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 
-/** A meal: what and when, optional photo. No calories. */
+/** A meal: what and when, optional photo, optional kcal and protein (phase 8). */
 export interface Meal {
   id: string;
   day: IsoDay;
@@ -131,6 +131,10 @@ export interface Meal {
   type: MealType;
   text: string;
   photo: Blob | null;
+  /** Whole kcal, or null when not counted. Rows from before v8 / backup v8 are read as null. */
+  kcal: number | null;
+  /** Whole grams of protein, or null. */
+  proteinG: number | null;
   createdAt: string;
   updatedAt: string;
 }

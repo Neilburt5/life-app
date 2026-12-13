@@ -2,6 +2,7 @@ import Dexie, { type Table } from 'dexie';
 import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
 import type { Habit, HabitLog } from '../modules/habits/domain/types';
 import type { Card as ZhCard, Deck as ZhDeck, Note as ZhNote, ReviewLog as ZhReviewLog } from '../modules/chinese/domain/types';
+import type { NutritionDay, NutritionGoal, SavedMeal } from '../modules/nutrition/domain/types';
 import type { Fill as TradeFill, TradePlan } from '../modules/trading/domain/types';
 import type { BodyWeight, CustomExercise, Meal, ProgressPhoto, Routine, Workout } from '../modules/training/domain/types';
 
@@ -35,6 +36,9 @@ export class LifeDatabase extends Dexie {
   zhReviews!: Table<ZhReviewLog, string>;
   tradeFills!: Table<TradeFill, string>;
   tradePlans!: Table<TradePlan, string>;
+  savedMeals!: Table<SavedMeal, string>;
+  nutritionDays!: Table<NutritionDay, string>;
+  nutritionSettings!: Table<NutritionGoal, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -80,6 +84,19 @@ export class LifeDatabase extends Dexie {
       tradeFills: 'id, account, day',
       tradePlans: 'id, day',
     });
+    // v8 (phase 8): Nutrición. Meals gain kcal and protein (existing rows get null); saved meals, complete days, goals.
+    this.version(8)
+      .stores({
+        savedMeals: 'id',
+        nutritionDays: 'day',
+        nutritionSettings: 'id',
+      })
+      .upgrade((tx) =>
+        tx.table('meals').toCollection().modify((m: Record<string, unknown>) => {
+          if (m.kcal === undefined) m.kcal = null;
+          if (m.proteinG === undefined) m.proteinG = null;
+        }),
+      );
   }
 }
 
