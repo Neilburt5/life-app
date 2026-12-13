@@ -1,4 +1,4 @@
-import { isIsoDay } from '../../../shared/dates';
+import { parseShortcutDate, splitShortcutLine } from '../../../shared/shortcutFile';
 import { parseMoney } from './money';
 import type { Cents, IsoDay } from './types';
 
@@ -22,29 +22,11 @@ export interface ApplePayParse {
   invalid: string[];
 }
 
-function parseDate(text: string): IsoDay | null {
-  const t = text.trim();
-  const iso = t.slice(0, 10);
-  if (isIsoDay(iso)) return iso;
-  // 9/12/2026 or 09-12-2026, optionally followed by a time.
-  const m = t.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/);
-  if (m) {
-    const day = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-    if (isIsoDay(day)) return day;
-  }
-  return null;
-}
-
 function parseAmount(text: string): Cents | null {
   // Shortcuts may give "12,50 €", "€12.50", "EUR 12,50" or "12.5".
   const cleaned = text.replace(/eur|€/gi, '').replace(/[\s\u00a0]/g, '');
   const cents = parseMoney(cleaned, true);
   return cents === null ? null : Math.abs(cents);
-}
-
-function splitLine(line: string): string[] {
-  const sep = line.includes('|') ? '|' : line.includes('\t') ? '\t' : ';';
-  return line.split(sep).map((p) => p.trim());
 }
 
 export function parseApplePayFile(text: string): ApplePayParse {
@@ -54,8 +36,8 @@ export function parseApplePayFile(text: string): ApplePayParse {
   for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (line === '') continue;
-    const [dateText = '', amountText = '', merchant = '', card = ''] = splitLine(line);
-    const date = parseDate(dateText);
+    const [dateText = '', amountText = '', merchant = '', card = ''] = splitShortcutLine(line);
+    const date = parseShortcutDate(dateText);
     const amount = parseAmount(amountText);
     if (!date || amount === null || amount === 0) {
       invalid.push(line);
