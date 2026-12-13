@@ -139,3 +139,11 @@ nutritionDays      day (key), complete (bool), updatedAt          only complete 
 nutritionSettings  id ('goal'), kcal, proteinG (daily targets | null), weightGoal (lose|keep|gain | null),
                    paceG (g/week: lose 250/500/750, gain 250/500, keep 0), updatedAt
 ```
+- **v9 (Phase 9):** habit sources and limits (T67, T68). No new table or index; the upgrade sets `source: null` on old habits, older backups read as null.
+
+```text
+habits     … + kind check|count|limit (limit: target = maximum, 0 allowed; unit 'min' = time, shown as h + min)
+               + source null | {training, routineId|null} | {chinese} | {finance} | {meals, count 1..10}   (check habits only)
+habitLogs  value 0 is kept as a row for a manual untick of a source day, and for a limit logged as 0
+```
+Days a source marks are derived (`habits/domain/sources.ts` → effective values), never stored; `habits/data/sourceFacts.ts` reads only the tables the linked habits need.
