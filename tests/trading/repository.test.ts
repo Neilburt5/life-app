@@ -194,6 +194,20 @@ describe('trading repository', () => {
   });
 });
 
+describe('link with Finanzas from the real portfolio', () => {
+  it('uses cash + shares at cost × the import rate; later real imports update it, paper never', async () => {
+    await repo.importPortfolio({ cashCents: 50000, positions: [{ symbol: 'MSFT', shares: 2, costCents: 84000 }] }, 'real', 0.9, '2026-12-13');
+    expect(await repo.db.financeInvestments.count()).toBe(0); // adding it stays the owner's choice
+    const inv = await repo.syncFinance({ investedCents: 120000, pnlUsdCents: 999, eurPerUsd: 0.5, today: '2026-12-13' });
+    expect(inv).toMatchObject({ id: 'trading-real', invested: 120000, value: 120600 }); // 1340 $ × 0.9
+    expect(await repo.lastRate()).toBe(0.9); // the typed 0.5 is not used with a portfolio
+    await repo.importPortfolio({ cashCents: 140000, positions: [] }, 'real', 0.95, '2026-12-14');
+    expect(await repo.db.financeInvestments.get('trading-real')).toMatchObject({ invested: 120000, value: 133000, valuedOn: '2026-12-14' });
+    await repo.importPortfolio({ cashCents: 1, positions: [] }, 'paper', 0.95, '2026-12-15');
+    expect((await repo.db.financeInvestments.get('trading-real'))?.value).toBe(133000);
+  });
+});
+
 describe('link with Finanzas', () => {
   it('creates and then updates the real account in Patrimonio', async () => {
     const first = await repo.syncFinance({ investedCents: 500000, pnlUsdCents: 10000, eurPerUsd: 0.9, today: '2026-12-13' });

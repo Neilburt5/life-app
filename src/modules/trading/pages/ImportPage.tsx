@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { formatDayShort } from '../../../shared/dates';
+import { formatDayShort, todayIso } from '../../../shared/dates';
 import { Errors, Field, Segmented } from '../../../shared/ui';
 import { TradingHeader } from '../components/TradingHeader';
 import { setShownAccount } from '../data/settings';
@@ -60,7 +60,7 @@ export function ImportPage() {
           events += (await tradingRepo.importDecisions(p.file.decisions, account)).events;
         } else if (p.file?.kind === 'portfolio' && eurPerUsd !== null) {
           anyAccount = true;
-          await tradingRepo.importPortfolio(p.file.portfolio, account, eurPerUsd);
+          await tradingRepo.importPortfolio(p.file.portfolio, account, eurPerUsd, todayIso());
           portfolio = true;
         } else if (p.file?.kind === 'plan') {
           await tradingRepo.importPlan(p.file.plan);

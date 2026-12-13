@@ -38,12 +38,17 @@ export function createTradingRepository(db: LifeDatabase, clock: () => Date = ()
       });
     },
 
-    /** Keeps only the last portfolio.json of each account; remembers the rate. */
-    async importPortfolio(draft: PortfolioDraft, account: TradeAccount, eurPerUsd: number): Promise<TradePortfolio> {
+    /**
+     * Keeps only the last portfolio.json of each account; remembers the rate. A real portfolio also
+     * updates "Trading (real)" in Finanzas when it is already there (adding it stays the owner's choice).
+     */
+    async importPortfolio(draft: PortfolioDraft, account: TradeAccount, eurPerUsd: number, today: IsoDay = clock().toISOString().slice(0, 10)): Promise<TradePortfolio> {
       const portfolio: TradePortfolio = { ...draft, account, eurPerUsd, importedAt: nowIso() };
-      await db.transaction('rw', db.tradePortfolios, db.meta, async () => {
+      await db.transaction('rw', db.tradePortfolios, db.meta, db.financeInvestments, async () => {
         await db.tradePortfolios.put(portfolio);
         await db.meta.put({ key: RATE_KEY, value: eurPerUsd });
+        const existing = account === 'real' ? await db.financeInvestments.get(FINANCE_INVESTMENT_ID) : undefined;
+        if (existing) await db.financeInvestments.put(tradingInvestment(existing, { investedCents: null, pnlUsdCents: 0, eurPerUsd, portfolio, today, nowIso: nowIso() }));
       });
       return portfolio;
     },
@@ -64,11 +69,12 @@ export function createTradingRepository(db: LifeDatabase, clock: () => Date = ()
      * (device-local). `investedCents` is only needed the first time; later the Finanzas value is kept.
      */
     async syncFinance(input: { investedCents: number | null; pnlUsdCents: UsdCents; eurPerUsd: number; today: IsoDay }) {
-      return db.transaction('rw', db.financeInvestments, db.meta, async () => {
+      return db.transaction('rw', db.financeInvestments, db.meta, db.tradePortfolios, async () => {
         const existing = await db.financeInvestments.get(FINANCE_INVESTMENT_ID);
-        const inv = tradingInvestment(existing, { ...input, nowIso: nowIso() });
+        const portfolio = (await db.tradePortfolios.get('real')) ?? null;
+        const inv = tradingInvestment(existing, { ...input, portfolio, nowIso: nowIso() });
         await db.financeInvestments.put(inv);
-        await db.meta.put({ key: RATE_KEY, value: input.eurPerUsd });
+        if (!portfolio) await db.meta.put({ key: RATE_KEY, value: input.eurPerUsd });
         return inv;
       });
     },
