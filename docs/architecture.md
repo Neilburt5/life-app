@@ -21,6 +21,7 @@ Services    src/services (backup file, Excel, share sheet, storage persistence)
 | Chino | `src/modules/chinese` | 4 |
 | Avisos push | `server/` + `src/modules/habits` | 5 |
 | Inversiones | `src/modules/trading` | 6 |
+| Salud (screens inside Entreno) | `src/modules/health` | 11 |
 
 ## Routes (HashRouter)
 Phase 8 adds `/entreno/mis-comidas` (list, one tap), `/entreno/mis-comidas/nueva|:id` (editor) and `/entreno/nutricion` (Gasto y objetivo).
@@ -32,6 +33,8 @@ Hábitos: `/habitos`, `/habitos/nuevo`, `/habitos/archivados`, `/habitos/:id` (d
 Chino (lazy-loaded): `/chino` (Estudiar), `/chino/estudiar[?mazo=]`, `/chino/mazos`, `/chino/estadisticas`, `/chino/importar`, `/chino/mazo/nuevo`, `/chino/mazo/:id` (notes), `/chino/mazo/:id/editar`, `/chino/nota/nueva[?mazo=]`, `/chino/nota/:id`.
 
 Finanzas: `/finanzas` (Resumen), `/finanzas/movimientos`, `/finanzas/suscripciones`, `/finanzas/patrimonio`, forms under `/finanzas/{nuevo,movimiento/:id,suscripcion/…,cuenta/…,inversion/…}`, `/finanzas/apple-pay`.
+
+Salud: `/entreno/salud` (a section of Entreno: summary, charts, sleep ↔ training, salud.txt import and shortcut steps).
 
 Inversiones: `/inversiones` (Diario), `/inversiones/estadisticas`, `/inversiones/importar`, `/inversiones/nueva` (manual trade), `/inversiones/operacion/:id` (trade: note, setup, rate, max loss). Pages load lazily.
 
@@ -158,3 +161,10 @@ tradePortfolios  account (key; only the last one), cashCents, positions [{symbol
 tradeSettings    id ('limits'), maxLossPerTradeCents, maxDailyLossCents, maxTradesPerDay, noEntriesBefore, noEntriesAfter (NY), updatedAt
 ```
 R, setup, stop, periods, drawdown and discipline are derived (`trading/domain/trades.ts`, `discipline.ts`); New York ↔ Madrid by rule in `trading/domain/time.ts`.
+- **v11 (Phase 11):** Salud (T72, T73).
+
+```text
+healthDays  day (key), steps, sleepMin, restingHr, activeKcal (each whole or null), importedAt
+habits      … + source {steps, min 1..100000}
+```
+Sleep on day D = the night ending on the morning of D. salud.txt is read by `health/domain/healthFile.ts` (dates and line splitting shared with Apple Pay in `shared/shortcutFile.ts`); averages, series and the sleep ↔ training split are derived (`health/domain/summary.ts`, `sleepTraining.ts`).

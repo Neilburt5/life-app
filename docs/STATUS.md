@@ -13,7 +13,7 @@
 | 8 | Nutrición: kcal and protein in meals, Mis comidas, daily goal, maintenance estimate | Done (confirmed on iPhone) |
 | 9 | Habits that tick themselves (sources) + "límite" habits (screen time, typed by hand) + reminder opens the habit | Done (confirmed on iPhone) |
 | 10 | Inversiones v2 (portfolio.json, R from max loss, events, manual trades, rate per trade, periods, drawdown, discipline, notes) | Done, waiting for iPhone check |
-| 11 | Salud via Shortcuts, sleep ↔ performance | Planned |
+| 11 | Salud via Shortcuts (steps, sleep, resting pulse, kcal), sleep ↔ performance, steps habit | Done, waiting for iPhone check |
 | 12 | Tu semana + Sunday push | Planned |
 | 13 | Chino: stroke-order writing, "origen" field | Planned |
 
@@ -130,11 +130,21 @@ Owner choice: Finanzas shows the last real portfolio.json (cash + shares at cost
 - [x] 316 tests
 - [ ] Owner check on the iPhone
 
+## Phase 11 — done (2026-12-13), waiting for iPhone check
+Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to set up and matter less); the screen hides measures that never arrive.
+- [x] Step 1: Dexie v11 / backup v11: `healthDays`; Excel SALUD; habit source "pasos ≥ N" (T72)
+- [x] Step 2: salud.txt reader (shared Shortcuts date/line reader with Apple Pay; last line of a day wins; flexible numbers and sleep units) and import that updates only the days in the file
+- [x] Step 3: Entreno → Salud: 7-day averages vs the week before, steps / sleep / resting pulse charts (30 or 90 days), import button, shortcut steps action by action and "¿No funciona?" (T73)
+- [x] Step 4: a workout shows the night's sleep; Salud compares workouts after ≥ 7 h with the rest (volume, length, records)
+- [x] Step 5: steps habit (form chip "Pasos", ticks itself from the imported steps)
+- [x] 334 tests
+- [ ] Owner check on the iPhone
+
 ## Brief updated (2026-12-13): gap against what is built
 The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these features are new or differ from what was built. Order approved by the owner (T64): see the phase table at the top.
 
 **Hábitos**
-- [x] Habits that tick themselves (shared source mechanism + sources: training done, Chinese reviews finished, finance entry today, N meals with kcal) (phase 9); steps ≥ N comes with Salud (phase 11)
+- [x] Habits that tick themselves (shared source mechanism + sources: training done, Chinese reviews finished, finance entry today, N meals with kcal) (phase 9); steps ≥ N (phase 11)
 - [x] A habit reminder opens the app on that habit, ready to mark (phase 9)
 - [x] "Límite" habits, e.g. screen time typed by hand, ✕ when over (phase 9)
 
@@ -147,7 +157,7 @@ The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these fe
 - [ ] Stroke-order writing (animation, traced, free with correction), optional "write the hanzi" card; Hanzi Writer after a licence check; stroke data cached in Dexie per character
 
 **Salud (new module)**
-- [ ] iOS Shortcut writes `iCloud Drive/Atajos/salud.txt` (`fecha|pasos|sueño|fc reposo|kcal activas`); import in Entreno → Salud; charts; sleep before each workout; sleep ↔ performance view; in-app instructions (action names to verify on the owner's iPhone)
+- [x] iOS Shortcut writes `iCloud Drive/Atajos/salud.txt` (`fecha|pasos|sueño|fc reposo|kcal activas`); import in Entreno → Salud; charts; sleep before each workout; sleep ↔ performance view; in-app instructions (phase 11; owner uses steps only)
 
 **Tu semana (new)**
 - [ ] Weekly screen (Sundays on Hoy + past weeks): training done vs planned, sets per muscle, records, habits %, kcal/protein, weight trend, TDEE, sleep, steps, spending/saving, Chinese reviews and streak; ↑/↓ vs last week; Sunday 20:00 push (time configurable)
