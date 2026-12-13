@@ -8,3 +8,8 @@ export async function suggestPinyin(hanzi: string): Promise<string> {
   const { pinyin } = await import('pinyin-pro');
   return pinyin(hanzi, { toneType: 'symbol', nonZh: 'removed' }).replace(/\s+/g, ' ').trim();
 }
+
+/** Fills in missing pinyin on the given notes (in place). */
+export async function fillPinyin(notes: { pinyin: string; hanzi: string }[]): Promise<void> {
+  for (const note of notes) if (note.pinyin === '') note.pinyin = await suggestPinyin(note.hanzi);
+}

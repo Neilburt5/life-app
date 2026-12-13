@@ -1,6 +1,6 @@
 import { addDays, type IsoDay } from '../../../shared/dates';
 import { dueDay } from './queue';
-import { MATURE_DAYS } from './scheduler';
+import { MATURE_DAYS } from './constants';
 import type { Card, Deck, ReviewLog } from './types';
 
 /** Cards of the directions each deck studies (disabled directions are left out of every count). */

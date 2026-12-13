@@ -19,6 +19,7 @@ export function ChinesePage() {
       <div className="screen">
         <ChineseHeader />
         <Empty text="Crea un mazo y añade palabras para empezar a repasar." to="/chino/mazo/nuevo" cta="Crear mazo" />
+        <Link to="/chino/importar" className="btn btn-secondary">Importar de Anki</Link>
       </div>
     );
   }

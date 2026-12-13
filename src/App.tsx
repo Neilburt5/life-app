@@ -1,11 +1,5 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { ChinesePage } from './modules/chinese/pages/ChinesePage';
-import { DeckForm } from './modules/chinese/pages/DeckForm';
-import { DeckPage } from './modules/chinese/pages/DeckPage';
-import { DecksPage } from './modules/chinese/pages/DecksPage';
-import { NoteForm } from './modules/chinese/pages/NoteForm';
-import { StatsPage } from './modules/chinese/pages/StatsPage';
-import { StudyPage } from './modules/chinese/pages/StudyPage';
 import { AccountForm } from './modules/finance/pages/AccountForm';
 import { ApplePayImport } from './modules/finance/pages/ApplePayImport';
 import { FinanceHome } from './modules/finance/pages/FinanceHome';
@@ -38,11 +32,23 @@ import { MorePage } from './shell/MorePage';
 import { SettingsPage } from './shell/SettingsPage';
 import { TabBar } from './shell/TabBar';
 import { UpdatePrompt } from './shell/UpdatePrompt';
+import { Loading } from './shared/ui';
+
+// Chino loads on first visit (it brings the FSRS scheduler); its files are precached, so it works offline.
+const ChinesePage = lazy(() => import('./modules/chinese/pages/ChinesePage').then((m) => ({ default: m.ChinesePage })));
+const DeckForm = lazy(() => import('./modules/chinese/pages/DeckForm').then((m) => ({ default: m.DeckForm })));
+const DeckPage = lazy(() => import('./modules/chinese/pages/DeckPage').then((m) => ({ default: m.DeckPage })));
+const DecksPage = lazy(() => import('./modules/chinese/pages/DecksPage').then((m) => ({ default: m.DecksPage })));
+const ImportPage = lazy(() => import('./modules/chinese/pages/ImportPage').then((m) => ({ default: m.ImportPage })));
+const NoteForm = lazy(() => import('./modules/chinese/pages/NoteForm').then((m) => ({ default: m.NoteForm })));
+const StatsPage = lazy(() => import('./modules/chinese/pages/StatsPage').then((m) => ({ default: m.StatsPage })));
+const StudyPage = lazy(() => import('./modules/chinese/pages/StudyPage').then((m) => ({ default: m.StudyPage })));
 
 export default function App() {
   return (
     <HashRouter>
       <main className="app with-tabs">
+        <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<TodayPage />} />
           <Route path="/habitos" element={<HabitsPage />} />
@@ -84,6 +90,7 @@ export default function App() {
           <Route path="/chino" element={<ChinesePage />} />
           <Route path="/chino/estudiar" element={<StudyPage />} />
           <Route path="/chino/estadisticas" element={<StatsPage />} />
+          <Route path="/chino/importar" element={<ImportPage />} />
           <Route path="/chino/mazos" element={<DecksPage />} />
           <Route path="/chino/mazo/nuevo" element={<DeckForm />} />
           <Route path="/chino/mazo/:id" element={<DeckPage />} />
@@ -93,6 +100,7 @@ export default function App() {
           <Route path="/ajustes" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </main>
       <TabBar />
       <UpdatePrompt />

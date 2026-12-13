@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { DeleteButton, Errors, Field, Loading, PageHeader } from '../../../shared/ui';
 import { chineseRepo } from '../data/repository';
 import { DIRECTION_LABELS } from '../domain/labels';
-import { DEFAULT_NEW_PER_DAY, DEFAULT_REVIEWS_PER_DAY } from '../domain/scheduler';
+import { DEFAULT_NEW_PER_DAY, DEFAULT_REVIEWS_PER_DAY } from '../domain/constants';
 import { DIRECTIONS, type Deck, type Direction } from '../domain/types';
 import { validateDeck } from '../domain/validation';
 import { useDecks, useNoteCounts } from '../hooks/useChinese';

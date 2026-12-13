@@ -1,13 +1,7 @@
 import { type Card as FsrsCard, fsrs, State } from 'ts-fsrs';
 import { toIsoDay } from '../../../shared/dates';
+import { RETENTION } from './constants';
 import type { Card, CardState, Direction, Grade, ReviewLog } from './types';
-
-/** Target probability of remembering a card when it comes due. */
-export const RETENTION = 0.9;
-export const DEFAULT_NEW_PER_DAY = 20;
-export const DEFAULT_REVIEWS_PER_DAY = 200;
-/** A review card with an interval of at least this many days counts as mature (as in Anki). */
-export const MATURE_DAYS = 21;
 
 const scheduler = fsrs({ request_retention: RETENTION, enable_fuzz: true, maximum_interval: 36500 });
 

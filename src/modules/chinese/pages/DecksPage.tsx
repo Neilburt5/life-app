@@ -26,7 +26,10 @@ export function DecksPage() {
       {searching ? (
         <SearchResults query={query} notes={searchNotes(notes, query)} deckName={deckName} />
       ) : decks.length === 0 ? (
-        <Empty text="Aún no tienes mazos. Crea uno para tus palabras." to="/chino/mazo/nuevo" cta="Crear mazo" />
+        <>
+          <Empty text="Aún no tienes mazos. Crea uno para tus palabras o trae los tuyos de Anki." to="/chino/mazo/nuevo" cta="Crear mazo" />
+          <Link to="/chino/importar" className="btn btn-secondary">Importar de Anki</Link>
+        </>
       ) : (
         <>
           <ul className="nav-list">
@@ -42,7 +45,10 @@ export function DecksPage() {
               </li>
             ))}
           </ul>
-          <Link to="/chino/mazo/nuevo" className="btn btn-secondary">Nuevo mazo</Link>
+          <div className="deck-actions">
+            <Link to="/chino/mazo/nuevo" className="btn btn-secondary">Nuevo mazo</Link>
+            <Link to="/chino/importar" className="btn btn-secondary">Importar de Anki</Link>
+          </div>
         </>
       )}
     </div>

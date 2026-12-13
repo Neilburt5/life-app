@@ -637,3 +637,4 @@ fieldset:disabled .chips { opacity: 0.55; }
 .zh-tiles div { display: flex; flex-direction: column-reverse; gap: 2px; }
 .zh-tiles dt { font-size: 0.82rem; color: var(--ink-soft); }
 .zh-tiles dd { margin: 0; font-size: 1.5rem; font-weight: 720; font-variant-numeric: tabular-nums; }
+.import-summary li { padding: 6px 0; }

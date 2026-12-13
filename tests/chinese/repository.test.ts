@@ -108,3 +108,18 @@ describe('chinese repository', () => {
     expect(parseBackup(text, allTableSpecs())).toMatchObject({ ok: false });
   });
 });
+
+describe('anki import into the database', () => {
+  it('adds the planned decks, notes and cards together', async () => {
+    const d = { id: 'd1', name: 'Anki', newPerDay: 20, reviewsPerDay: 200, directions: ['recognition' as const], position: 0, createdAt: '', updatedAt: '' };
+    const n = { id: 'n1', deckId: 'd1', hanzi: '好', pinyin: 'hǎo', meaning: 'bien', example: '', tags: [], createdAt: '', updatedAt: '' };
+    const { newCard } = await import('../../src/modules/chinese/domain/scheduler');
+    const cards = [newCard('n1', 'd1', 'recognition', 0, clockNow), newCard('n1', 'd1', 'production', 0, clockNow)];
+    const summary = { notes: 1, withProgress: 0, learningAsNew: 0, newCards: 1, duplicates: 0, empty: 0, suspended: 0, decksCreated: 1 };
+    await repo.importPlan({ decks: [d], notes: [n], cards, summary, needPinyin: [] });
+    expect([await repo.db.zhDecks.count(), await repo.db.zhNotes.count(), await repo.db.zhCards.count()]).toEqual([1, 1, 2]);
+    // A clash rolls everything back.
+    await expect(repo.importPlan({ decks: [{ ...d, id: 'd2' }], notes: [n], cards: [], summary, needPinyin: [] })).rejects.toThrow();
+    expect(await repo.db.zhDecks.count()).toBe(1);
+  });
+});

@@ -1,4 +1,5 @@
 import { type LifeDatabase, db as defaultDb } from '../../../data/db';
+import type { ImportPlan } from '../domain/anki';
 import { answerCard, newCard } from '../domain/scheduler';
 import { DIRECTIONS, type Card, type Deck, type Grade, type Note } from '../domain/types';
 import { type DeckDraft, hanziKey, type NoteDraft } from '../domain/validation';
@@ -95,6 +96,15 @@ export function createChineseRepository(db: LifeDatabase, clock: () => Date = ()
       await db.transaction('rw', db.zhNotes, db.zhCards, async () => {
         await db.zhCards.where('noteId').equals(id).delete();
         await db.zhNotes.delete(id);
+      });
+    },
+
+    /** Adds an Anki import (decks, notes, cards) in one transaction: all or nothing. */
+    async importPlan(plan: ImportPlan): Promise<void> {
+      await db.transaction('rw', db.zhDecks, db.zhNotes, db.zhCards, async () => {
+        await db.zhDecks.bulkAdd(plan.decks);
+        await db.zhNotes.bulkAdd(plan.notes);
+        await db.zhCards.bulkAdd(plan.cards);
       });
     },
 
