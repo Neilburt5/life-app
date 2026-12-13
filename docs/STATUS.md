@@ -92,3 +92,37 @@ Owner choices: the logo's palette (warm black, cream, leaf green, gold) in light
 - [x] Step 5: name "Home", icons from the logo (`scripts/make-icons.ps1`), favicon, logo in Ajustes
 - [x] 244 tests
 - [ ] Owner check on the iPhone
+
+## Brief updated (2026-12-13): gap against what is built
+The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these features are new or differ from what was built. Proposed phases below, **waiting for the owner's OK on the order**.
+
+**Hábitos**
+- [ ] Habits that tick themselves (shared source mechanism + sources: training done, Chinese reviews finished, finance entry today, N meals with kcal, steps ≥ N)
+- [ ] A habit reminder opens the app on that habit, ready to mark (today it opens Hoy)
+
+**Entreno**
+- [ ] Meals: kcal and protein (optional), "Mis comidas" (saved meals, one tap, sorted by use), optional daily kcal/protein goal, Hoy shows done/left, days without kcal don't count as 0
+- [ ] Maintenance estimate (MacroFactor style): weight trend EMA α≈0.1, TDEE over 21 days, needs 14 days with kcal + 2 weigh-ins/week, goal lose/keep/gain with pace, history chart; tests on synthetic series
+
+**Chino**
+- [ ] Note field "origen"
+- [ ] Stroke-order writing (animation, traced, free with correction), optional "write the hanzi" card; Hanzi Writer after a licence check; stroke data cached in Dexie per character
+
+**Salud (new module)**
+- [ ] iOS Shortcut writes `iCloud Drive/Atajos/salud.txt` (`fecha|pasos|sueño|fc reposo|kcal activas`); import in Entreno → Salud; charts; sleep before each workout; sleep ↔ performance view; in-app instructions (action names to verify on the owner's iPhone)
+
+**Tu semana (new)**
+- [ ] Weekly screen (Sundays on Hoy + past weeks): training done vs planned, sets per muscle, records, habits %, kcal/protein, weight trend, TDEE, sleep, steps, spending/saving, Chinese reviews and streak; ↑/↓ vs last week; Sunday 20:00 push (time configurable)
+
+**Inversiones (differs from T54–T57)**
+- [ ] Import `portfolio.json` too; Finanzas link becomes "Trading (bróker)" = cash + positions of the last real portfolio at the typed rate (today: money in + closed P&L)
+- [ ] R = result ÷ planned max loss from broker.json (today: from plan.json risk per share)
+- [ ] Rejected/failed orders kept as events (Excel EVENTOS)
+- [ ] Manual trades
+- [ ] EUR/USD rate typed at import, editable per trade; show USD and EUR; times shown in Madrid
+- [ ] Stats by period (week, month, all), max drawdown
+- [ ] Discipline: % with stop, days over the daily loss limit, trades outside the time window; limits configurable
+- [ ] Per-trade note and setup tag
+
+**Avisos**
+- [ ] `docs/push.md`: step-by-step Worker deploy for a first-timer (today a short section in architecture.md)

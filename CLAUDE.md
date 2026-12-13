@@ -1,8 +1,8 @@
 # Life App — rules for Claude
 
-Personal iPhone PWA: habits, training, finance, Chinese study, trading journal.
+Personal iPhone PWA **"Home"**: habits, training (with nutrition), finance, Chinese study, iPhone Health data (via Shortcuts), weekly summary, trading journal.
 Reference implementation: `../finance-tracker` (copy and adapt, don't reinvent).
-Full spec: `docs/` (decisions, architecture, status).
+Full spec: `docs/prompt.md` (owner's brief, Spanish, source of truth for features) + `docs/decisions.md` (later owner decisions win over the brief), `docs/architecture.md`, `docs/STATUS.md`.
 
 ## Working model
 - Work in phases and small steps. **Propose the plan of a phase and wait for OK** before coding it.
@@ -23,7 +23,14 @@ Full spec: `docs/` (decisions, architecture, status).
 - One Dexie database `life-app`. Every schema change is a new `version(n)`; never edit an existing one. Every new field also goes into the backup (with `schemaVersion`) and the Excel export.
 - One JSON backup for the whole app. Restore never overwrites, only adds what is missing.
 - Deletes need two taps. No UI error may lose data.
-- Out of scope: calendar, email, golf.
+- Out of scope: calendar, email, golf (golf stays in its own app).
+- Inversiones never talks to a broker or sends orders: it only imports day-trader-skill files (D11).
+
+## Cross-module features (each module plugs in its own part)
+- **Habit sources:** a habit can be linked to a source that ticks it automatically (training done, Chinese reviews finished, finance entry today, meals with kcal, steps ≥ N). One shared mechanism; each module adds its source. Manual untick always wins.
+- **Tu semana:** weekly summary; each module adds a block compared with the previous week (↑/↓), hidden when the module has no data.
+- **File imports from iOS Shortcuts** (Apple Pay, Health) share one pattern: a text file in iCloud Drive, a flexible date reader, last line wins, in-app step-by-step instructions with "¿No funciona?".
+- **Licences:** before adding a dependency or bundled data (e.g. Hanzi Writer + Make Me a Hanzi stroke data), check its licence, record it in decisions.md and ask if it imposes conditions.
 
 ## Design
 - Palette of the Home logo (phase 7): light = ivory paper `#f5f1e9`, warm near-black ink `#1d1b17`; dark = warm black `#0f0e0c`, cream ink `#f1e8da`; leaf-green accent, gold details, green/red only for money. Public Sans, double accounting underline on totals. One discreet accent per module (icon + chart).
