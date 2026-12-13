@@ -21,10 +21,14 @@ export function formatQty(qty: number): string {
 }
 
 export function formatR(r: number): string {
-  const v = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(r));
-  return `${r < 0 ? '−' : r > 0 ? '+' : ''}${v} R`;
+  const rounded = Math.round(r * 100) / 100;
+  const v = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(rounded));
+  return `${rounded < 0 ? '−' : rounded > 0 ? '+' : ''}${v} R`;
 }
 
 export function formatPct(ratio: number): string {
   return `${Math.round(ratio * 100)} %`;
 }
+
+/** CSS class for a P&L amount: green/red only for money, nothing for zero. */
+export const pnlTone = (cents: number | null): string => (cents === null || cents === 0 ? '' : cents > 0 ? 'tone-income' : 'tone-expense');

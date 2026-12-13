@@ -7,3 +7,5 @@ export const CHART_SLOT_1 = '#4a7fd6';
 export const CHART_SLOT_2 = '#d08a1e';
 /** Chino accent, for its single-series charts (4.4:1 on white). */
 export const CHART_CHINESE = '#b0663c';
+/** Inversiones accent, for its single-series charts (passes the palette checks on white). */
+export const CHART_TRADING = '#8a6cc4';

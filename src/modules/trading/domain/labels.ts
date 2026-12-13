@@ -4,7 +4,7 @@ export const ACCOUNT_LABELS: Record<TradeAccount, string> = { paper: 'Paper', re
 export const SIDE_LABELS: Record<Side, string> = { buy: 'Compra', sell: 'Venta' };
 
 const SETUPS: Record<string, string> = {
-  orb: 'Ruptura del rango de apertura',
+  orb: 'Rango de apertura',
   level: 'Ruptura de nivel',
 };
 

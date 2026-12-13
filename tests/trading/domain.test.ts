@@ -124,5 +124,6 @@ describe('money', () => {
     expect(formatUsdSigned(-1600).replace(/\s/g, ' ')).toBe('−16,00 US$');
     expect(formatR(0.994)).toBe('+0,99 R');
     expect(formatR(-1)).toBe('−1,00 R');
+    expect(formatR(-0.001)).toBe('0,00 R');
   });
 });

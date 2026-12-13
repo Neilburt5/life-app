@@ -639,3 +639,15 @@ fieldset:disabled .chips { opacity: 0.55; }
 .zh-tiles dd { margin: 0; font-size: 1.5rem; font-weight: 720; font-variant-numeric: tabular-nums; }
 .import-summary li { padding: 6px 0; }
 .timed-switch { display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+
+/* ---------- Inversiones ---------- */
+.trade-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; margin: 0; }
+.trade-tiles div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.trade-tiles dt { font-size: 0.82rem; color: var(--ink-soft); }
+.trade-tiles dd { margin: 0; font-size: 1.15rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.trade-r { margin: 0; font-size: 1.5rem; font-weight: 720; }
+.trade-r .muted { font-size: 0.95rem; font-weight: 500; }
+.trade-help { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.trade-file { font-size: 0.95rem; word-break: break-all; }
+.trade-day::first-letter { text-transform: uppercase; }
+.trade-time { font-size: 0.82rem; font-weight: 500; }
