@@ -1,4 +1,7 @@
+import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { db } from '../../../data/db';
+import { formatSleepShort } from '../../health/domain/format';
 import { formatDayLong } from '../../../shared/dates';
 import { DeleteButton, Loading, PageHeader } from '../../../shared/ui';
 import { trainingRepo } from '../data/repository';
@@ -14,8 +17,10 @@ export function WorkoutDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const data = useTrainingData();
+  const w = data?.workouts.find((x) => x.id === id && x.status === 'done');
+  // The night before the workout (Salud's sleep of that day); null when it was not imported.
+  const sleepMin = useLiveQuery(async () => (w ? (await db.healthDays.get(w.day))?.sleepMin ?? null : null), [w?.day]);
   if (!data) return <Loading />;
-  const w = data.workouts.find((x) => x.id === id && x.status === 'done');
   if (!w) return <div className="screen"><PageHeader title="Entreno" back /><p className="muted">Este entreno ya no existe.</p></div>;
 
   const records = workoutRecords(w, data.workouts, (exId) => data.exercise(exId).logType);
@@ -27,10 +32,11 @@ export function WorkoutDetail() {
       <PageHeader title={w.name} back action={<Link to={`/entreno/historial/${w.id}/editar`} className="btn-small">Editar</Link>} />
       <p className="muted day-line">{formatDayLong(w.day)} · {startClock(w)}{routine ? ` · rutina «${routine.name}»` : ''}</p>
 
-      <dl className="strip">
+      <dl className={sleepMin != null ? 'strip four' : 'strip'}>
         <div><dt>Duración</dt><dd>{formatLength(durationMinutes(w) * 60)}</dd></div>
         <div><dt>Volumen</dt><dd>{formatVolume(workoutVolume(w))}</dd></div>
         <div><dt>Series</dt><dd>{sets}</dd></div>
+        {sleepMin != null && <div><dt>Sueño</dt><dd>{formatSleepShort(sleepMin)}</dd></div>}
       </dl>
 
       {records.length > 0 && (

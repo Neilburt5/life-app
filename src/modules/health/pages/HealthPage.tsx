@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { db } from '../../../data/db';
 import { ColumnChart } from '../../../shared/charts/ColumnChart';
 import { CHART_SLOT_1 } from '../../../shared/charts/colors';
@@ -7,6 +7,11 @@ import { LineChart } from '../../../shared/charts/LineChart';
 import { addDays, formatDayShort, parseIsoDay, todayIso, toIsoDay, type IsoDay } from '../../../shared/dates';
 import { Loading, Segmented } from '../../../shared/ui';
 import { TrainingHeader } from '../../training/components/TrainingHeader';
+import { history, recordsByWorkout, workoutVolume } from '../../training/domain/metrics';
+import { formatVolume } from '../../training/domain/units';
+import { durationMinutes } from '../../training/domain/workout';
+import { useTrainingData } from '../../training/hooks/useTrainingData';
+import { sleepVsTraining, type SleepGroup } from '../domain/sleepTraining';
 import { healthRepo } from '../data/repository';
 import { formatSleep, formatSleepShort, formatSteps } from '../domain/format';
 import { parseHealthFile } from '../domain/healthFile';
@@ -41,6 +46,7 @@ export function HealthPage() {
           <Segmented<Range> label="Periodo" value={range} onChange={setRange}
             choices={[{ value: '30', label: '30 días' }, { value: '90', label: '90 días' }]} />
           <Charts days={days} from={from} to={today} />
+          <SleepTrainingPanel days={days} />
         </>
       )}
       <ImportPanel hasData={days.length > 0} />
@@ -110,6 +116,50 @@ function Charts({ days, from, to }: { days: HealthDay[]; from: IsoDay; to: IsoDa
         )}
       </section>
     </>
+  );
+}
+
+/** Workouts after nights of 7 h or more against the rest (all history with sleep data). */
+function SleepTrainingPanel({ days }: { days: HealthDay[] }) {
+  const data = useTrainingData();
+  const result = useMemo(() => {
+    if (!data) return null;
+    const records = recordsByWorkout(data.workouts, (id) => data.exercise(id).logType);
+    const facts = history(data.workouts).map((w) => ({
+      day: w.day, volumeG: workoutVolume(w), minutes: durationMinutes(w), records: records.get(w.id)?.length ?? 0,
+    }));
+    const sleep = new Map(days.flatMap((d) => (d.sleepMin === null ? [] : [[d.day, d.sleepMin] as const])));
+    return sleepVsTraining(facts, sleep);
+  }, [data, days]);
+  if (!result) return null;
+  const { good, short } = result;
+  const row = (label: string, f: (g: SleepGroup) => string) => (
+    <tr><th scope="row">{label}</th><td>{f(good)}</td><td>{f(short)}</td></tr>
+  );
+  const or = (v: number | null, fmt: (v: number) => string) => (v === null ? '–' : fmt(v));
+  return (
+    <section className="panel" aria-label="Sueño y entreno">
+      <div className="panel-head"><h2>Sueño y entreno</h2></div>
+      {good.workouts + short.workouts === 0 ? (
+        <p className="muted">Cuando haya entrenos en días con datos de sueño, aquí verás si rindes más tras dormir 7 horas o más.</p>
+      ) : (
+        <>
+          <table className="compare-table">
+            <thead><tr><th /><th scope="col">7 h o más</th><th scope="col">Menos de 7 h</th></tr></thead>
+            <tbody>
+              {row('Entrenos', (g) => String(g.workouts))}
+              {row('Volumen medio', (g) => or(g.volumeG, formatVolume))}
+              {row('Duración media', (g) => or(g.minutes, (m) => formatSleepShort(m)))}
+              {row('Récords/entreno', (g) => or(g.records, (r) => r.toLocaleString('es-ES')))}
+            </tbody>
+          </table>
+          <p className="muted small">
+            Cuenta la noche anterior a cada entreno.
+            {Math.min(good.workouts, short.workouts) < 5 && ' Con pocos entrenos en un lado, la diferencia aún puede ser casualidad.'}
+          </p>
+        </>
+      )}
+    </section>
   );
 }
 
