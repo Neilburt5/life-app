@@ -5,7 +5,7 @@
 | 0 | Repo, PWA, deploy, module structure, tab bar, empty Hoy, Ajustes with global backup and Excel | Done |
 | 1 | Finanzas migrated + import of the old Mis Finanzas backup | Done (confirmed on iPhone) |
 | 2 | Hábitos (no push) | Done (confirmed on iPhone) |
-| 3 | Entreno, comidas, progreso | Done, waiting for iPhone check |
+| 3 | Entreno, comidas, progreso | Done (confirmed on iPhone) |
 | 4 | Chino with Anki import | Not started |
 | 5 | Push reminders (Cloudflare Worker) | Not started |
 | 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Not started |
@@ -52,3 +52,4 @@ Owner choices: routines with weekdays (Hoy proposes them), normal + drop sets, r
 - [x] Step 7: Comidas: day switcher, meals by time (type guessed from the hour), text + optional photo, edit/delete
 - [x] Step 8: backup with photos (size shown; "Preparar copia con fotos" then a fresh tap to share, or "Guardar copia sin fotos"), Excel sheets ENTRENOS, SERIES, EJERCICIOS, RUTINAS, PESO CORPORAL, COMIDAS; Hoy card (workout in progress, today's routines with Empezar, last workout)
 - [x] 173 tests
+- [x] Owner confirmed on the iPhone (2026-12-13)
