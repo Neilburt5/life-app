@@ -7,8 +7,8 @@
 | 2 | Hábitos (no push) | Done (confirmed on iPhone) |
 | 3 | Entreno, comidas, progreso | Done (confirmed on iPhone) |
 | 4 | Chino with Anki import | Done (confirmed on iPhone) |
-| 5 | Push reminders (Cloudflare Worker) | Done, waiting for iPhone check |
-| 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Not started |
+| 5 | Push reminders (Cloudflare Worker) | Done (confirmed on iPhone) |
+| 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Done, waiting for iPhone check |
 
 Live: https://neilburt5.github.io/life-app/
 
@@ -54,7 +54,7 @@ Owner choices: routines with weekdays (Hoy proposes them), normal + drop sets, r
 - [x] 173 tests
 - [x] Owner confirmed on the iPhone (2026-12-13)
 
-## Phase 4 — done (2026-12-13), waiting for iPhone check
+## Phase 4 — done (2026-12-13)
 Owner choices: tone colours option a (1 blue, 2 orange, 3 violet, 4 dark brown, neutral grey; no green/red); defaults 20 new / 200 reviews per deck and day, retention 90 %, both directions for new decks, imported Anki decks hanzi → significado only.
 - [x] Step 1: Dexie v6 (zhDecks, zhNotes, zhCards, zhReviews) in the backup (schemaVersion 6) and Excel (MAZOS, NOTAS, TARJETAS, REPASOS); two cards per note; FSRS via ts-fsrs; daily queue with per-deck limits and sibling burying; stats (today, streak, states, 7-day forecast); tone parsing; tests
 - [x] Step 2: Estudiar overview with today's counts, Mazos (decks, search over all notes), deck settings (limits, directions, two-tap delete), deck notes with search, quick note entry (pinyin suggested by pinyin-pro, tone-coloured preview, deck and tags kept, duplicate warning)
@@ -65,10 +65,19 @@ Owner choices: tone colours option a (1 blue, 2 orange, 3 violet, 4 dark brown, 
 - [x] 209 tests
 - [x] Owner confirmed on the iPhone (2026-12-13)
 
-## Phase 5 — done (2026-12-13), waiting for iPhone check
+## Phase 5 — done (2026-12-13)
 Owner choices: skip reminders already done (habit done today, weekly quota met, no Chino cards left, recent backup); habits + daily Chino + backup reminders; texts emoji + name.
 - [x] Step 1: Worker `server/` (Cloudflare, free plan): Web Push (RFC 8291) and VAPID (RFC 8292) with WebCrypto, checked against the RFC example; per-minute cron in the device's time zone; token-protected device API; one KV key; tests
 - [x] Step 2: app: Ajustes → Avisos (enable from a tap, test, disable, Chino and backup reminders with time), background sync of reminders and skips, service worker shows notifications and opens the app
 - [x] Step 3: deployed: https://life-app-push.life-app-push.workers.dev (KV `STATE`, secret `VAPID_PRIVATE_JWK`); end-to-end test push accepted by a real push service
 - [x] 223 tests
+- [x] Owner confirmed on the iPhone (2026-12-13)
+
+## Phase 6 — done (2026-12-13), waiting for iPhone check
+Owner choices: real account into Finanzas → Patrimonio with a typed USD→EUR rate (paper never); Hoy card on days with closed trades; sections Diario · Estadísticas · Importar.
+- [x] Step 1: Dexie v7 (tradeFills, tradePlans) in the backup (schemaVersion 7) and Excel (OPERACIONES, EJECUCIONES, PLANES); reading broker.json / plan.json / timemachine.json; trades flat to flat, R from the plan, stats; tests
+- [x] Step 2: Importar (several files at once, account pre-selected from the file, only adds), Diario and Estadísticas with the Paper | Real switch; Inversiones active in Más
+- [x] Step 3: real account → Finanzas (Patrimonio), Hoy card
+- [x] 240 tests
 - [ ] Owner check on the iPhone
+

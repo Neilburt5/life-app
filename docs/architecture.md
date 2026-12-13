@@ -24,13 +24,15 @@ Services    src/services (backup file, Excel, share sheet, storage persistence)
 
 ## Routes (HashRouter)
 
-`/` Hoy · `/habitos` · `/entreno` · `/finanzas` · `/mas` → `/chino`, `/ajustes` (Inversiones: "Próximamente").
+`/` Hoy · `/habitos` · `/entreno` · `/finanzas` · `/mas` → `/chino`, `/ajustes` → `/inversiones`.
 
 Hábitos: `/habitos`, `/habitos/nuevo`, `/habitos/archivados`, `/habitos/:id` (detail + calendar), `/habitos/:id/editar`.
 
 Chino (lazy-loaded): `/chino` (Estudiar), `/chino/estudiar[?mazo=]`, `/chino/mazos`, `/chino/estadisticas`, `/chino/importar`, `/chino/mazo/nuevo`, `/chino/mazo/:id` (notes), `/chino/mazo/:id/editar`, `/chino/nota/nueva[?mazo=]`, `/chino/nota/:id`.
 
 Finanzas: `/finanzas` (Resumen), `/finanzas/movimientos`, `/finanzas/suscripciones`, `/finanzas/patrimonio`, forms under `/finanzas/{nuevo,movimiento/:id,suscripcion/…,cuenta/…,inversion/…}`, `/finanzas/apple-pay`.
+
+Inversiones: `/inversiones` (Diario), `/inversiones/estadisticas`, `/inversiones/importar`. Pages load lazily.
 
 ## Push Worker (`server/`, phase 5)
 
@@ -114,3 +116,15 @@ zhCards    id (noteId|direction), noteId, deckId, direction, state (new|learning
 zhReviews  id, cardId, noteId, deckId, direction, day, reviewedAt, grade (1-4), stateBefore,
            due, scheduledDays, stability, difficulty                                     indexes: cardId, day
 ```
+
+- **v7 (Phase 6):** Inversiones. Only imported data; trades, P&L, R and stats are derived (see T52–T57). No new library.
+
+```text
+tradeFills  id (account|at|symbol|side|qty|priceCents|n), account (paper|real), day (New York), at (NY ISO with offset),
+            symbol, side (buy|sell), qty (shares, ≤6 decimals), priceCents (USD cents), importedAt
+                                                                                          indexes: account, day
+tradePlans  id (day|symbol|side|entryTime), day, symbol, side, setup, entryTime, entryCents, stopCents, targetCents,
+            riskPerShareCents, targetR, odds ({replays, pTarget, pStop, pGreen, avgR} | null), importedAt   index: day
+```
+
+Device-local in `meta`: `trading.account` (account shown in Diario/Estadísticas), `trading.eurPerUsd` (last rate typed). The real account appears in Finanzas as the investment with id `trading-real`.
