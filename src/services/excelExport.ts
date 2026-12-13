@@ -26,7 +26,7 @@ export function buildSheets(data: BackupTables, modules: ModuleData[], now: Date
     }
   }
   sheets.INFO = [
-    { Campo: 'App', Valor: 'Life App' },
+    { Campo: 'App', Valor: 'Home' },
     { Campo: 'Exportado', Valor: now.toLocaleString('es-ES') },
     { Campo: 'Hojas', Valor: Object.keys(sheets).length },
   ];

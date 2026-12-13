@@ -1,4 +1,4 @@
-/* Push notifications for Life App (phase 5). Loaded by the generated service worker (importScripts). */
+/* Push notifications for Home (formerly Life App) (phase 5). Loaded by the generated service worker (importScripts). */
 self.addEventListener('push', (event) => {
   let data = {};
   try {
@@ -8,7 +8,7 @@ self.addEventListener('push', (event) => {
   }
   // iOS requires every push to show a notification.
   event.waitUntil(
-    self.registration.showNotification(data.title || 'Life App', {
+    self.registration.showNotification(data.title || 'Home', {
       body: data.body || '',
       tag: data.tag || undefined,
       icon: '/life-app/pwa-192x192.png',

@@ -69,7 +69,7 @@ export async function enablePush(): Promise<void> {
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') {
     throw new Error(permission === 'denied'
-      ? 'Los avisos están bloqueados. Actívalos en Ajustes del iPhone → Notificaciones → Life App.'
+      ? 'Los avisos están bloqueados. Actívalos en Ajustes del iPhone → Notificaciones → Home.'
       : 'No se dio permiso para los avisos.');
   }
   const sub = await subscription();

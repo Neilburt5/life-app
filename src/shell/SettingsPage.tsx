@@ -186,6 +186,7 @@ export function SettingsPage() {
       {message && <p className="notice" role="status">{message}</p>}
 
       <section className="stack">
+        <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo-home.png`} alt="Home" width={88} height={88} />
         <p className="build">Versión {new Date(__BUILD_TIME__).toLocaleString('es-ES')}</p>
         {persisted !== null && (
           <p className="build">{persisted ? 'Almacenamiento protegido' : 'iOS no ha marcado los datos como protegidos. Es normal: tu copia de seguridad es la protección.'}</p>

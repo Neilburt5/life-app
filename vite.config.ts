@@ -25,8 +25,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png'],
       manifest: {
-        name: 'Life App',
-        short_name: 'Life',
+        name: 'Home',
+        short_name: 'Home',
         description: 'Hábitos, entreno, finanzas y chino en un solo sitio',
         lang: 'es',
         display: 'standalone',

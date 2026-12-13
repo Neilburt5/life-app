@@ -58,11 +58,11 @@ export function parseBackup(text: string, specs: TableSpec[]): ParseResult {
   } catch {
     return { ok: false, error: 'El archivo no es un JSON válido.' };
   }
-  if (!isObj(raw)) return { ok: false, error: 'No es una copia de Life App.' };
+  if (!isObj(raw)) return { ok: false, error: 'No es una copia de Home.' };
   if (raw.app === 'finance-tracker') {
     return { ok: false, error: 'Es una copia de Mis Finanzas. Usa "Importar copia de Mis Finanzas".' };
   }
-  if (raw.app !== BACKUP_APP) return { ok: false, error: 'No es una copia de Life App.' };
+  if (raw.app !== BACKUP_APP) return { ok: false, error: 'No es una copia de Home.' };
   if (!Number.isInteger(raw.schemaVersion) || (raw.schemaVersion as number) < 1) {
     return { ok: false, error: 'La copia no indica su versión.' };
   }
