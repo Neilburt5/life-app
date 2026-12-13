@@ -10,6 +10,12 @@
 | 5 | Push reminders (Cloudflare Worker) | Done (confirmed on iPhone) |
 | 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Done, waiting for iPhone check |
 | 7 | Design: Home logo palette, dark mode, new icon and name, polish | Done, waiting for iPhone check |
+| 8 | Nutrición: kcal and protein in meals, Mis comidas, daily goal, maintenance estimate | Planned |
+| 9 | Habits that tick themselves (sources) + "límite" habits (screen time, typed by hand) + reminder opens the habit | Planned |
+| 10 | Inversiones v2 (portfolio.json, R from max loss, events, manual trades, rate per trade, periods, drawdown, discipline, notes) | Planned |
+| 11 | Salud via Shortcuts, sleep ↔ performance | Planned |
+| 12 | Tu semana + Sunday push | Planned |
+| 13 | Chino: stroke-order writing, "origen" field | Planned |
 
 Live: https://neilburt5.github.io/life-app/
 
@@ -94,7 +100,7 @@ Owner choices: the logo's palette (warm black, cream, leaf green, gold) in light
 - [ ] Owner check on the iPhone
 
 ## Brief updated (2026-12-13): gap against what is built
-The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these features are new or differ from what was built. Proposed phases below, **waiting for the owner's OK on the order**.
+The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these features are new or differ from what was built. Order approved by the owner (T64): see the phase table at the top.
 
 **Hábitos**
 - [ ] Habits that tick themselves (shared source mechanism + sources: training done, Chinese reviews finished, finance entry today, N meals with kcal, steps ≥ N)
@@ -125,7 +131,7 @@ The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these fe
 - [ ] Per-trade note and setup tag
 
 **Tiempo de uso (owner request, 2026-12-13, not in the brief)**
-- [ ] Daily screen time from the iPhone into Hábitos: a "límite" habit (at most N, e.g. 2 h) that counts as met when under and as missed when over. Source: the Shortcuts Screen Time action if it exists on the owner's iOS (sources disagree; owner to check the action list), written by the same daily Health shortcut; otherwise typed by hand each night. Missed is shown with a ✕ in ink, not red (red is only for money).
+- [ ] Daily screen time from the iPhone into Hábitos: a "límite" habit (at most N, e.g. 2 h) that counts as met when under and as missed when over. No Shortcuts action on the owner's iPhone: typed by hand each night (T64). Missed is shown with a ✕ in ink, not red (red is only for money).
 
 **Avisos**
 - [ ] `docs/push.md`: step-by-step Worker deploy for a first-timer (today a short section in architecture.md)
