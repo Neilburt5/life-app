@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { db } from '../../../data/db';
 import { ColumnChart } from '../../../shared/charts/ColumnChart';
 import { CHART_SLOT_1 } from '../../../shared/charts/colors';
@@ -209,10 +209,22 @@ function ImportPanel({ hasData }: { hasData: boolean }) {
           <ul className="raw-lines">
             {invalid.slice(0, 20).map((l) => <li key={l}><code>{l}</code></li>)}
           </ul>
-          <p className="muted small">Cada línea debe ser fecha|pasos|sueño|pulso|kcal, como en el paso 9.</p>
+          <p className="muted small">Cada línea debe ser fecha|pasos|sueño|pulso|kcal, como en la parte C del atajo.</p>
         </details>
       )}
     </section>
+  );
+}
+
+/** One "Buscar muestras de salud → Calcular estadísticas → Definir variable" block of the shortcut. */
+function MetricSteps({ type, filters, stat, name, extra }: { type: string; filters: string; stat: string; name: string; extra?: ReactNode }) {
+  return (
+    <ol className="steps">
+      <li>Busca la acción <b>Buscar muestras de salud</b>. Toca el tipo y elige <b>{type}</b>. Deja estos filtros (toca el texto azul para cambiarlo; quita los que sobren): {filters}.</li>
+      {extra && <li>{extra}</li>}
+      <li>Busca <b>Calcular estadísticas</b>. Toca la operación (pone Promedio) y elige <b>{stat}</b>.</li>
+      <li>Busca <b>Definir variable</b>. Toca «Nombre de variable» y escribe <b>{name}</b>.</li>
+    </ol>
   );
 }
 
@@ -221,42 +233,53 @@ function SetupPanel({ open }: { open: boolean }) {
     <>
       <details className="panel setup" open={open}>
         <summary>Configurar el atajo (una sola vez)</summary>
+        <p className="muted small">
+          Primero creas un atajo normal que escribe la línea de hoy, y después una automatización que lo ejecuta cada noche.
+          Cada acción se añade escribiendo su nombre en «Buscar acciones», abajo, y tocándola: se pone al final de la lista.
+        </p>
+
+        <h3>A. Crear el atajo</h3>
         <ol className="steps">
-          <li>Abre <b>Atajos</b> → <b>Automatización</b> → <b>+</b> → <b>Hora del día</b>: 23:30, <b>Diariamente</b>, <b>Ejecutar inmediatamente</b> → <b>Nueva automatización en blanco</b>.</li>
-          <li>Añade <b>Lista</b> con dos elementos: <code>1</code> y <code>0</code> (ayer y hoy).</li>
-          <li>Añade <b>Repetir con cada elemento</b>. Todo lo que sigue va dentro de la repetición.</li>
+          <li>Abre <b>Atajos</b> → pestaña <b>Atajos</b> → <b>+</b> arriba a la derecha. Toca el nombre de arriba y llámalo <b>Salud a archivo</b>.</li>
+        </ol>
+
+        <h3>B. Las cuatro medidas</h3>
+        <p className="muted small">Pasos</p>
+        <MetricSteps type="Pasos" filters="«Fecha de inicio es hoy»" stat="Suma" name="Pasos" />
+        <p className="muted small">Sueño (la noche que acaba hoy por la mañana)</p>
+        <MetricSteps type="Análisis del sueño" filters="«Fecha de fin es hoy», y con «Añadir filtro»: «Valor no es En cama» y «Valor no es Despierto»" stat="Suma" name="Sueño"
+          extra={<>Busca <b>Obtener detalles de muestras de salud</b> y elige <b>Duración</b>.</>} />
+        <p className="muted small">Pulso en reposo</p>
+        <MetricSteps type="Frecuencia cardiaca en reposo" filters="«Fecha de inicio es hoy»" stat="Promedio" name="Pulso" />
+        <p className="muted small">Kcal activas</p>
+        <MetricSteps type="Energía activa" filters="«Fecha de inicio es hoy»" stat="Suma" name="Kcal" />
+
+        <h3>C. Escribir la línea</h3>
+        <ol className="steps">
+          <li>Busca <b>Fecha actual</b>.</li>
+          <li>Busca <b>Formatear fecha</b>. Toca <i>Formato de fecha</i> y elige <b>ISO 8601</b>.</li>
           <li>
-            Añade <b>Ajustar fecha</b>: <i>Restar</i> <i>Elemento de repetición</i> días a <i>Fecha actual</i>. Después otro <b>Ajustar fecha</b> con
-            <i> Obtener inicio del día</i>: llámalo <b>Inicio</b>. Y otro que <i>Sume</i> 1 día a Inicio: llámalo <b>Fin</b>.
-          </li>
-          <li>
-            <b>Buscar muestras de salud</b>: tipo <i>Pasos</i>, <i>Fecha de inicio</i> está entre Inicio y Fin. Después <b>Calcular estadísticas</b> → <i>Suma</i>.
-            Repite lo mismo con <i>Energía activa</i>.
-          </li>
-          <li><b>Buscar muestras de salud</b>: tipo <i>Frecuencia cardiaca en reposo</i>, entre Inicio y Fin → <b>Calcular estadísticas</b> → <i>Media</i>.</li>
-          <li>
-            <b>Buscar muestras de salud</b>: tipo <i>Análisis del sueño</i>, <i>Fecha de fin</i> está entre Inicio y Fin, <i>Valor</i> no es <i>En cama</i> ni <i>Despierto</i>.
-            Después <b>Obtener detalles de muestras de salud</b> → <i>Duración</i>, y <b>Calcular estadísticas</b> → <i>Suma</i>.
-          </li>
-          <li>Añade <b>Formatear fecha</b>: fecha <i>Inicio</i>, formato <b>ISO 8601</b>.</li>
-          <li>
-            Añade <b>Texto</b> con los resultados en este orden, separados por la barra <code>|</code>:
+            Busca <b>Texto</b>. Toca dentro del recuadro; encima del teclado salen las variables. Escribe exactamente esto,
+            poniendo cada variable con un toque y la barra <code>|</code> a mano, sin espacios:
             <br /><code>Fecha formateada|<wbr />Pasos|<wbr />Sueño|<wbr />Pulso|<wbr />Kcal</code>
           </li>
-          <li>Añade <b>Añadir a archivo de texto</b>: archivo <code>salud.txt</code>, carpeta <i>Atajos</i> de iCloud Drive, con <b>Crear nueva línea</b> activado.</li>
+          <li>Busca <b>Añadir a archivo de texto</b>. Carpeta: <b>Atajos</b>; archivo: <code>salud.txt</code>; activa <b>Crear nueva línea</b>.</li>
+          <li>Toca <b>▶︎</b> abajo para probarlo. Acepta los permisos de Salud y del archivo.</li>
         </ol>
-        <p className="muted small">
-          Escribe ayer y hoy porque Salud no deja leer datos con el iPhone bloqueado: si una noche falla, la siguiente lo arregla.
-          Si un día sale dos veces, vale la última línea. No hace falta vaciar el archivo.
-        </p>
+
+        <h3>D. Que se ejecute solo cada noche</h3>
+        <ol className="steps">
+          <li>Pestaña <b>Automatización</b> → <b>+</b> → <b>Hora del día</b>: <b>23:30</b>, <b>Diariamente</b>, y marca <b>Ejecutar inmediatamente</b>. Toca <b>Siguiente</b>.</li>
+          <li>Elige el atajo <b>Salud a archivo</b>. Listo.</li>
+        </ol>
       </details>
       <details className="panel setup">
         <summary>¿No funciona?</summary>
         <ul className="steps">
-          <li>Si el archivo tiene líneas con los números vacíos, el iPhone estaba bloqueado a las 23:30. Abre la automatización y tócala para ejecutarla a mano con el iPhone desbloqueado.</li>
-          <li>La primera vez, iOS pide permiso para leer Salud y para escribir en el archivo: acéptalo con el iPhone en la mano.</li>
-          <li>Si el sueño sale el doble de lo normal, el reloj y el iPhone lo apuntan los dos: en la búsqueda del sueño añade <i>Fuente</i> es tu Apple Watch.</li>
-          <li>Si un nombre de acción no coincide en tu iPhone, busca la acción por su parecido; lo importante es el orden fecha|pasos|sueño|pulso|kcal. Un dato que no tengas puede quedar vacío.</li>
+          <li>Si a una línea le faltan los números, el iPhone estaba bloqueado a las 23:30: Salud no deja leer con el iPhone bloqueado. Si lo ves antes de medianoche, abre Atajos y toca «Salud a archivo»; la última línea del día es la que vale.</li>
+          <li>Si el sueño sale el doble de lo normal, el reloj y el iPhone lo apuntan los dos: en la búsqueda del sueño añade el filtro «Fuente es» tu Apple Watch.</li>
+          <li>Si no llevas reloj, el pulso en reposo quedará vacío. No pasa nada.</li>
+          <li>Si una acción no aparece con ese nombre, dímelo: puede variar con la versión de iOS.</li>
         </ul>
       </details>
     </>
