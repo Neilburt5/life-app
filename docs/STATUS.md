@@ -11,7 +11,7 @@
 | 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Done, waiting for iPhone check |
 | 7 | Design: Home logo palette, dark mode, new icon and name, polish | Done, waiting for iPhone check |
 | 8 | Nutrición: kcal and protein in meals, Mis comidas, daily goal, maintenance estimate | Done (confirmed on iPhone) |
-| 9 | Habits that tick themselves (sources) + "límite" habits (screen time, typed by hand) + reminder opens the habit | Done, waiting for iPhone check |
+| 9 | Habits that tick themselves (sources) + "límite" habits (screen time, typed by hand) + reminder opens the habit | Done (confirmed on iPhone) |
 | 10 | Inversiones v2 (portfolio.json, R from max loss, events, manual trades, rate per trade, periods, drawdown, discipline, notes) | Planned |
 | 11 | Salud via Shortcuts, sleep ↔ performance | Planned |
 | 12 | Tu semana + Sunday push | Planned |
@@ -109,7 +109,7 @@ Owner choices: only days marked "Día completo" count in the estimate; paces los
 - [x] 273 tests; Gasto y objetivo got its own row in Comidas and Progreso after the owner could not find it
 - [x] Owner confirmed on the iPhone (2026-12-14)
 
-## Phase 9 — done (2026-12-13), waiting for iPhone check
+## Phase 9 — done (2026-12-13)
 Owner choice: a limit day with nothing logged is "sin apuntar" (grey): no streak change, counts against the %, can be filled in later (b).
 - [x] Step 1: Dexie v9 / backup v9: `habits.source`, kind `limit`; Excel "Tipo" Límite and "Se marca solo con" (T67)
 - [x] Step 2: source rules as effective values, manual untick wins (stored 0), limit rules for done / over / unlogged, streaks, % and calendar (T68)
@@ -117,7 +117,7 @@ Owner choice: a limit day with nothing logged is "sin apuntar" (grey): no streak
 - [x] Step 4: lists, Hoy and detail: "Apuntar" button and editor for limits, ✕ and grey cells in the calendar, "Automático" tag, source line in the detail
 - [x] Step 5: a habit reminder opens the habit; automatic habits done today and limits logged today stay quiet (no Worker change)
 - [x] 292 tests
-- [ ] Owner check on the iPhone
+- [x] Owner confirmed on the iPhone (2026-12-13)
 
 ## Brief updated (2026-12-13): gap against what is built
 The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these features are new or differ from what was built. Order approved by the owner (T64): see the phase table at the top.
