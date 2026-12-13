@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fillIds, parseSkillFile } from '../../src/modules/trading/domain/skillFiles';
+import { decisionIds, fillIds, parseSkillFile } from '../../src/modules/trading/domain/skillFiles';
 import { bySetup, equityCurve, summarize } from '../../src/modules/trading/domain/stats';
 import { buildTrades, dayPnl, openTrades, tradesByDay } from '../../src/modules/trading/domain/trades';
 import { formatR, formatUsdSigned, toUsdCents } from '../../src/modules/trading/domain/money';
@@ -34,10 +34,43 @@ describe('parseSkillFile', () => {
     expect(t.ok && t.file.kind === 'plan' && t.file.plan.odds).toEqual({ replays: 10000, pTarget: 0.31, pStop: 0.22, pGreen: 0.58, avgR: 0.21 });
   });
 
+  it('reads the decisions of broker.json: approvals with max loss and stop, and events', () => {
+    const r = parseSkillFile(brokerJson());
+    if (!r.ok || r.file.kind !== 'broker') throw new Error('expected broker');
+    expect(r.file.decisions.map((d) => [d.status, d.symbol, d.maxLossCents, d.stopCents])).toEqual([
+      ['approved', 'TSLA', 4688, 35832], ['placed', 'TSLA', null, null], ['declined', 'AAPL', null, null],
+    ]);
+    expect(r.file.decisions[0]).toMatchObject({ day: '2026-10-19', at: '2026-10-19T10:15:00-04:00', side: 'buy', qty: 8, text: 'BUY 8 TSLA' });
+    const doc = JSON.parse(brokerJson());
+    doc.orders.push({ at: '2026-10-21T10:00:00-04:00', date: '2026-10-21', symbol: 'NVDA', side: 'buy', plain: 'BUY 3 NVDA', status: 'failed', note: 'insufficient buying power' });
+    doc.orders.push({ status: 'denied', symbol: 'X' });
+    const r2 = parseSkillFile(JSON.stringify(doc));
+    if (!r2.ok || r2.file.kind !== 'broker') throw new Error('expected broker');
+    expect(r2.file.decisions[3]).toMatchObject({ status: 'failed', text: 'BUY 3 NVDA — insufficient buying power' });
+    expect(r2.file.skipped).toBe(2);
+  });
+
+  it('numbers identical decisions and keeps ids per account', () => {
+    const d = { day: '2026-10-19', at: '2026-10-19T10:00:00-04:00', status: 'failed' as const, symbol: 'A', side: 'buy' as const, qty: 1, maxLossCents: null, stopCents: null, text: '' };
+    expect(decisionIds([d, d], 'real')).toEqual(['real|2026-10-19T10:00:00-04:00|failed|A|buy|1', 'real|2026-10-19T10:00:00-04:00|failed|A|buy|2']);
+  });
+
+  it('reads portfolio.json: cash and shares at the cost of their lots', () => {
+    const r = parseSkillFile(JSON.stringify({
+      cash: 412.35,
+      positions: [
+        { ticker: 'tsla', shares: 1.5, lots: [{ id: 'TSLA-1', date: '2026-10-19', shares: 1, cost: 364.2 }, { id: 'TSLA-2', date: '2026-10-20', shares: 0.5, cost: 185.1 }] },
+        { ticker: 'MSFT', shares: 0, lots: [] },
+      ],
+    }));
+    expect(r.ok && r.file.kind === 'portfolio' && r.file.portfolio).toEqual({ cashCents: 41235, positions: [{ symbol: 'TSLA', shares: 1.5, costCents: 54930 }] });
+    expect(parseSkillFile(JSON.stringify({ cash: 1, positions: [{ ticker: '', shares: 1 }] }))).toMatchObject({ ok: false });
+  });
+
   it('explains other files', () => {
     expect(parseSkillFile('{')).toEqual({ ok: false, error: 'El archivo no es un JSON válido.' });
     expect(parseSkillFile(JSON.stringify({ created_by: 'trader-budget', orders: [] }))).toMatchObject({ ok: false, error: expect.stringContaining('broker.json') });
-    expect(parseSkillFile(JSON.stringify({ cash: 5000, positions: [] }))).toMatchObject({ ok: false, error: expect.stringContaining('broker.json') });
+    expect(parseSkillFile(JSON.stringify({ cash: 'x', positions: [] }))).toMatchObject({ ok: false, error: 'La cartera no tiene efectivo y posiciones válidos.' });
     expect(parseSkillFile(JSON.stringify([1]))).toMatchObject({ ok: false });
     expect(parseSkillFile(JSON.stringify({ created_by: 'trader-exit', symbol: 'X' }))).toMatchObject({ ok: false });
   });

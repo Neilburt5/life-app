@@ -72,9 +72,29 @@ describe('trading repository', () => {
     ]);
   });
 
+  it('imports decisions once, counts the events, and clears them with the account', async () => {
+    const r = parseSkillFile(brokerJson());
+    if (!r.ok || r.file.kind !== 'broker') throw new Error('broker');
+    expect(await repo.importDecisions(r.file.decisions, 'paper')).toEqual({ added: 3, events: 1 });
+    expect(await repo.importDecisions(r.file.decisions, 'paper')).toEqual({ added: 0, events: 0 });
+    await repo.importFills(r.file.fills, 'paper');
+    await repo.clearAccount('paper');
+    expect(await repo.db.tradeDecisions.count()).toBe(0);
+  });
+
+  it('keeps only the last portfolio of each account and remembers the rate', async () => {
+    await repo.importPortfolio({ cashCents: 100, positions: [] }, 'real', 0.9);
+    await repo.importPortfolio({ cashCents: 200, positions: [{ symbol: 'A', shares: 1, costCents: 50 }] }, 'real', 0.93);
+    await repo.importPortfolio({ cashCents: 999, positions: [] }, 'paper', 0.93);
+    expect(await repo.db.tradePortfolios.get('real')).toMatchObject({ cashCents: 200, eurPerUsd: 0.93 });
+    expect(await repo.db.tradePortfolios.count()).toBe(2);
+    expect(await repo.lastRate()).toBe(0.93);
+  });
+
   it('stores the rate typed at import on each new fill', async () => {
     await repo.importFills(fills().slice(0, 1), 'real', 0.92);
     expect(await repo.db.tradeFills.toArray()).toMatchObject([{ source: 'skill', eurPerUsd: 0.92 }]);
+    expect(await repo.lastRate()).toBe(0.92);
   });
 
   it('reads fills from backups older than v10 as from the skill, without rate', () => {
