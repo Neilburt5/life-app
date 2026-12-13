@@ -28,6 +28,8 @@ Services    src/services (backup file, Excel, share sheet, storage persistence)
 
 Hábitos: `/habitos`, `/habitos/nuevo`, `/habitos/archivados`, `/habitos/:id` (detail + calendar), `/habitos/:id/editar`.
 
+Chino (lazy-loaded): `/chino` (Estudiar), `/chino/estudiar[?mazo=]`, `/chino/mazos`, `/chino/estadisticas`, `/chino/importar`, `/chino/mazo/nuevo`, `/chino/mazo/:id` (notes), `/chino/mazo/:id/editar`, `/chino/nota/nueva[?mazo=]`, `/chino/nota/:id`.
+
 Finanzas: `/finanzas` (Resumen), `/finanzas/movimientos`, `/finanzas/suscripciones`, `/finanzas/patrimonio`, forms under `/finanzas/{nuevo,movimiento/:id,suscripcion/…,cuenta/…,inversion/…}`, `/finanzas/apple-pay`.
 
 ## Cross-module backup and Excel
@@ -89,9 +91,9 @@ progressPhotos  id, day, blob (JPEG ≤1080 px), width, height, note, createdAt,
 meals           id, day, time (HH:MM | null), type (breakfast|lunch|dinner|snack), text, photo (Blob | null), createdAt, updatedAt     index: day
 ```
 
-Device-local in `meta`: `training.rest` (running rest timer), `training.beep` (beep on/off).
+Device-local in `meta`: `training.rest` (running rest timer), `training.beep` (beep on/off), `chinese.study` (hide pinyin, autoplay), `chinese.lastDeck` (deck for the next new note).
 
-- **v6 (Phase 4):** Chino. FSRS scheduling with ts-fsrs (see T36–T41).
+- **v6 (Phase 4):** Chino. FSRS scheduling with ts-fsrs (see T36–T48). Libraries: ts-fsrs (scheduler), pinyin-pro (pinyin suggestion, lazy), fflate + fzstd + sql.js (Anki import, lazy; sql.js wasm precached).
 
 ```text
 zhDecks    id, name, newPerDay, reviewsPerDay, directions [recognition|production], position, createdAt, updatedAt

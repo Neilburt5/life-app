@@ -6,7 +6,7 @@
 | 1 | Finanzas migrated + import of the old Mis Finanzas backup | Done (confirmed on iPhone) |
 | 2 | Hábitos (no push) | Done (confirmed on iPhone) |
 | 3 | Entreno, comidas, progreso | Done (confirmed on iPhone) |
-| 4 | Chino with Anki import | Not started |
+| 4 | Chino with Anki import | Done, waiting for iPhone check |
 | 5 | Push reminders (Cloudflare Worker) | Not started |
 | 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Not started |
 
@@ -53,3 +53,14 @@ Owner choices: routines with weekdays (Hoy proposes them), normal + drop sets, r
 - [x] Step 8: backup with photos (size shown; "Preparar copia con fotos" then a fresh tap to share, or "Guardar copia sin fotos"), Excel sheets ENTRENOS, SERIES, EJERCICIOS, RUTINAS, PESO CORPORAL, COMIDAS; Hoy card (workout in progress, today's routines with Empezar, last workout)
 - [x] 173 tests
 - [x] Owner confirmed on the iPhone (2026-12-13)
+
+## Phase 4 — done (2026-12-13), waiting for iPhone check
+Owner choices: tone colours option a (1 blue, 2 orange, 3 violet, 4 dark brown, neutral grey; no green/red); defaults 20 new / 200 reviews per deck and day, retention 90 %, both directions for new decks, imported Anki decks hanzi → significado only.
+- [x] Step 1: Dexie v6 (zhDecks, zhNotes, zhCards, zhReviews) in the backup (schemaVersion 6) and Excel (MAZOS, NOTAS, TARJETAS, REPASOS); two cards per note; FSRS via ts-fsrs; daily queue with per-deck limits and sibling burying; stats (today, streak, states, 7-day forecast); tone parsing; tests
+- [x] Step 2: Estudiar overview with today's counts, Mazos (decks, search over all notes), deck settings (limits, directions, two-tap delete), deck notes with search, quick note entry (pinyin suggested by pinyin-pro, tone-coloured preview, deck and tags kept, duplicate warning)
+- [x] Step 3: study screen (show answer, Otra vez / Difícil / Bien / Fácil with intervals, undo, read aloud zh-CN with optional autoplay, hide pinyin option), Estudiar buttons, Hoy card
+- [x] Step 4: Estadísticas (deck filter, today, streak, cards by state, next 7 days and last 30 days as column charts with table view)
+- [x] Step 5: Anki import (.apkg/.colpkg: anki2, anki21, anki21b), field mapping per note type, destination deck(s), progress kept, duplicates skipped, pinyin generated when missing
+- [x] Step 6: docs; Chino pages lazy-loaded
+- [x] 209 tests
+- [ ] Owner check on the iPhone
