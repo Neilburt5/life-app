@@ -114,3 +114,17 @@ describe('day totals', () => {
     expect(dayProgress({ kcal: 1, proteinG: 2, meals: 1, mealsWithKcal: 1 }, undefined)).toEqual({ kcal: null, protein: null });
   });
 });
+
+import { mealNumbers, parseWhole } from '../../src/modules/nutrition/domain/format';
+describe('typed numbers', () => {
+  it('empty is null, digits are numbers, the rest is NaN', () => {
+    expect(parseWhole(' ')).toBeNull();
+    expect(parseWhole('650')).toBe(650);
+    expect(parseWhole('12,5')).toBeNaN();
+    expect(parseWhole('-3')).toBeNaN();
+  });
+  it('formats a meal for a subtitle', () => {
+    expect(mealNumbers({ kcal: 1250, proteinG: 32 })).toEqual(['1250 kcal', '32 g proteína']);
+    expect(mealNumbers({ kcal: null, proteinG: null })).toEqual([]);
+  });
+});

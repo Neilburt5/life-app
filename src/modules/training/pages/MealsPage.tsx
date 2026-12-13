@@ -5,6 +5,8 @@ import { BlobImage } from '../../../shared/BlobImage';
 import { isIsoDay, todayIso } from '../../../shared/dates';
 import { DaySwitcher, Loading } from '../../../shared/ui';
 import { TrainingHeader } from '../components/TrainingHeader';
+import { joinParts } from '../../../shared/text';
+import { mealNumbers } from '../../nutrition/domain/format';
 import { MEAL_LABELS, sortMeals } from '../domain/media';
 
 /** Meals of one day (today by default; ?dia=YYYY-MM-DD). */
@@ -21,6 +23,7 @@ export function MealsPage() {
     <div className="screen">
       <TrainingHeader action={<Link to={addTo} className="btn-small">Añadir</Link>} />
       <DaySwitcher day={day} onChange={setDay} max={today} />
+      <Link className="btn btn-secondary" to={`/entreno/mis-comidas?dia=${day}`}>Añadir de Mis comidas</Link>
       {!meals ? (
         <Loading />
       ) : meals.length === 0 ? (
@@ -35,7 +38,7 @@ export function MealsPage() {
               <Link to={`/entreno/comida/${m.id}`} className="nav-row meal-row">
                 {m.photo && <BlobImage blob={m.photo} alt="" className="meal-thumb" />}
                 <span className="tx-text">
-                  <span className="tx-sub">{MEAL_LABELS[m.type]}{m.time ? ` · ${m.time}` : ''}</span>
+                  <span className="tx-sub">{joinParts(MEAL_LABELS[m.type], m.time, ...mealNumbers(m))}</span>
                   <span className="meal-text">{m.text || 'Foto'}</span>
                 </span>
                 <span className="nav-chevron" aria-hidden="true">›</span>

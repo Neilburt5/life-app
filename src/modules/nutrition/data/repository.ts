@@ -44,15 +44,15 @@ export function createNutritionRepository(db: LifeDatabase, clock: () => Date = 
       return id;
     },
 
-    /** One tap: logs the saved meal on `day` at `time` and counts the use. */
-    async logSavedMeal(savedId: string, day: IsoDay, time: string): Promise<string> {
+    /** One tap: logs the saved meal on `day` at `time` (null on past days) and counts the use. */
+    async logSavedMeal(savedId: string, day: IsoDay, time: string | null): Promise<string> {
       return db.transaction('rw', db.savedMeals, db.meals, async () => {
         const saved = await db.savedMeals.get(savedId);
         if (!saved) throw new Error('La comida habitual ya no existe.');
         const now = nowIso();
         const id = newId();
         await db.meals.add({
-          id, day, time, type: saved.type ?? defaultMealType(time), text: saved.text || saved.name, photo: null,
+          id, day, time, type: saved.type ?? defaultMealType(time ?? '13:00'), text: saved.text || saved.name, photo: null,
           kcal: saved.kcal, proteinG: saved.proteinG, createdAt: now, updatedAt: now,
         });
         await db.savedMeals.put({ ...saved, uses: saved.uses + 1, lastUsedAt: now });

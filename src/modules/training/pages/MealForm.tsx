@@ -6,6 +6,8 @@ import { resizePhoto } from '../../../services/imageResize';
 import { BlobImage } from '../../../shared/BlobImage';
 import { isIsoDay, todayIso } from '../../../shared/dates';
 import { Chips, DeleteButton, Errors, Field, Loading, PageHeader } from '../../../shared/ui';
+import { nutritionRepo } from '../../nutrition/data/repository';
+import { parseWhole } from '../../nutrition/domain/format';
 import { trainingRepo } from '../data/repository';
 import { defaultMealType, MEAL_LABELS, MEAL_TYPES, validateMeal } from '../domain/media';
 import type { Meal, MealType } from '../domain/types';
@@ -33,6 +35,8 @@ function MealEditor({ existing, defaultDay }: { existing?: Meal; defaultDay: str
   const [type, setType] = useState<MealType>(existing?.type ?? defaultMealType(isToday ? clockNow() : '13:00'));
   const [text, setText] = useState(existing?.text ?? '');
   const [photo, setPhoto] = useState<Blob | null>(existing?.photo ?? null);
+  const [kcal, setKcal] = useState(existing?.kcal != null ? String(existing.kcal) : '');
+  const [protein, setProtein] = useState(existing?.proteinG != null ? String(existing.proteinG) : '');
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
 
@@ -50,7 +54,7 @@ function MealEditor({ existing, defaultDay }: { existing?: Meal; defaultDay: str
   };
 
   const save = async () => {
-    const draft = { day, time: time === '' ? null : time, type, text, photo };
+    const draft = { day, time: time === '' ? null : time, type, text, photo, kcal: parseWhole(kcal), proteinG: parseWhole(protein) };
     const found = validateMeal(draft);
     setErrors(found);
     if (found.length > 0) return;
@@ -68,6 +72,14 @@ function MealEditor({ existing, defaultDay }: { existing?: Meal; defaultDay: str
       <Field label="¿Qué has comido?">
         <textarea className="textarea" value={text} maxLength={1000} rows={3} placeholder="Lentejas con arroz, ensalada, una pieza de fruta…" onChange={(e) => setText(e.target.value)} />
       </Field>
+      <div className="field-row two">
+        <Field label="Kcal (opcional)">
+          <input type="text" inputMode="numeric" pattern="[0-9]*" value={kcal} placeholder="650" onChange={(e) => setKcal(e.target.value)} />
+        </Field>
+        <Field label="Proteína, g (opcional)">
+          <input type="text" inputMode="numeric" pattern="[0-9]*" value={protein} placeholder="30" onChange={(e) => setProtein(e.target.value)} />
+        </Field>
+      </div>
       <div className="field-row two">
         <Field label="Día"><input type="date" value={day} max={todayIso()} onChange={(e) => setDay(e.target.value)} /></Field>
         <Field label="Hora"><input type="time" value={time} onChange={(e) => setTime(e.target.value)} /></Field>
@@ -88,8 +100,33 @@ function MealEditor({ existing, defaultDay }: { existing?: Meal; defaultDay: str
       <Errors errors={errors} />
       <div className="form-actions">
         <button type="button" className="btn btn-primary" disabled={busy} onClick={save}>{existing ? 'Guardar cambios' : 'Guardar comida'}</button>
+        {existing && <SaveAsUsual meal={existing} />}
         {existing && <DeleteButton label="Borrar comida" onConfirm={async () => { await trainingRepo.deleteMeal(existing.id); navigate(-1); }} />}
       </div>
+    </div>
+  );
+}
+
+/** "Guardar como habitual": asks for a name (the description by default) and adds it to Mis comidas. */
+function SaveAsUsual({ meal }: { meal: Meal }) {
+  const [name, setName] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  if (done) return <p className="notice" role="status">Guardada en Mis comidas.</p>;
+  if (name === null) {
+    return <button type="button" className="btn btn-secondary" onClick={() => setName(meal.text.slice(0, 40))}>Guardar como habitual</button>;
+  }
+  const save = async () => {
+    if (name.trim() === '') return;
+    await nutritionRepo.saveMealAsUsual(meal, name);
+    setDone(true);
+  };
+  return (
+    <div className="panel stack">
+      <Field label="Nombre en Mis comidas">
+        <input type="text" value={name} maxLength={80} autoFocus placeholder="Avena con plátano" onChange={(e) => setName(e.target.value)} />
+      </Field>
+      <p className="muted small">Guarda la descripción, el tipo, las kcal y la proteína de esta comida.</p>
+      <button type="button" className="btn btn-primary" disabled={name.trim() === ''} onClick={() => void save()}>Guardar en Mis comidas</button>
     </div>
   );
 }
