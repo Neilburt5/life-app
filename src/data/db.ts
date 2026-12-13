@@ -2,6 +2,7 @@ import Dexie, { type Table } from 'dexie';
 import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
 import type { Habit, HabitLog } from '../modules/habits/domain/types';
 import type { Card as ZhCard, Deck as ZhDeck, Note as ZhNote, ReviewLog as ZhReviewLog } from '../modules/chinese/domain/types';
+import type { Fill as TradeFill, TradePlan } from '../modules/trading/domain/types';
 import type { BodyWeight, CustomExercise, Meal, ProgressPhoto, Routine, Workout } from '../modules/training/domain/types';
 
 export const DB_NAME = 'life-app';
@@ -32,6 +33,8 @@ export class LifeDatabase extends Dexie {
   zhNotes!: Table<ZhNote, string>;
   zhCards!: Table<ZhCard, string>;
   zhReviews!: Table<ZhReviewLog, string>;
+  tradeFills!: Table<TradeFill, string>;
+  tradePlans!: Table<TradePlan, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -71,6 +74,11 @@ export class LifeDatabase extends Dexie {
       zhNotes: 'id, deckId',
       zhCards: 'id, noteId, deckId',
       zhReviews: 'id, cardId, day',
+    });
+    // v7 (phase 6): Inversiones. Fills imported from day-trader-skill; trades are derived, never stored.
+    this.version(7).stores({
+      tradeFills: 'id, account, day',
+      tradePlans: 'id, day',
     });
   }
 }
