@@ -124,5 +124,8 @@ The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these fe
 - [ ] Discipline: % with stop, days over the daily loss limit, trades outside the time window; limits configurable
 - [ ] Per-trade note and setup tag
 
+**Tiempo de uso (owner request, 2026-12-13, not in the brief)**
+- [ ] Daily screen time from the iPhone into Hábitos: a "límite" habit (at most N, e.g. 2 h) that counts as met when under and as missed when over. Source: the Shortcuts Screen Time action if it exists on the owner's iOS (sources disagree; owner to check the action list), written by the same daily Health shortcut; otherwise typed by hand each night. Missed is shown with a ✕ in ink, not red (red is only for money).
+
 **Avisos**
 - [ ] `docs/push.md`: step-by-step Worker deploy for a first-timer (today a short section in architecture.md)
