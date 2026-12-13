@@ -1,5 +1,6 @@
 import type { IsoDay } from '../../../shared/dates';
-import type { Fill, TradeAccount, TradePlan, UsdCents } from './types';
+import { instantOf } from './time';
+import type { Fill, FillSource, TradeAccount, TradeDecision, TradeNote, TradePlan, UsdCents } from './types';
 
 /**
  * A trade: from flat to flat in one symbol. Built on the fly from the fills (never stored).
@@ -29,8 +30,28 @@ export interface Trade {
   fillIds: string[];
   /** The plan that matches (same day, symbol and side), if imported. */
   plan: TradePlan | null;
-  /** P&L in units of the planned risk; null without a plan or while open. */
+  /** The owner's yes in broker.json that matches (same day, symbol, buy), if imported. */
+  approval: TradeDecision | null;
+  /** The owner's note, setup, rate and (manual trades) max loss. */
+  note: TradeNote | null;
+  /** The note's setup, else the plan's; '' = none. */
+  setup: string;
+  /** Planned max loss: typed in the note, else the approval's, else the plan's risk per share × shares. */
+  maxLossCents: UsdCents | null;
+  riskFrom: 'note' | 'approval' | 'plan' | null;
+  /** Entered with a stop: an approval with a stop, a plan, or a typed max loss. */
+  hasStop: boolean;
+  source: FillSource;
+  /** EUR per USD: the note's, else the opening fill's; null when unknown. */
+  eurPerUsd: number | null;
+  /** P&L ÷ planned max loss; null without one or while open. */
   r: number | null;
+}
+
+/** What gives trades their R, setup and the owner's additions. */
+export interface TradeExtras {
+  decisions?: TradeDecision[];
+  notes?: TradeNote[];
 }
 
 export interface TradeBook {
@@ -41,7 +62,7 @@ export interface TradeBook {
 
 const EPS = 1e-6;
 
-const byTime = (a: Fill, b: Fill) => Date.parse(a.at) - Date.parse(b.at) || a.id.localeCompare(b.id);
+const byTime = (a: Fill, b: Fill) => instantOf(a.at) - instantOf(b.at) || a.id.localeCompare(b.id);
 
 interface Building {
   trade: Trade;
@@ -50,8 +71,18 @@ interface Building {
   soldQty: number;
 }
 
-/** Fills of one account -> trades, oldest first. Plans give each trade its setup and R. */
-export function buildTrades(fills: Fill[], plans: TradePlan[] = []): TradeBook {
+/**
+ * Fills of one account -> trades, oldest first. Plans, the owner's approvals (with max loss) and notes
+ * give each trade its setup and R. Each approval is used by one trade at most: the latest one at or
+ * before the trade opened, else the first one left that day.
+ */
+export function buildTrades(fills: Fill[], plans: TradePlan[] = [], extras: TradeExtras = {}): TradeBook {
+  const notes = new Map((extras.notes ?? []).map((n) => [n.tradeId, n]));
+  const approvals = (extras.decisions ?? [])
+    .filter((d) => d.status === 'approved' && d.side !== 'sell')
+    .sort((a, b) => instantOf(a.at) - instantOf(b.at));
+  const used = new Set<string>();
+  const ctx: Ctx = { plans, notes, approvals, used };
   const open = new Map<string, Building>();
   const done: Trade[] = [];
   let orphanSells = 0;
@@ -64,7 +95,8 @@ export function buildTrades(fills: Fill[], plans: TradePlan[] = []): TradeBook {
           trade: {
             id: f.id, account: f.account, symbol: f.symbol, entryDay: f.day, openedAt: f.at, exitDay: null, closedAt: null,
             qty: 0, openQty: 0, costCents: 0, proceedsCents: 0, pnlCents: null, avgEntryCents: 0, avgExitCents: null,
-            fillIds: [], plan: null, r: null,
+            fillIds: [], plan: null, approval: null, note: null, setup: '', maxLossCents: null, riskFrom: null, hasStop: false,
+            source: f.source ?? 'skill', eurPerUsd: f.eurPerUsd ?? null, r: null,
           },
           costExact: 0, proceedsExact: 0, soldQty: 0,
         };
@@ -90,16 +122,44 @@ export function buildTrades(fills: Fill[], plans: TradePlan[] = []): TradeBook {
     b.trade.closedAt = f.at;
     if (b.trade.openQty <= EPS) {
       b.trade.openQty = 0;
-      done.push(finish(b, plans));
+      done.push(finish(b, ctx));
       open.delete(f.symbol);
     }
   }
-  for (const b of open.values()) done.push(finish(b, plans));
-  done.sort((a, b) => Date.parse(a.openedAt) - Date.parse(b.openedAt) || a.id.localeCompare(b.id));
+  for (const b of open.values()) done.push(finish(b, ctx));
+  done.sort((a, b) => instantOf(a.openedAt) - instantOf(b.openedAt) || a.id.localeCompare(b.id));
+  linkApprovals(done, ctx);
   return { trades: done, orphanSells };
 }
 
-function finish(b: Building, plans: TradePlan[]): Trade {
+interface Ctx {
+  plans: TradePlan[];
+  notes: Map<string, TradeNote>;
+  approvals: TradeDecision[];
+  used: Set<string>;
+}
+
+/** Oldest trade first, so each takes its own approval. Then max loss, stop and R. */
+function linkApprovals(trades: Trade[], ctx: Ctx) {
+  for (const t of trades) {
+    const sameDay = ctx.approvals.filter((a) => !ctx.used.has(a.id) && a.day === t.entryDay && a.symbol === t.symbol && a.account === t.account);
+    const opened = instantOf(t.openedAt);
+    const before = sameDay.filter((a) => instantOf(a.at) <= opened);
+    const approval = before[before.length - 1] ?? sameDay[0] ?? null;
+    if (approval) ctx.used.add(approval.id);
+    t.approval = approval;
+    const typed = t.note?.maxLossCents ?? null;
+    const approved = approval?.maxLossCents ? approval.maxLossCents : null;
+    const planned = t.plan ? Math.round(t.plan.riskPerShareCents * t.qty) : null;
+    t.maxLossCents = typed ?? approved ?? planned;
+    t.riskFrom = typed !== null ? 'note' : approved !== null ? 'approval' : planned !== null ? 'plan' : null;
+    t.hasStop = typed !== null || approval?.stopCents != null || t.plan !== null;
+    t.r = t.pnlCents !== null && t.maxLossCents ? t.pnlCents / t.maxLossCents : null;
+  }
+}
+
+function finish(b: Building, ctx: Ctx): Trade {
+  const { plans } = ctx;
   const t = b.trade;
   const closed = t.openQty === 0;
   t.qty = Math.round(t.qty * 1e6) / 1e6;
@@ -114,7 +174,9 @@ function finish(b: Building, plans: TradePlan[]): Trade {
   }
   t.pnlCents = closed ? t.proceedsCents - t.costCents : null;
   t.plan = plans.find((p) => p.day === t.entryDay && p.symbol === t.symbol && p.side === 'buy') ?? null;
-  t.r = closed && t.plan && t.pnlCents !== null ? t.pnlCents / (t.plan.riskPerShareCents * t.qty) : null;
+  t.note = ctx.notes.get(t.id) ?? null;
+  t.setup = t.note?.setup || t.plan?.setup || '';
+  if (t.note?.eurPerUsd) t.eurPerUsd = t.note.eurPerUsd;
   return t;
 }
 
@@ -138,7 +200,7 @@ export function tradesByDay(trades: Trade[]): { day: IsoDay; trades: Trade[]; pn
     .sort(([a], [b]) => b.localeCompare(a))
     .map(([day, list]) => ({
       day,
-      trades: list.sort((a, b) => Date.parse(b.closedAt ?? '') - Date.parse(a.closedAt ?? '')),
+      trades: list.sort((a, b) => instantOf(b.closedAt ?? '') - instantOf(a.closedAt ?? '')),
       pnlCents: list.reduce((s, t) => s + (t.pnlCents ?? 0), 0),
     }));
 }

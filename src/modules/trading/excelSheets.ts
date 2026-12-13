@@ -1,6 +1,7 @@
 import type { BackupTables } from '../../data/backupFormat';
 import type { SheetRows } from '../../services/excelExport';
 import { ACCOUNT_LABELS, DECISION_LABELS, SIDE_LABELS, setupLabel } from './domain/labels';
+import { toMadrid } from './domain/time';
 import { buildTrades } from './domain/trades';
 import { ACCOUNTS, EVENT_STATUSES, type Fill, type TradeDecision, type TradeNote, type TradePlan, type TradePortfolio } from './domain/types';
 
@@ -8,6 +9,11 @@ const usd = (cents: number | null) => (cents === null ? null : cents / 100);
 const round = (n: number | null, d: number) => (n === null ? null : Math.round(n * 10 ** d) / 10 ** d);
 /** "2026-10-19T10:15:00-04:00" -> "2026-10-19 10:15" (New York time, as the skill wrote it). */
 const nyTime = (at: string | null) => (at ? `${at.slice(0, 10)} ${at.slice(11, 16)}` : null);
+const madrid = (at: string | null) => {
+  if (!at) return null;
+  const m = toMadrid(at);
+  return `${m.day} ${m.time}`;
+};
 
 /**
  * EJECUCIONES, PLANES, EVENTOS (rejected or failed orders) and CARTERA (last portfolio.json) as imported;
@@ -16,18 +22,18 @@ const nyTime = (at: string | null) => (at ? `${at.slice(0, 10)} ${at.slice(11, 1
 export function tradingSheets(tables: BackupTables): Record<string, SheetRows> {
   const fills = ((tables.tradeFills ?? []) as Fill[]).slice().sort((a, b) => a.account.localeCompare(b.account) || Date.parse(a.at) - Date.parse(b.at));
   const plans = ((tables.tradePlans ?? []) as TradePlan[]).slice().sort((a, b) => a.day.localeCompare(b.day) || a.symbol.localeCompare(b.symbol));
-  const trades = ACCOUNTS.flatMap((acc) => buildTrades(fills.filter((f) => f.account === acc), plans).trades);
-  const fillById = new Map(fills.map((f) => [f.id, f]));
-  const notes = new Map(((tables.tradeNotes ?? []) as TradeNote[]).map((n) => [n.tradeId, n]));
+  const noteRows = (tables.tradeNotes ?? []) as TradeNote[];
   const decisions = ((tables.tradeDecisions ?? []) as TradeDecision[]).slice().sort((a, b) => a.account.localeCompare(b.account) || Date.parse(a.at) - Date.parse(b.at));
+  const trades = ACCOUNTS.flatMap((acc) => buildTrades(fills.filter((f) => f.account === acc), plans, { decisions, notes: noteRows }).trades);
   const portfolios = (tables.tradePortfolios ?? []) as TradePortfolio[];
-  const rateOf = (tradeId: string) => notes.get(tradeId)?.eurPerUsd ?? fillById.get(tradeId)?.eurPerUsd ?? null;
 
   return {
     OPERACIONES: trades.map((t) => ({
       Cuenta: ACCOUNT_LABELS[t.account],
       Símbolo: t.symbol,
       Estado: t.pnlCents === null ? 'Abierta' : 'Cerrada',
+      'Entrada (Madrid)': madrid(t.openedAt),
+      'Salida (Madrid)': madrid(t.closedAt),
       'Entrada (Nueva York)': nyTime(t.openedAt),
       'Salida (Nueva York)': nyTime(t.closedAt),
       Acciones: t.qty,
@@ -35,12 +41,14 @@ export function tradingSheets(tables: BackupTables): Record<string, SheetRows> {
       'Precio medio salida USD': usd(t.avgExitCents),
       'Coste USD': usd(t.costCents),
       'Resultado USD': usd(t.pnlCents),
+      'Pérdida máxima USD': usd(t.maxLossCents),
       R: round(t.r, 2),
-      Setup: notes.get(t.id)?.setup ? setupLabel(notes.get(t.id)!.setup) : t.plan ? setupLabel(t.plan.setup) : null,
-      'Cambio EUR/USD': rateOf(t.id),
-      'Resultado EUR': t.pnlCents === null || rateOf(t.id) === null ? null : round((t.pnlCents / 100) * rateOf(t.id)!, 2),
-      Nota: notes.get(t.id)?.note || null,
-      Origen: fillById.get(t.id)?.source === 'manual' ? 'A mano' : 'Skill',
+      'Con stop': t.hasStop ? 1 : 0,
+      Setup: t.setup ? setupLabel(t.setup) : null,
+      'Cambio EUR/USD': t.eurPerUsd,
+      'Resultado EUR': t.pnlCents === null || t.eurPerUsd === null ? null : round((t.pnlCents / 100) * t.eurPerUsd, 2),
+      Nota: t.note?.note || null,
+      Origen: t.source === 'manual' ? 'A mano' : 'Skill',
     })),
     EJECUCIONES: fills.map((f) => ({
       Cuenta: ACCOUNT_LABELS[f.account],

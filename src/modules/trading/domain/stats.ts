@@ -57,11 +57,11 @@ export interface SetupRow {
   summary: TradeSummary;
 }
 
-/** One row per setup (trades without a plan go under ""), most trades first. */
+/** One row per setup (the note's, else the plan's; none goes under ""), most trades first. */
 export function bySetup(all: Trade[]): SetupRow[] {
   const groups = new Map<string, Trade[]>();
   for (const t of closedTrades(all)) {
-    const key = t.plan?.setup ?? '';
+    const key = t.setup;
     groups.set(key, [...(groups.get(key) ?? []), t]);
   }
   return [...groups.entries()]
