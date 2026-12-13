@@ -32,6 +32,7 @@ const SOURCE_CHOICES: { value: SourceType; label: string }[] = [
   { value: 'chinese', label: 'Chino' },
   { value: 'finance', label: 'Finanzas' },
   { value: 'meals', label: 'Comidas' },
+  { value: 'steps', label: 'Pasos' },
 ];
 
 const SOURCE_HINT: Record<SourceType, string> = {
@@ -40,6 +41,7 @@ const SOURCE_HINT: Record<SourceType, string> = {
   chinese: 'Se marca solo cuando terminas los repasos de chino: has repasado y no queda ninguna tarjeta.',
   finance: 'Se marca solo cuando apuntas un movimiento en Finanzas ese día (también los importados).',
   meals: 'Se marca solo cuando apuntas comidas con sus kcal.',
+  steps: 'Se marca solo cuando los pasos importados de Salud llegan al número (Entreno → Salud).',
 };
 const toInt = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : NaN);
 const newReminderId = () => crypto.randomUUID();
@@ -62,6 +64,7 @@ function HabitEditor({ existing, defaultColor }: { existing?: Habit; defaultColo
   const [sourceType, setSourceType] = useState<SourceType>(s?.type ?? 'none');
   const [routineId, setRoutineId] = useState(s?.type === 'training' ? s.routineId ?? '' : '');
   const [mealCount, setMealCount] = useState(s?.type === 'meals' ? s.count : 3);
+  const [minSteps, setMinSteps] = useState(String(s?.type === 'steps' ? s.min : 8000));
   const routines = useLiveQuery(async () => (await db.routines.toArray()).sort((a, b) => a.position - b.position), []);
   const [step, setStep] = useState(String(existing?.step ?? 1));
   const f = existing?.frequency;
@@ -83,6 +86,7 @@ function HabitEditor({ existing, defaultColor }: { existing?: Habit; defaultColo
     kind !== 'check' || sourceType === 'none' ? null
     : sourceType === 'training' ? { type: 'training', routineId: routineId || null }
     : sourceType === 'meals' ? { type: 'meals', count: mealCount }
+    : sourceType === 'steps' ? { type: 'steps', min: toInt(minSteps.replace(/[.\s]/g, '')) }
     : { type: sourceType };
   const limitValue = () => {
     if (measure === 'other') return toInt(limitTarget);
@@ -191,6 +195,12 @@ function HabitEditor({ existing, defaultColor }: { existing?: Habit; defaultColo
               <span>{mealCount} {mealCount === 1 ? 'comida' : 'comidas'} con kcal</span>
               <button type="button" onClick={() => setMealCount((n) => Math.min(MAX_MEALS_SOURCE, n + 1))} aria-label="Más comidas">+</button>
             </div>
+          )}
+          {sourceType === 'steps' && (
+            <label className="inline-field">
+              <input type="text" inputMode="numeric" className="steps-input" value={minSteps} onChange={(e) => setMinSteps(e.target.value)} aria-label="Pasos mínimos" />
+              pasos o más
+            </label>
           )}
           <span className="field-hint">
             {SOURCE_HINT[sourceType]}

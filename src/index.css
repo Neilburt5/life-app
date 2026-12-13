@@ -473,6 +473,7 @@ a.tx-row:active, a.nav-row:active, a.plain-row:active { opacity: 0.55; }
 .reminder { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
 .reminder .link-quiet { align-self: flex-start; border: 0; background: none; color: var(--expense); min-height: 44px; }
 .inline-field { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.field .inline-field input[type='text'].steps-input { width: 104px; }
 .field .inline-field input[type='text'] { width: 56px; padding: 0; min-height: 50px; text-align: center; font-size: 1.05rem; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); }
 
 .calendars { display: flex; flex-direction: column; gap: 14px; }

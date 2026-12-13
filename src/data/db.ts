@@ -2,6 +2,7 @@ import Dexie, { type Table } from 'dexie';
 import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
 import type { Habit, HabitLog } from '../modules/habits/domain/types';
 import type { Card as ZhCard, Deck as ZhDeck, Note as ZhNote, ReviewLog as ZhReviewLog } from '../modules/chinese/domain/types';
+import type { HealthDay } from '../modules/health/domain/types';
 import type { NutritionDay, NutritionGoal, SavedMeal } from '../modules/nutrition/domain/types';
 import type { Fill as TradeFill, TradeDecision, TradeLimits, TradeNote, TradePlan, TradePortfolio } from '../modules/trading/domain/types';
 import type { BodyWeight, CustomExercise, Meal, ProgressPhoto, Routine, Workout } from '../modules/training/domain/types';
@@ -43,6 +44,7 @@ export class LifeDatabase extends Dexie {
   tradeNotes!: Table<TradeNote, string>;
   tradePortfolios!: Table<TradePortfolio, string>;
   tradeSettings!: Table<TradeLimits, string>;
+  healthDays!: Table<HealthDay, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -124,6 +126,10 @@ export class LifeDatabase extends Dexie {
           if (f.eurPerUsd === undefined) f.eurPerUsd = null;
         }),
       );
+    // v11 (phase 11): Salud. One row per day from the Shortcuts file salud.txt. Habits gain the 'steps' source (no change needed).
+    this.version(11).stores({
+      healthDays: 'day',
+    });
   }
 }
 

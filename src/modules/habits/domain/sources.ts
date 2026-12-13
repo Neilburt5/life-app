@@ -16,6 +16,8 @@ export interface SourceFacts {
   financeDays: Set<IsoDay>;
   /** day -> meals logged with kcal. */
   mealsWithKcal: Map<IsoDay, number>;
+  /** day -> steps imported from Salud. */
+  steps: Map<IsoDay, number>;
 }
 
 export const NO_FACTS: SourceFacts = {
@@ -24,6 +26,7 @@ export const NO_FACTS: SourceFacts = {
   chineseLeftToday: null,
   financeDays: new Set(),
   mealsWithKcal: new Map(),
+  steps: new Map(),
 };
 
 export interface FactRows {
@@ -32,6 +35,7 @@ export interface FactRows {
   chineseLeftToday?: number | null;
   transactionDays?: IsoDay[];
   meals?: { day: IsoDay; kcal: number | null }[];
+  healthDays?: { day: IsoDay; steps: number | null }[];
 }
 
 export function buildSourceFacts(rows: FactRows): SourceFacts {
@@ -52,6 +56,7 @@ export function buildSourceFacts(rows: FactRows): SourceFacts {
     chineseLeftToday: rows.chineseLeftToday ?? null,
     financeDays: new Set(rows.transactionDays ?? []),
     mealsWithKcal,
+    steps: new Map((rows.healthDays ?? []).flatMap((h) => (h.steps === null ? [] : [[h.day, h.steps] as const]))),
   };
 }
 
@@ -72,6 +77,8 @@ export function sourceDone(source: HabitSource, facts: SourceFacts, day: IsoDay,
       return facts.financeDays.has(day);
     case 'meals':
       return (facts.mealsWithKcal.get(day) ?? 0) >= source.count;
+    case 'steps':
+      return (facts.steps.get(day) ?? 0) >= source.min;
   }
 }
 
@@ -86,6 +93,8 @@ function candidateDays(source: HabitSource, facts: SourceFacts): Iterable<IsoDay
       return facts.financeDays;
     case 'meals':
       return facts.mealsWithKcal.keys();
+    case 'steps':
+      return facts.steps.keys();
   }
 }
 

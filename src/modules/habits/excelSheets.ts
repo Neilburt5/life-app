@@ -21,6 +21,7 @@ export function habitSheets(tables: BackupTables, today: IsoDay): Record<string,
     reviewDays: ((tables.zhReviews ?? []) as { day: IsoDay }[]).map((r) => r.day),
     transactionDays: ((tables.financeTransactions ?? []) as { date: IsoDay }[]).map((t) => t.date),
     meals: tables.meals as FactRows['meals'],
+    healthDays: tables.healthDays as FactRows['healthDays'],
   });
   const byHabit = new Map(habits.map((h) => [h.id, effectiveValues(h, logged.get(h.id) ?? new Map(), facts, today)]));
   const autoRows = habits.flatMap((h) => {

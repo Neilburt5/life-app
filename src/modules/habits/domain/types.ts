@@ -13,13 +13,15 @@ export const TIME_UNIT = 'min';
 
 /**
  * What ticks a 'check' habit automatically (phase 9). The day counts as done when the source says so,
- * unless the day has a log row (a manual tap always wins). 'steps' arrives with Salud (phase 11).
+ * unless the day has a log row (a manual tap always wins).
  */
 export type HabitSource =
   | { type: 'training'; routineId: string | null }
   | { type: 'chinese' }
   | { type: 'finance' }
-  | { type: 'meals'; count: number };
+  | { type: 'meals'; count: number }
+  /** Steps imported from Salud (phase 11) on that day ≥ min. */
+  | { type: 'steps'; min: number };
 
 export type Frequency =
   | { type: 'daily' }

@@ -63,6 +63,8 @@ export function describeSource(source: HabitSource, routineName?: string): strin
       return 'Movimiento apuntado en Finanzas';
     case 'meals':
       return `${source.count} ${source.count === 1 ? 'comida' : 'comidas'} con kcal`;
+    case 'steps':
+      return `${new Intl.NumberFormat('es-ES').format(source.min)} pasos o más`;
   }
 }
 

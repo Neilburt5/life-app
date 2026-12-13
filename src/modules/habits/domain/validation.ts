@@ -5,6 +5,7 @@ import type { Frequency, Habit, HabitLog, HabitSource, Reminder } from './types'
 export type HabitDraft = Pick<Habit, 'name' | 'icon' | 'color' | 'kind' | 'target' | 'unit' | 'step' | 'frequency' | 'time' | 'reminders' | 'source' | 'startDate'>;
 
 export const MAX_MEALS_SOURCE = 10;
+export const MAX_STEPS_SOURCE = 100_000;
 
 const isInt = (v: unknown, min: number, max: number): v is number => Number.isInteger(v) && (v as number) >= min && (v as number) <= max;
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -34,6 +35,8 @@ export function isHabitSource(v: unknown): v is HabitSource {
       return true;
     case 'meals':
       return isInt(v.count, 1, MAX_MEALS_SOURCE);
+    case 'steps':
+      return isInt(v.min, 1, MAX_STEPS_SOURCE);
     default:
       return false;
   }
@@ -50,7 +53,10 @@ export function validateHabit(d: HabitDraft): string[] {
   }
   if (d.kind === 'limit' && !isInt(d.target, 0, 100_000)) errors.push('El límite tiene que ser un número entero, 0 o más.');
   if (d.kind === 'limit' && d.frequency.type === 'perWeek') errors.push('Un límite se cuenta por día: elige cada día o unos días concretos.');
-  if (d.source !== null && (d.kind !== 'check' || !isHabitSource(d.source))) errors.push('Solo los hábitos Sí / No se pueden marcar solos.');
+  if (d.source !== null && d.kind !== 'check') errors.push('Solo los hábitos Sí / No se pueden marcar solos.');
+  else if (d.source !== null && !isHabitSource(d.source)) {
+    errors.push((d.source as { type: string }).type === 'steps' ? 'Los pasos tienen que ser un número entero entre 1 y 100.000.' : 'Revisa con qué se marca solo.');
+  }
   const freqType: string = d.frequency.type;
   if (!isFrequency(d.frequency)) errors.push(freqType === 'weekdays' ? 'Elige al menos un día.' : 'La frecuencia no es válida.');
   if (d.time !== null && !isClockTime(d.time)) errors.push('La hora no es válida.');
