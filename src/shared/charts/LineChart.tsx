@@ -100,7 +100,7 @@ export function LineChart({ series, formatY, formatX, ariaLabel, tableTitle }: {
               <path
                 key={s.id}
                 d={s.points.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.x).toFixed(1)},${y(p.y).toFixed(1)}`).join(' ')}
-                fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round"
+                fill="none" style={{ stroke: s.color }} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round"
               />
             ) : null,
           )}
@@ -108,7 +108,7 @@ export function LineChart({ series, formatY, formatX, ariaLabel, tableTitle }: {
             s.points
               .filter((p) => s.mark === 'dots' || s.points.length === 1 || p.x === hoverX || p === s.points[s.points.length - 1])
               .map((p) => (
-                <circle key={`${s.id}-${p.x}`} cx={x(p.x)} cy={y(p.y)} r={p.x === hoverX ? 5.5 : 4} fill={s.color} stroke="#ffffff" strokeWidth={2} />
+                <circle key={`${s.id}-${p.x}`} cx={x(p.x)} cy={y(p.y)} r={p.x === hoverX ? 5.5 : 4} style={{ fill: s.color, stroke: 'var(--card)' }} strokeWidth={2} />
               )),
           )}
           {endLabels.map(({ s, p }) => (

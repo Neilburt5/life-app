@@ -72,7 +72,7 @@ export function ColumnChart({ columns, color, ariaLabel, tableTitle, valueLabel,
             const top = y(c.value);
             return (
               <g key={i}>
-                {c.value > 0 && <path d={columnPath(x, colW, top, y(0))} fill={color} opacity={hover === null || hover === i ? 1 : 0.55} />}
+                {c.value > 0 && <path d={columnPath(x, colW, top, y(0))} style={{ fill: color }} opacity={hover === null || hover === i ? 1 : 0.55} />}
                 {labelled && <text x={x + colW / 2} y={top - 5} className="chart-end" textAnchor="middle">{format(c.value)}</text>}
                 {c.short && <text x={x + colW / 2} y={HEIGHT - 6} className="chart-tick" textAnchor="middle">{c.short}</text>}
               </g>
