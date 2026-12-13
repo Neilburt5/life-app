@@ -6,7 +6,7 @@ import { todayIso } from '../../../shared/dates';
 import { Chips, DeleteButton, Errors, Field, Loading, PageHeader, Segmented } from '../../../shared/ui';
 import { habitsRepo } from '../data/repository';
 import { HABIT_COLORS, HABIT_ICONS, WEEKDAY_SHORT } from '../domain/catalog';
-import { describeReminder } from '../domain/describe';
+import { describeReminder, formatAmount } from '../domain/describe';
 import { TIME_UNIT, type Frequency, type Habit, type HabitKind, type HabitSource, type Reminder, type Weekday } from '../domain/types';
 import { MAX_MEALS_SOURCE, validateHabit, type HabitDraft } from '../domain/validation';
 import { useHabitsData } from '../hooks/useHabitsData';
@@ -153,10 +153,10 @@ function HabitEditor({ existing, defaultColor }: { existing?: Habit; defaultColo
           <Segmented<Measure> label="Qué mides" value={measure} onChange={setMeasure} choices={[{ value: 'time', label: 'Tiempo' }, { value: 'other', label: 'Otra cosa' }]} />
           {measure === 'time' ? (
             <div className="field-row">
-              <Field label="Como mucho (horas)">
+              <Field label="Horas">
                 <input type="text" inputMode="numeric" value={limitHours} onChange={(e) => setLimitHours(e.target.value)} />
               </Field>
-              <Field label="y minutos">
+              <Field label="Minutos">
                 <input type="text" inputMode="numeric" value={limitMins} onChange={(e) => setLimitMins(e.target.value)} />
               </Field>
             </div>
@@ -170,6 +170,7 @@ function HabitEditor({ existing, defaultColor }: { existing?: Habit; defaultColo
               </Field>
             </div>
           )}
+          {Number.isInteger(limitValue()) && <span className="field-hint">Como mucho {formatAmount({ unit: measure === 'time' ? TIME_UNIT : limitUnit.trim() }, limitValue())} al día.</span>}
         </fieldset>
       )}
 

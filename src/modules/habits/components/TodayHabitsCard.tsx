@@ -32,7 +32,7 @@ export function TodayHabitsCard({ today }: { today: IsoDay }) {
         <>
           {done === due.length && <p className="notice">¡Todo hecho hoy!</p>}
           <ul className="habit-list">
-            {due.map((h) => <HabitRow key={h.id} habit={h} values={data.valuesOf(h.id)} day={today} today={today} />)}
+            {due.map((h) => <HabitRow key={h.id} habit={h} values={data.valuesOf(h.id)} day={today} today={today} auto={data.isAuto(h, today)} sourceDone={data.sourceSaysDone(h, today)} />)}
           </ul>
         </>
       )}
