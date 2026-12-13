@@ -1,6 +1,10 @@
 import { type LifeDatabase, db as defaultDb } from '../../../data/db';
 import { fillIds, type FillDraft, type PlanDraft, planId } from '../domain/skillFiles';
-import type { Fill, TradeAccount, TradePlan } from '../domain/types';
+import type { IsoDay } from '../../../shared/dates';
+import { FINANCE_INVESTMENT_ID, tradingInvestment } from '../domain/finance';
+import type { Fill, TradeAccount, TradePlan, UsdCents } from '../domain/types';
+
+const RATE_KEY = 'trading.eurPerUsd';
 
 export function createTradingRepository(db: LifeDatabase, clock: () => Date = () => new Date()) {
   const nowIso = () => clock().toISOString();
@@ -29,6 +33,25 @@ export function createTradingRepository(db: LifeDatabase, clock: () => Date = ()
         await db.tradePlans.put(plan);
         return old ? 'updated' : 'added';
       });
+    },
+
+    /**
+     * Writes the real account into Finanzas → Patrimonio as "Trading (real)" and remembers the rate
+     * (device-local). `investedCents` is only needed the first time; later the Finanzas value is kept.
+     */
+    async syncFinance(input: { investedCents: number | null; pnlUsdCents: UsdCents; eurPerUsd: number; today: IsoDay }) {
+      return db.transaction('rw', db.financeInvestments, db.meta, async () => {
+        const existing = await db.financeInvestments.get(FINANCE_INVESTMENT_ID);
+        const inv = tradingInvestment(existing, { ...input, nowIso: nowIso() });
+        await db.financeInvestments.put(inv);
+        await db.meta.put({ key: RATE_KEY, value: input.eurPerUsd });
+        return inv;
+      });
+    },
+
+    async lastRate(): Promise<number | null> {
+      const v = (await db.meta.get(RATE_KEY))?.value;
+      return typeof v === 'number' && v > 0 ? v : null;
     },
 
     /** Removes every fill of one account (e.g. to start the paper journal again). */

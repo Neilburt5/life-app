@@ -6,6 +6,7 @@ import { TodayChineseCard } from '../../chinese/components/TodayChineseCard';
 import { TodayFinanceCard } from '../../finance/components/TodayFinanceCard';
 import { TodayHabitsCard } from '../../habits/components/TodayHabitsCard';
 import { TodayTrainingCard } from '../../training/components/TodayTrainingCard';
+import { TodayTradingCard } from '../../trading/components/TodayTradingCard';
 
 export function TodayPage() {
   const today = todayIso();
@@ -36,6 +37,8 @@ export function TodayPage() {
       <TodayChineseCard today={today} />
 
       <TodayFinanceCard today={today} />
+
+      <TodayTradingCard today={today} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { CHART_TRADING } from '../../../shared/charts/colors';
 import { LineChart } from '../../../shared/charts/LineChart';
 import { formatDayShort, parseIsoDay, toIsoDay } from '../../../shared/dates';
 import { Empty, Loading } from '../../../shared/ui';
+import { FinanceLink } from '../components/FinanceLink';
 import { TradingHeader } from '../components/TradingHeader';
 import { useShownAccount } from '../data/settings';
 import { ACCOUNT_LABELS, setupLabel } from '../domain/labels';
@@ -86,6 +87,8 @@ export function StatsPage() {
           />
         </section>
       )}
+
+      {account === 'real' && <FinanceLink pnlUsdCents={s.pnlCents} />}
 
       <section className="panel" aria-label="Por setup">
         <div className="panel-head"><h2>Por setup</h2></div>

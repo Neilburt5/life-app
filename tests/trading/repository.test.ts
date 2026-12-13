@@ -74,3 +74,15 @@ describe('trading repository', () => {
     expect(parseBackup(text, allTableSpecs())).toMatchObject({ ok: false });
   });
 });
+
+describe('link with Finanzas', () => {
+  it('creates and then updates the real account in Patrimonio', async () => {
+    const first = await repo.syncFinance({ investedCents: 500000, pnlUsdCents: 10000, eurPerUsd: 0.9, today: '2026-12-13' });
+    expect(first).toMatchObject({ id: 'trading-real', name: 'Trading (real)', kind: 'stock', invested: 500000, value: 509000, valuedOn: '2026-12-13' });
+    expect(await repo.lastRate()).toBe(0.9);
+    await repo.db.financeInvestments.update('trading-real', { invested: 600000, name: 'Mi bróker' });
+    const second = await repo.syncFinance({ investedCents: null, pnlUsdCents: -5000, eurPerUsd: 0.95, today: '2026-12-14' });
+    expect(second).toMatchObject({ name: 'Mi bróker', invested: 600000, value: 595250, createdAt: first.createdAt });
+    expect(await repo.db.financeInvestments.count()).toBe(1);
+  });
+});

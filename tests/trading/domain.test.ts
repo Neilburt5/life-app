@@ -127,3 +127,14 @@ describe('money', () => {
     expect(formatR(-0.001)).toBe('0,00 R');
   });
 });
+
+describe('finance link', () => {
+  it('parses a rate', async () => {
+    const { parseRate } = await import('../../src/modules/trading/domain/finance');
+    expect(parseRate('0,92')).toBe(0.92);
+    expect(parseRate(' 1.1 ')).toBe(1.1);
+    expect(parseRate('0')).toBeNull();
+    expect(parseRate('abc')).toBeNull();
+    expect(parseRate('11')).toBeNull();
+  });
+});
