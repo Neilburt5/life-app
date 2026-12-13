@@ -23,6 +23,7 @@ Services    src/services (backup file, Excel, share sheet, storage persistence)
 | Inversiones | `src/modules/trading` | 6 |
 
 ## Routes (HashRouter)
+Phase 8 adds `/entreno/mis-comidas` (list, one tap), `/entreno/mis-comidas/nueva|:id` (editor) and `/entreno/nutricion` (Gasto y objetivo).
 
 `/` Hoy · `/habitos` · `/entreno` · `/finanzas` · `/mas` → `/chino`, `/ajustes` → `/inversiones`.
 
