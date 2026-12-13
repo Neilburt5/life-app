@@ -4,6 +4,7 @@ import { DeckForm } from './modules/chinese/pages/DeckForm';
 import { DeckPage } from './modules/chinese/pages/DeckPage';
 import { DecksPage } from './modules/chinese/pages/DecksPage';
 import { NoteForm } from './modules/chinese/pages/NoteForm';
+import { StudyPage } from './modules/chinese/pages/StudyPage';
 import { AccountForm } from './modules/finance/pages/AccountForm';
 import { ApplePayImport } from './modules/finance/pages/ApplePayImport';
 import { FinanceHome } from './modules/finance/pages/FinanceHome';
@@ -80,6 +81,7 @@ export default function App() {
           <Route path="/finanzas/apple-pay" element={<ApplePayImport />} />
           <Route path="/mas" element={<MorePage />} />
           <Route path="/chino" element={<ChinesePage />} />
+          <Route path="/chino/estudiar" element={<StudyPage />} />
           <Route path="/chino/mazos" element={<DecksPage />} />
           <Route path="/chino/mazo/nuevo" element={<DeckForm />} />
           <Route path="/chino/mazo/:id" element={<DeckPage />} />

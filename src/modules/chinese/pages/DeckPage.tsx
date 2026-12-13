@@ -19,7 +19,10 @@ export function DeckPage() {
   return (
     <div className="screen">
       <PageHeader title={deck.name} back action={<Link to={`/chino/mazo/${deck.id}/editar`} className="btn-small">Ajustes</Link>} />
-      <Link to={`/chino/nota/nueva?mazo=${deck.id}`} className="btn btn-primary">Añadir nota</Link>
+      <div className="deck-actions">
+        <Link to={`/chino/nota/nueva?mazo=${deck.id}`} className="btn btn-primary">Añadir nota</Link>
+        {notes.length > 0 && <Link to={`/chino/estudiar?mazo=${deck.id}`} className="btn btn-secondary">Estudiar este mazo</Link>}
+      </div>
       {notes.length === 0 ? (
         <Empty text="Este mazo está vacío. Añade tu primera palabra." />
       ) : (

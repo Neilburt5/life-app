@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useLastBackup, useRecordCount } from '../../../data/hooks';
 import { backupNudge } from '../../../shared/backupNudge';
 import { formatDayLong, todayIso } from '../../../shared/dates';
+import { TodayChineseCard } from '../../chinese/components/TodayChineseCard';
 import { TodayFinanceCard } from '../../finance/components/TodayFinanceCard';
 import { TodayHabitsCard } from '../../habits/components/TodayHabitsCard';
 import { TodayTrainingCard } from '../../training/components/TodayTrainingCard';
@@ -32,11 +33,9 @@ export function TodayPage() {
 
       <TodayTrainingCard today={today} />
 
-      <TodayFinanceCard today={today} />
+      <TodayChineseCard today={today} />
 
-      <div className="empty">
-        <p>Pronto verás aquí también las tarjetas de chino por repasar.</p>
-      </div>
+      <TodayFinanceCard today={today} />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Empty, Loading } from '../../../shared/ui';
 import { todayIso } from '../../../shared/dates';
 import { ChineseHeader } from '../components/ChineseHeader';
 import { buildQueue, queueCounts } from '../domain/queue';
+import { setStudySetting, useStudySettings } from '../data/settings';
 import { useCards, useDayLogs, useDecks } from '../hooks/useChinese';
 
 /** Estudiar: what is due today, per deck. */
@@ -29,6 +30,7 @@ export function ChinesePage() {
       <section className="panel" aria-label="Hoy">
         <p className="zh-due-total"><strong>{total.total}</strong> {total.total === 1 ? 'tarjeta' : 'tarjetas'} para hoy</p>
         <DueCounts counts={total} />
+        {total.total > 0 && <Link to="/chino/estudiar" className="btn btn-primary study-start">Estudiar</Link>}
       </section>
       <ul className="nav-list">
         {decks.map((d) => {
@@ -46,7 +48,25 @@ export function ChinesePage() {
           );
         })}
       </ul>
+      <StudyOptions />
     </div>
+  );
+}
+
+function StudyOptions() {
+  const settings = useStudySettings();
+  if (!settings) return null;
+  return (
+    <section className="panel" aria-label="Opciones de estudio">
+      <label className="switch-row">
+        <span>Ocultar pinyin al ver los caracteres</span>
+        <input type="checkbox" role="switch" checked={settings.hidePinyin} onChange={(e) => setStudySetting('hidePinyin', e.target.checked)} />
+      </label>
+      <label className="switch-row">
+        <span>Leer en voz alta al aparecer los caracteres</span>
+        <input type="checkbox" role="switch" checked={settings.autoplay} onChange={(e) => setStudySetting('autoplay', e.target.checked)} />
+      </label>
+    </section>
   );
 }
 
