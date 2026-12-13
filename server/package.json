@@ -1,0 +1,10 @@
+{
+  "name": "life-app-push",
+  "private": true,
+  "type": "module",
+  "description": "Push reminders Worker for Life App (Cloudflare Workers, free plan).",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  }
+}

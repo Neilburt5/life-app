@@ -1,0 +1,16 @@
+# Life App push Worker (phase 5). Deploy: cd server && npx wrangler deploy
+# Secret (never in the repo): npx wrangler secret put VAPID_PRIVATE_JWK
+name = "life-app-push"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+VAPID_SUBJECT = "https://neilburt5.github.io/life-app/"
+ALLOWED_ORIGINS = "https://neilburt5.github.io,http://127.0.0.1:4181,http://localhost:5173"
+# VAPID_PUBLIC_KEY is set below once the keys exist.
+
+# [[kv_namespaces]] is added when the namespace is created.
