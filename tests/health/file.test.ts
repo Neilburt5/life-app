@@ -15,6 +15,10 @@ describe('salud.txt', () => {
     ]);
   });
 
+  it('reads a steps-only shortcut (date|steps)', () => {
+    expect(parseHealthFile('2026-12-13T23:30:00+01:00|9532\n').days).toEqual([{ day: '2026-12-13', steps: 9532, sleepMin: null, restingHr: null, activeKcal: null }]);
+  });
+
   it('the last line of a day wins (the automation also writes yesterday)', () => {
     const r = parseHealthFile('13/12/2026|100|||\n12/12/2026|200|6|50|\n13/12/2026|9800|7:10|52|430');
     expect(r.days).toEqual([

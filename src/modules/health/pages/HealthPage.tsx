@@ -15,10 +15,11 @@ import { sleepVsTraining, type SleepGroup } from '../domain/sleepTraining';
 import { healthRepo } from '../data/repository';
 import { formatSleep, formatSleepShort, formatSteps } from '../domain/format';
 import { parseHealthFile } from '../domain/healthFile';
-import { lastDay, seriesOf, weekAverages } from '../domain/summary';
+import { lastDay, seriesOf, weekAverages, type HealthField } from '../domain/summary';
 import type { HealthDay } from '../domain/types';
 
 type Range = '30' | '90';
+type Has = (field: HealthField) => boolean;
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const bpm = (v: number) => `${v} lpm`;
@@ -32,6 +33,8 @@ export function HealthPage() {
   if (!days) return <Loading />;
   const from = addDays(today, -(Number(range) - 1));
   const last = lastDay(days);
+  // A measure the shortcut never writes (e.g. only steps) gets no cell, chart or comparison.
+  const has: Has = (f) => days.some((d) => d[f] !== null);
 
   return (
     <div className="screen">
@@ -42,11 +45,11 @@ export function HealthPage() {
         </div>
       ) : (
         <>
-          <WeekPanel days={days} today={today} last={last} />
+          <WeekPanel days={days} today={today} last={last} has={has} />
           <Segmented<Range> label="Periodo" value={range} onChange={setRange}
             choices={[{ value: '30', label: '30 días' }, { value: '90', label: '90 días' }]} />
-          <Charts days={days} from={from} to={today} />
-          <SleepTrainingPanel days={days} />
+          <Charts days={days} from={from} to={today} has={has} />
+          {has('sleepMin') && <SleepTrainingPanel days={days} />}
         </>
       )}
       <ImportPanel hasData={days.length > 0} />
@@ -55,7 +58,7 @@ export function HealthPage() {
   );
 }
 
-function WeekPanel({ days, today, last }: { days: HealthDay[]; today: IsoDay; last: IsoDay | null }) {
+function WeekPanel({ days, today, last, has }: { days: HealthDay[]; today: IsoDay; last: IsoDay | null; has: Has }) {
   const w = weekAverages(days, today);
   const cell = (label: string, a: { now: { value: number } | null; before: { value: number } | null }, fmt: (v: number) => string, short = fmt) => (
     <div>
@@ -68,16 +71,16 @@ function WeekPanel({ days, today, last }: { days: HealthDay[]; today: IsoDay; la
     <section className="hero compact" aria-label="Media de los últimos 7 días">
       <span className="hero-label">Media de los últimos 7 días</span>
       <dl className="hero-split">
-        {cell('Pasos', w.steps, formatSteps)}
-        {cell('Sueño', w.sleepMin, formatSleep, formatSleepShort)}
-        {cell('Pulso en reposo', w.restingHr, bpm)}
+        {has('steps') && cell('Pasos', w.steps, formatSteps)}
+        {has('sleepMin') && cell('Sueño', w.sleepMin, formatSleep, formatSleepShort)}
+        {has('restingHr') && cell('Pulso en reposo', w.restingHr, bpm)}
       </dl>
       {last && <span className="hero-before">Datos hasta el {formatDayShort(last)}{last < addDays(today, -1) ? ' · importa el archivo para ponerte al día' : ''}</span>}
     </section>
   );
 }
 
-function Charts({ days, from, to }: { days: HealthDay[]; from: IsoDay; to: IsoDay }) {
+function Charts({ days, from, to, has }: { days: HealthDay[]; from: IsoDay; to: IsoDay; has: Has }) {
   const steps = seriesOf(days, 'steps', from, to);
   const sleep = seriesOf(days, 'sleepMin', from, to);
   const hr = seriesOf(days, 'restingHr', from, to);
@@ -91,14 +94,14 @@ function Charts({ days, from, to }: { days: HealthDay[]; from: IsoDay; to: IsoDa
   }
   return (
     <>
-      <section className="panel" aria-label="Pasos">
+      {has('steps') && <section className="panel" aria-label="Pasos">
         <div className="panel-head"><h2>Pasos</h2></div>
         {steps.length === 0 ? <p className="muted">Sin pasos en este periodo.</p> : (
           <ColumnChart columns={columns} color={CHART_SLOT_1} ariaLabel="Pasos de cada día" tableTitle="Ver datos"
             valueLabel="Pasos" format={(v) => (v >= 1000 ? `${(v / 1000).toLocaleString('es-ES', { maximumFractionDigits: 1 })} mil` : formatSteps(v))} />
         )}
-      </section>
-      <section className="panel" aria-label="Sueño">
+      </section>}
+      {has('sleepMin') && <section className="panel" aria-label="Sueño">
         <div className="panel-head"><h2>Sueño</h2></div>
         {sleep.length === 0 ? <p className="muted">Sin datos de sueño en este periodo.</p> : (
           <LineChart ariaLabel="Horas dormidas cada noche" tableTitle="Ver datos" formatY={hours} formatX={formatX}
@@ -106,15 +109,15 @@ function Charts({ days, from, to }: { days: HealthDay[]; from: IsoDay; to: IsoDa
               format: (v) => formatSleep(Math.round(v * 60)), points: sleep.map((p) => ({ x: x(p.day), y: p.value / 60 })) }]} />
         )}
         <p className="muted small">El sueño de un día es la noche que acaba esa mañana.</p>
-      </section>
-      <section className="panel" aria-label="Pulso en reposo">
+      </section>}
+      {has('restingHr') && <section className="panel" aria-label="Pulso en reposo">
         <div className="panel-head"><h2>Pulso en reposo</h2></div>
         {hr.length === 0 ? <p className="muted">Sin pulso en reposo en este periodo (lo mide el Apple Watch).</p> : (
           <LineChart ariaLabel="Pulso en reposo de cada día" tableTitle="Ver datos" formatY={(v) => String(v)} formatX={formatX}
             series={[{ id: 'hr', label: 'Pulso en reposo', color: CHART_SLOT_1, mark: 'line', format: bpm,
               points: hr.map((p) => ({ x: x(p.day), y: p.value })) }]} />
         )}
-      </section>
+      </section>}
     </>
   );
 }
@@ -243,7 +246,8 @@ function SetupPanel({ open }: { open: boolean }) {
           <li>Abre <b>Atajos</b> → pestaña <b>Atajos</b> → <b>+</b> arriba a la derecha. Toca el nombre de arriba y llámalo <b>Salud a archivo</b>.</li>
         </ol>
 
-        <h3>B. Las cuatro medidas</h3>
+        <h3>B. Las medidas</h3>
+        <p className="muted small">Los pasos bastan: sueño, pulso y kcal son opcionales. Si te saltas alguna, quítala también del Texto de la parte C (por ejemplo, solo <code>Fecha formateada|Pasos</code>).</p>
         <p className="muted small">Pasos</p>
         <MetricSteps type="Pasos" filters="«Fecha de inicio es hoy»" stat="Suma" name="Pasos" />
         <p className="muted small">Sueño (la noche que acaba hoy por la mañana)</p>
