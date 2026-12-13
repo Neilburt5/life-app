@@ -477,6 +477,9 @@ a.tx-row:active, a.nav-row:active, a.plain-row:active { opacity: 0.55; }
 .cal-day.s-partial { box-shadow: inset 0 0 0 2.5px var(--habit); }
 .cal-day.s-missed { background: var(--paper); color: var(--ink-soft); }
 .cal-day.s-off { color: var(--ink-soft); }
+.cal-day.s-over { background: var(--paper); color: var(--ink); position: relative; }
+.cal-day.s-over::after { content: '✕'; position: absolute; top: 1px; right: 3px; font-size: 0.6rem; font-weight: 800; color: var(--ink-soft); }
+.cal-day.s-unlogged { color: var(--ink-soft); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
 .cal-day.today { text-decoration: underline; text-underline-offset: 3px; }
 .cal-day.selected { outline: 2.5px solid var(--ink); outline-offset: 1px; }
 

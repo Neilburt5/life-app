@@ -7,7 +7,7 @@ import type { DayValues, Habit } from '../domain/types';
 
 const STATUS_LABEL: Record<DayStatus, string> = {
   future: 'futuro', before: 'antes de empezar', done: 'hecho', extra: 'hecho (extra)', partial: 'a medias',
-  missed: 'no hecho', pending: 'pendiente', off: 'no tocaba',
+  missed: 'no hecho', pending: 'pendiente', off: 'no tocaba', over: 'pasado del límite', unlogged: 'sin apuntar',
 };
 
 /** The last `months` months, newest first. Tapping a day selects it. */

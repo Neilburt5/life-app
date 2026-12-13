@@ -8,7 +8,7 @@ import type { Habit } from '../domain/types';
  * One-tap control for a day: a check for yes/no habits, "−" and "+step" for quantities.
  * Tapping a done check again undoes it; "−" undoes the last tap.
  */
-export function HabitControl({ habit, day, value }: { habit: Habit; day: IsoDay; value: number }) {
+export function HabitControl({ habit, day, value }: { habit: Habit; day: IsoDay; value: number | undefined }) {
   const [busy, setBusy] = useState(false);
   const run = async (action: () => Promise<unknown>) => {
     if (busy) return;
@@ -40,7 +40,7 @@ export function HabitControl({ habit, day, value }: { habit: Habit; day: IsoDay;
 
   return (
     <span className="habit-count" style={style}>
-      {value > 0 && (
+      {(value ?? 0) > 0 && (
         <button type="button" className="habit-minus" aria-label={`Quitar ${habit.step} de ${habit.name}`} onClick={() => run(() => habitsRepo.addToDay(habit.id, day, -habit.step))}>
           −
         </button>

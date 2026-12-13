@@ -3,8 +3,18 @@ import type { ClockTime, DayValues, Habit, HabitLog } from './types';
 
 export { weekdayOf, weekStart };
 
-export function isDone(habit: Pick<Habit, 'target'>, value: number): boolean {
-  return value >= habit.target;
+/**
+ * `value` is the day's value, undefined when nothing was logged.
+ * 'limit': done when logged and at most the target (0 counts). Others: value ≥ target.
+ */
+export function isDone(habit: Pick<Habit, 'kind' | 'target'>, value: number | undefined): boolean {
+  if (habit.kind === 'limit') return value !== undefined && value <= habit.target;
+  return (value ?? 0) >= habit.target;
+}
+
+/** 'limit' only: logged above the maximum (failed ✕). */
+export function isOver(habit: Pick<Habit, 'kind' | 'target'>, value: number | undefined): boolean {
+  return habit.kind === 'limit' && value !== undefined && value > habit.target;
 }
 
 /** Whether `day` is one of the habit's planned days (any day for "X per week"). */
@@ -15,10 +25,10 @@ export function isScheduledDay(habit: Pick<Habit, 'frequency'>, day: IsoDay): bo
 }
 
 /** Days in the week of `day` (Monday..`upTo`, inclusive) on which the habit was done. */
-export function doneInWeek(habit: Pick<Habit, 'target'>, values: DayValues, day: IsoDay, upTo: IsoDay = addDays(weekStart(day), 6)): number {
+export function doneInWeek(habit: Pick<Habit, 'kind' | 'target'>, values: DayValues, day: IsoDay, upTo: IsoDay = addDays(weekStart(day), 6)): number {
   let n = 0;
   for (let d = weekStart(day); d <= upTo; d = addDays(d, 1)) {
-    if (isDone(habit, values.get(d) ?? 0)) n += 1;
+    if (isDone(habit, values.get(d))) n += 1;
   }
   return n;
 }
@@ -32,7 +42,7 @@ export function isDueOn(habit: Habit, values: DayValues, day: IsoDay): boolean {
   if (habit.archived || day < habit.startDate) return false;
   const f = habit.frequency;
   if (f.type !== 'perWeek') return isScheduledDay(habit, day);
-  if (isDone(habit, values.get(day) ?? 0)) return true;
+  if (isDone(habit, values.get(day))) return true;
   return doneInWeek(habit, values, day, addDays(day, -1)) < f.times;
 }
 

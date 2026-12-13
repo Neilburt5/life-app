@@ -10,7 +10,7 @@ import { joinParts } from '../../../shared/text';
 
 /** A habit on a day's list: icon, name, time and progress, and its one-tap control. */
 export function HabitRow({ habit, values, day, today, showControl = true }: { habit: Habit; values: DayValues; day: IsoDay; today: IsoDay; showControl?: boolean }) {
-  const value = values.get(day) ?? 0;
+  const value = values.get(day);
   const time = expectedTime(habit);
   const parts: string[] = [time ?? 'Cuando quieras'];
   if (!showControl) parts.push(describeFrequency(habit.frequency));

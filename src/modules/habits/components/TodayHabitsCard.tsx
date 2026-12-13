@@ -18,7 +18,7 @@ export function TodayHabitsCard({ today }: { today: IsoDay }) {
     );
   }
   const due = sortByTime(active.filter((h) => isDueOn(h, data.valuesOf(h.id), today)));
-  const done = due.filter((h) => isDone(h, data.valuesOf(h.id).get(today) ?? 0)).length;
+  const done = due.filter((h) => isDone(h, data.valuesOf(h.id).get(today))).length;
 
   return (
     <section className="panel" aria-label="Hábitos de hoy">

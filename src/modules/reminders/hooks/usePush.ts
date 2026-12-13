@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { db } from '../../../data/db';
 import { useLastBackup, useRecordCount } from '../../../data/hooks';
 import { addDays, todayIso, weekStart } from '../../../shared/dates';
-import { buildQueue, queueCounts } from '../../chinese/domain/queue';
+import { chineseLeft } from '../../habits/data/sourceFacts';
 import { groupLogs } from '../../habits/domain/schedule';
 import { DEVICE_KEY, getSettings, syncPush, type PushDevice } from '../data/pushClient';
 import { buildPushSync, type ReminderSettings } from '../domain/pushPlan';
@@ -21,12 +21,7 @@ export function useReminderSettings(): ReminderSettings | undefined {
 
 /** Chino cards left today; null without cards. Only read when the Chino reminder is on. */
 function useChineseLeft(on: boolean, today: string): number | null | undefined {
-  return useLiveQuery(async () => {
-    if (!on) return null;
-    const [decks, cards, logs] = await Promise.all([db.zhDecks.toArray(), db.zhCards.toArray(), db.zhReviews.where('day').equals(today).toArray()]);
-    if (cards.length === 0) return null;
-    return queueCounts(buildQueue(cards, decks, logs, new Date())).total;
-  }, [on, today]);
+  return useLiveQuery(async () => (on ? chineseLeft(db, today) : null), [on, today]);
 }
 
 /**

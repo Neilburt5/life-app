@@ -49,6 +49,7 @@ export function validateHabit(d: HabitDraft): string[] {
     if (!isInt(d.step, 1, 100_000)) errors.push('Lo que suma cada toque tiene que ser un número entero mayor que 0.');
   }
   if (d.kind === 'limit' && !isInt(d.target, 0, 100_000)) errors.push('El límite tiene que ser un número entero, 0 o más.');
+  if (d.kind === 'limit' && d.frequency.type === 'perWeek') errors.push('Un límite se cuenta por día: elige cada día o unos días concretos.');
   if (d.source !== null && (d.kind !== 'check' || !isHabitSource(d.source))) errors.push('Solo los hábitos Sí / No se pueden marcar solos.');
   const freqType: string = d.frequency.type;
   if (!isFrequency(d.frequency)) errors.push(freqType === 'weekdays' ? 'Elige al menos un día.' : 'La frecuencia no es válida.');

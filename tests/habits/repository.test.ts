@@ -171,8 +171,8 @@ describe('Excel sheets', () => {
     );
     expect(sheets.HÁBITOS[0]).toMatchObject({ Hábito: 'Agua', Tipo: 'Cantidad', Objetivo: 8, 'Hora prevista': '09:00', 'Se marca solo con': null, 'Racha actual (días)': 1 });
     expect(sheets['REGISTRO HÁBITOS']).toEqual([
-      { Fecha: '2026-12-11', Hábito: 'Agua', Valor: 5, Objetivo: 8, Cumplido: 0, 'ID hábito': 'h1' },
-      { Fecha: '2026-12-10', Hábito: 'Agua', Valor: 8, Objetivo: 8, Cumplido: 1, 'ID hábito': 'h1' },
+      { Fecha: '2026-12-11', Hábito: 'Agua', Valor: 5, Objetivo: 8, Cumplido: 0, Origen: 'Manual', 'ID hábito': 'h1' },
+      { Fecha: '2026-12-10', Hábito: 'Agua', Valor: 8, Objetivo: 8, Cumplido: 1, Origen: 'Manual', 'ID hábito': 'h1' },
     ]);
   });
 });

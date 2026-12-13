@@ -1,6 +1,6 @@
 import { WEEKDAY_LONG, WEEKDAY_SHORT } from './catalog';
 import { reminderTimes } from './schedule';
-import type { Frequency, Habit, HabitKind, HabitSource, Reminder } from './types';
+import { TIME_UNIT, type Frequency, type Habit, type HabitKind, type HabitSource, type Reminder } from './types';
 
 export function describeFrequency(f: Frequency): string {
   switch (f.type) {
@@ -25,10 +25,28 @@ export function describeReminder(r: Reminder): string {
   return `Cada ${r.hours} h de ${r.from} a ${r.to} (${n} ${n === 1 ? 'aviso' : 'avisos'})`;
 }
 
-/** "3/8 vasos" or "Hecho" / "Pendiente". */
-export function describeProgress(habit: Pick<Habit, 'kind' | 'target' | 'unit'>, value: number): string {
-  if (habit.kind === 'check') return value >= habit.target ? 'Hecho' : 'Pendiente';
-  return `${value}/${habit.target}${habit.unit ? ` ${habit.unit}` : ''}`;
+/** 95 -> "1 h 35 min", 120 -> "2 h", 40 -> "40 min", 0 -> "0 min". */
+export function formatMinutes(total: number): string {
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  if (h === 0) return `${m} min`;
+  return m === 0 ? `${h} h` : `${h} h ${m} min`;
+}
+
+/** A 'count' or 'limit' amount with its unit: "8 vasos", "1 h 35 min". */
+export function formatAmount(habit: Pick<Habit, 'unit'>, value: number): string {
+  if (habit.unit === TIME_UNIT) return formatMinutes(value);
+  return `${value}${habit.unit ? ` ${habit.unit}` : ''}`;
+}
+
+/** "Como mucho 2 h" for limits. */
+export const describeLimit = (habit: Pick<Habit, 'unit' | 'target'>) => `Como mucho ${formatAmount(habit, habit.target)}`;
+
+/** "3/8 vasos", "Hecho" / "Pendiente", or for limits "1 h 35 min de 2 h" / "Sin apuntar". `value` undefined = nothing logged. */
+export function describeProgress(habit: Pick<Habit, 'kind' | 'target' | 'unit'>, value: number | undefined): string {
+  if (habit.kind === 'check') return (value ?? 0) >= habit.target ? 'Hecho' : 'Pendiente';
+  if (habit.kind === 'limit') return value === undefined ? 'Sin apuntar' : `${formatAmount(habit, value)} de ${formatAmount(habit, habit.target)}`;
+  return `${value ?? 0}/${habit.target}${habit.unit ? ` ${habit.unit}` : ''}`;
 }
 
 export const KIND_LABEL: Record<HabitKind, string> = { check: 'Sí/No', count: 'Cantidad', limit: 'Límite' };

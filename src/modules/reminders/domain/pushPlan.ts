@@ -54,7 +54,7 @@ export function buildPushSync(input: PushPlanInput): DeviceSync {
     const v = values.get(h.id) ?? new Map<IsoDay, number>();
     if (today < h.startDate) skips[group] = addDays(h.startDate, -1);
     else if (h.frequency.type === 'perWeek' && doneInWeek(h, v, today, today) >= h.frequency.times) skips[group] = addDays(weekStart(today), 6);
-    else if (isDone(h, v.get(today) ?? 0)) skips[group] = today;
+    else if (isDone(h, v.get(today))) skips[group] = today;
   }
 
   if (settings.chinese && input.chineseLeft !== null) {

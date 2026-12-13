@@ -68,12 +68,27 @@ export function createHabitsRepository(db: LifeDatabase) {
       });
     },
 
-    /** 'check' habits: done <-> not done. */
-    async toggle(habit: Pick<Habit, 'id' | 'target'>, day: IsoDay): Promise<void> {
+    /**
+     * 'check' habits: done <-> not done. `sourceDone`: the habit's source counts the day as done.
+     * Unticking such a day stores 0, so the source no longer marks it (a manual tap always wins);
+     * otherwise unticking removes the row.
+     */
+    async toggle(habit: Pick<Habit, 'id' | 'target'>, day: IsoDay, sourceDone = false): Promise<void> {
       await db.transaction('rw', db.habitLogs, async () => {
-        const current = (await db.habitLogs.get(logId(habit.id, day)))?.value ?? 0;
-        await this.setValue(habit.id, day, current >= habit.target ? 0 : habit.target);
+        const id = logId(habit.id, day);
+        const row = await db.habitLogs.get(id);
+        const current = row?.value ?? (sourceDone ? habit.target : 0);
+        if (current < habit.target) await this.setValue(habit.id, day, habit.target);
+        else if (sourceDone) await db.habitLogs.put({ id, habitId: habit.id, day, value: 0, updatedAt: nowIso() });
+        else await this.setValue(habit.id, day, 0);
       });
+    },
+
+    /** 'limit' habits: logs the day's amount (0 included). null clears the day ("sin apuntar"). */
+    async setLimitValue(habitId: string, day: IsoDay, value: number | null): Promise<void> {
+      const id = logId(habitId, day);
+      if (value === null) await db.habitLogs.delete(id);
+      else await db.habitLogs.put({ id, habitId, day, value: Math.max(0, Math.round(value)), updatedAt: nowIso() });
     },
   };
 }
