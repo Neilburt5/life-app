@@ -7,8 +7,8 @@
 
 export const BACKUP_APP = 'life-app';
 /** Bump when a table or field is added, and keep reading older versions. */
-/** v1: no tables. v2 (phase 1): finance tables. v3 (phase 2): habits, habitLogs. v4 (phase 3): exercises, routines, workouts, bodyWeights. v5: progressPhotos, meals (photos as data URLs). */
-export const BACKUP_SCHEMA_VERSION = 5;
+/** v1: no tables. v2 (phase 1): finance tables. v3 (phase 2): habits, habitLogs. v4 (phase 3): exercises, routines, workouts, bodyWeights. v5: progressPhotos, meals (photos as data URLs). v6 (phase 4): zhDecks, zhNotes, zhCards, zhReviews. */
+export const BACKUP_SCHEMA_VERSION = 6;
 
 export interface TableSpec {
   /** Dexie table name; also the key in the backup file. */

@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
 import type { Habit, HabitLog } from '../modules/habits/domain/types';
+import type { Card as ZhCard, Deck as ZhDeck, Note as ZhNote, ReviewLog as ZhReviewLog } from '../modules/chinese/domain/types';
 import type { BodyWeight, CustomExercise, Meal, ProgressPhoto, Routine, Workout } from '../modules/training/domain/types';
 
 export const DB_NAME = 'life-app';
@@ -27,6 +28,10 @@ export class LifeDatabase extends Dexie {
   bodyWeights!: Table<BodyWeight, string>;
   progressPhotos!: Table<ProgressPhoto, string>;
   meals!: Table<Meal, string>;
+  zhDecks!: Table<ZhDeck, string>;
+  zhNotes!: Table<ZhNote, string>;
+  zhCards!: Table<ZhCard, string>;
+  zhReviews!: Table<ZhReviewLog, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -59,6 +64,13 @@ export class LifeDatabase extends Dexie {
     this.version(5).stores({
       progressPhotos: 'id, day',
       meals: 'id, day',
+    });
+    // v6 (phase 4): Chino. zhCards id = `${noteId}|${direction}`; zhReviews keep history after deletes.
+    this.version(6).stores({
+      zhDecks: 'id',
+      zhNotes: 'id, deckId',
+      zhCards: 'id, noteId, deckId',
+      zhReviews: 'id, cardId, day',
     });
   }
 }

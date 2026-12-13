@@ -90,3 +90,15 @@ meals           id, day, time (HH:MM | null), type (breakfast|lunch|dinner|snack
 ```
 
 Device-local in `meta`: `training.rest` (running rest timer), `training.beep` (beep on/off).
+
+- **v6 (Phase 4):** Chino. FSRS scheduling with ts-fsrs (see T36–T41).
+
+```text
+zhDecks    id, name, newPerDay, reviewsPerDay, directions [recognition|production], position, createdAt, updatedAt
+zhNotes    id, deckId, hanzi, pinyin, meaning, example, tags [], createdAt, updatedAt                index: deckId
+zhCards    id (noteId|direction), noteId, deckId, direction, state (new|learning|review|relearning), due (ISO),
+           stability, difficulty, scheduledDays, learningSteps, reps, lapses, lastReview (ISO | null), order
+                                                                                          indexes: noteId, deckId
+zhReviews  id, cardId, noteId, deckId, direction, day, reviewedAt, grade (1-4), stateBefore,
+           due, scheduledDays, stability, difficulty                                     indexes: cardId, day
+```
