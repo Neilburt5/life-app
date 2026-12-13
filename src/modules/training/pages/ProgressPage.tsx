@@ -13,6 +13,7 @@ import { bodyWeightSeries, exercisesWithHistory, weightSummary } from '../domain
 import { formatKg } from '../domain/units';
 import { validateBodyWeight } from '../domain/validation';
 import { useTrainingData, type TrainingData } from '../hooks/useTrainingData';
+import { joinParts } from '../../../shared/text';
 
 type Range = '3m' | '1y' | 'all';
 const RANGE_DAYS: Record<Range, number | null> = { '3m': 91, '1y': 365, all: null };
@@ -39,7 +40,7 @@ export function ProgressPage() {
                   <Link to={`/entreno/progreso/${e.exerciseId}`} className="plain-row">
                     <span className="tx-text">
                       <span className="tx-title">{ex.name}</span>
-                      <span className="tx-sub">{describeExercise(ex)} · {e.sessions} {e.sessions === 1 ? 'sesión' : 'sesiones'} · última {formatDayShort(e.lastDay)}</span>
+                      <span className="tx-sub">{joinParts(describeExercise(ex), `${e.sessions} ${e.sessions === 1 ? 'sesión' : 'sesiones'}`, `última ${formatDayShort(e.lastDay)}`)}</span>
                     </span>
                     <span className="nav-chevron" aria-hidden="true">›</span>
                   </Link>

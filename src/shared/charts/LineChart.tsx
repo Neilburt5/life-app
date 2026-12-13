@@ -50,22 +50,24 @@ export function LineChart({ series, formatY, formatX, ariaLabel, tableTitle }: {
   const ys = all.map((p) => p.y);
   const ticks = niceTicks(Math.min(...ys), Math.max(...ys), 4);
   const y = linear(ticks[0], ticks[ticks.length - 1], HEIGHT - PAD.bottom, PAD.top);
-  const x = linear(xs[0], xs[xs.length - 1], PAD.left + 6, width - PAD.right);
-  const hoverX = hover === null ? null : xs[hover];
-
-  const onPointer = (e: PointerEvent<SVGRectElement>) => {
-    const box = e.currentTarget.getBoundingClientRect();
-    // Pointer -> SVG x (the hit rect spans PAD.left .. width − PAD.right + 6) -> domain value.
-    const px = PAD.left + ((e.clientX - box.left) / box.width) * (width - PAD.left - PAD.right + 6);
-    const toDomain = linear(PAD.left + 6, width - PAD.right, xs[0], xs[xs.length - 1]);
-    setHover(nearestIndex(xs, toDomain(px)));
-  };
-
   // End labels for lines; if two would collide, keep only the first series' label.
   const ends = series
     .filter((s) => s.mark === 'line' && s.points.length > 0)
     .map((s) => ({ s, p: s.points[s.points.length - 1] }));
   const endLabels = ends.length > 1 && Math.abs(y(ends[0].p.y) - y(ends[1].p.y)) < 14 ? ends.slice(0, 1) : ends;
+  // Room on the right for the longest end label (12px bold digits ≈ 7px each), never less than the default.
+  const padRight = Math.max(PAD.right, ...endLabels.map(({ s, p }) => (s.format ?? formatY)(p.y).length * 7 + 14));
+  const x = linear(xs[0], xs[xs.length - 1], PAD.left + 6, width - padRight);
+  const hoverX = hover === null ? null : xs[hover];
+
+  const onPointer = (e: PointerEvent<SVGRectElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    // Pointer -> SVG x (the hit rect spans PAD.left .. width − padRight + 6) -> domain value.
+    const px = PAD.left + ((e.clientX - box.left) / box.width) * (width - PAD.left - padRight + 6);
+    const toDomain = linear(PAD.left + 6, width - padRight, xs[0], xs[xs.length - 1]);
+    setHover(nearestIndex(xs, toDomain(px)));
+  };
+
 
   const xLabels = xs.length === 1 ? [xs[0]] : [xs[0], xs[xs.length - 1]];
 
@@ -85,7 +87,7 @@ export function LineChart({ series, formatY, formatX, ariaLabel, tableTitle }: {
         <svg width={width} height={HEIGHT} viewBox={`0 0 ${width} ${HEIGHT}`} role="img" aria-label={ariaLabel}>
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={PAD.left} x2={width - PAD.right + 6} y1={y(t)} y2={y(t)} className="chart-grid" />
+              <line x1={PAD.left} x2={width - padRight + 6} y1={y(t)} y2={y(t)} className="chart-grid" />
               <text x={PAD.left - 6} y={y(t)} className="chart-tick" textAnchor="end" dominantBaseline="middle">{formatY(t)}</text>
             </g>
           ))}
@@ -116,7 +118,7 @@ export function LineChart({ series, formatY, formatX, ariaLabel, tableTitle }: {
           ))}
 
           <rect
-            x={PAD.left} y={0} width={width - PAD.left - PAD.right + 6} height={HEIGHT} fill="transparent"
+            x={PAD.left} y={0} width={width - PAD.left - padRight + 6} height={HEIGHT} fill="transparent"
             onPointerDown={onPointer} onPointerMove={onPointer} style={{ touchAction: 'pan-y' }}
           />
         </svg>

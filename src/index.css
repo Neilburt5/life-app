@@ -36,6 +36,7 @@
   --training-ink: #1f4a94;
   --knob: #ffffff;
   --shadow-rgb: 40, 32, 20;
+  --card-shadow: 0 1px 2px rgba(40, 32, 20, 0.04), 0 6px 18px rgba(40, 32, 20, 0.05);
   /* Chart marks (validated palette); text never uses them. */
   --chart-grid: #ece6db;
   --chart-1: #4a7fd6;
@@ -94,6 +95,7 @@
   --training-ink: #9dbcf0;
   --knob: #f1e8da;
   --shadow-rgb: 0, 0, 0;
+  --card-shadow: none;
   --chart-grid: #2e2b26;
   --chart-1: #6f9be8;
   --chart-2: #cf8f36;
@@ -174,13 +176,15 @@ h1, h2 { margin: 0; }
 .hero-label { font-size: 0.95rem; color: var(--hero-muted); }
 .hero-amount { font-size: 2.6rem; font-weight: 720; line-height: 1.15; padding-bottom: 6px; color: var(--hero-ink); }
 .hero.compact .hero-amount { font-size: 2.1rem; }
+/* Big standalone figures: proportional digits (Public Sans' tabular 1 has slab feet that look like another font). */
+.hero-amount, .hero-amount .money, .month-net dd .money { font-variant-numeric: proportional-nums; }
 .hero-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; margin: 12px 0 0; padding-top: 14px; border-top: 1px solid var(--hero-line); }
 .hero-split dt { font-size: 0.8rem; color: var(--hero-muted); }
 .hero-split dd { margin: 2px 0 0; font-size: 1rem; }
 .hero-split .money { color: var(--hero-ink); }
 
 /* ---------- Panels ---------- */
-.panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--card-shadow); }
 .panel h2 { font-size: 1.05rem; font-weight: 700; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; min-height: 32px; }
 
@@ -214,10 +218,16 @@ h1, h2 { margin: 0; }
 .tx-icon.type-transfer { background: var(--sunken); font-weight: 700; color: var(--ink-soft); }
 .tx-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .tx-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tx-sub { display: block; font-size: 0.82rem; color: var(--ink-soft); font-weight: 400; }
+.tx-sub { display: block; font-size: 0.82rem; color: var(--ink-soft); font-weight: 400; text-wrap: pretty; }
+p { text-wrap: pretty; }
 .tx-amount { flex: none; }
 
-.day-group { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px; }
+.day-group { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--card-shadow); padding: 4px 16px; }
+/* Movimientos: every day of the month in one card, days split by a header row. */
+.day-groups { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--card-shadow); padding: 0 16px 4px; }
+.day-groups .day-group { background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+.day-groups .day-group + .day-group { border-top: 1px solid var(--line); }
+.day-groups .day-title { padding-top: 14px; }
 .day-title { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); padding: 10px 0 2px; }
 .day-title::first-letter { text-transform: uppercase; }
 
@@ -246,10 +256,13 @@ h1, h2 { margin: 0; }
   display: flex; align-items: center; justify-content: center;
   min-height: 54px; padding: 0 18px;
   font-size: 1.05rem; font-weight: 700; text-decoration: none; text-align: center;
-  border-radius: 14px; border: 1.5px solid var(--ink);
+  border-radius: 14px; border: 1px solid transparent;
+  transition: transform 0.12s ease, opacity 0.12s ease, background-color 0.15s;
 }
-.btn-primary { background: var(--ink); color: var(--on-ink); }
-.btn-secondary { background: var(--card); color: var(--ink); }
+.btn:active:not(:disabled), .btn-small:active:not(:disabled), .fab:active, .subnav-item:active, .chip:active { transform: scale(0.97); }
+.btn-primary { background: var(--ink); color: var(--on-ink); box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.12); }
+/* Secondary: a quiet tinted button, no heavy dark outline. */
+.btn-secondary { background: var(--sunken); color: var(--ink); border-color: var(--line); font-weight: 650; }
 .btn-danger { background: transparent; color: var(--expense); border-color: transparent; min-height: 48px; }
 .btn-danger.armed { background: var(--expense); color: var(--on-color); border-color: var(--expense); }
 .btn:disabled { opacity: 0.45; }
@@ -257,6 +270,7 @@ h1, h2 { margin: 0; }
   display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px;
   font-size: 0.9rem; font-weight: 700; text-decoration: none;
   background: var(--ink); color: var(--on-ink); border: 0; border-radius: 999px; flex: none;
+  transition: transform 0.12s ease;
 }
 .btn-small:disabled { opacity: 0.45; }
 
@@ -335,11 +349,14 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
 .tab.active::before { content: ''; position: absolute; top: 0; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
 
 /* ---------- Module rows (Más) ---------- */
-.nav-list { list-style: none; margin: 0; padding: 4px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.nav-list { list-style: none; margin: 0; padding: 4px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--card-shadow); }
 .nav-list li + li { border-top: 1px solid var(--line); }
 .nav-row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; text-decoration: none; }
 .nav-row .tx-text { flex: 1; }
-.nav-chevron { color: var(--line-strong); font-size: 1.5rem; line-height: 1; }
+/* Drawn chevron: centred on the row, unlike the › glyph that sits on the baseline. */
+.nav-chevron { flex: none; display: inline-grid; place-items: center; width: 20px; height: 24px; font-size: 0; color: var(--ink-soft); opacity: 0.55; text-decoration: none; }
+.nav-chevron::before { content: ''; width: 7px; height: 7px; margin-left: -4px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 1px; transform: translateY(1px) rotate(45deg); }
+a.nav-chevron { width: 44px; height: 44px; margin: -10px -14px -10px 0; }
 .nav-row.disabled { color: var(--ink-soft); }
 .module-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--paper); }
 .module-icon svg { width: 22px; height: 22px; }
@@ -363,22 +380,30 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
 .banner button { min-height: 40px; padding: 0 14px; font-weight: 700; border: 0; border-radius: 10px; background: var(--card); color: var(--ink); }
 .banner button.secondary { background: var(--banner-secondary); color: var(--hero-ink); }
 
+/* Fine details: screens fade in, rows and buttons answer the touch. */
+.screen { animation: screen-in 0.18s ease-out; }
+@keyframes screen-in { from { opacity: 0; } to { opacity: 1; } }
+a.tx-row, a.nav-row, a.plain-row { transition: opacity 0.12s; }
+a.tx-row:active, a.nav-row:active, a.plain-row:active { opacity: 0.55; }
+
 @media (prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto !important; transition: none !important; }
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
 
 /* ---------- Finance section switcher and add button ---------- */
+/* Section tabs: text with an ink underline, so they never look like the segmented filters below them. */
 .subnav {
-  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-  margin: 0 -18px; padding: 0 18px;
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--line); margin-top: -6px;
 }
 .subnav::-webkit-scrollbar { display: none; }
 .subnav-item {
-  flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 16px;
-  border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card);
-  font-weight: 650; font-size: 0.95rem; color: var(--ink-soft); text-decoration: none;
+  flex: 1 0 auto; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 3px;
+  border-bottom: 2.5px solid transparent; margin-bottom: -1px;
+  font-weight: 650; font-size: 0.86rem; color: var(--ink-soft); text-decoration: none; white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
 }
-.subnav-item.active { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.subnav-item.active { color: var(--ink); border-bottom-color: var(--ink); }
 .fab {
   position: fixed; z-index: 11;
   right: calc(env(safe-area-inset-right, 0px) + 18px);
@@ -438,7 +463,7 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
 .field .inline-field input[type='text'] { width: 56px; padding: 0; min-height: 50px; text-align: center; font-size: 1.05rem; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--card); }
 
 .calendars { display: flex; flex-direction: column; gap: 14px; }
-.cal-month { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+.cal-month { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--card-shadow); padding: 12px; }
 .cal-title { margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .cal-head { text-align: center; font-size: 0.75rem; font-weight: 650; color: var(--ink-soft); padding-bottom: 2px; }
@@ -472,7 +497,10 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
 }
 .icon-btn:disabled { opacity: 0.3; }
 .icon-btn.quiet { border-color: transparent; background: transparent; color: var(--ink-soft); font-size: 1.4rem; }
-.reorder { display: flex; gap: 6px; flex: none; }
+.reorder { display: flex; gap: 0; flex: none; }
+/* Reorder arrows: quiet, borderless, still 44 px tall to tap. */
+.routine-row .reorder .icon-btn { width: 34px; min-width: 34px; height: 44px; border: 0; background: transparent; color: var(--ink-soft); }
+.routine-row .reorder .icon-btn:disabled { opacity: 0.25; }
 
 .routine-list { list-style: none; margin: 0; padding: 0; }
 .routine-list li + li { border-top: 1px solid var(--line); }
@@ -480,7 +508,7 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; dis
 .routine-main { flex: 1; min-width: 0; display: flex; flex-direction: column; text-decoration: none; min-height: 44px; justify-content: center; }
 .routine-main .tx-title { font-weight: 650; }
 
-.ex-card { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.ex-card { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--card-shadow); padding: 14px; }
 .ex-card-head { display: flex; align-items: center; gap: 10px; }
 .ex-card-head .tx-text { flex: 1; }
 .ex-card-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -651,8 +679,6 @@ fieldset:disabled .chips { opacity: 0.55; }
 }
 .textarea:focus { border-color: var(--ink); outline: none; }
 .chip.file-btn { display: inline-flex; align-items: center; }
-.subnav.compact { gap: 4px; }
-.subnav.compact .subnav-item { flex: 1 0 auto; justify-content: center; padding: 0 10px; font-size: 0.88rem; }
 .today-last { display: block; padding-top: 8px; text-decoration: none; }
 
 /* ---------- Chino ---------- */
@@ -672,7 +698,7 @@ fieldset:disabled .chips { opacity: 0.55; }
 .zh-duplicate { margin: -6px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--warn-ink); font-size: 0.9rem; }
 .zh-duplicate a { color: inherit; font-weight: 600; }
 .zh-due-total { margin: 0 0 6px; font-size: 1.05rem; }
-.zh-due-total strong { font-size: 2rem; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.zh-due-total strong { font-size: 2rem; margin-right: 4px; }
 .zh-counts { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--ink-soft); }
 .zh-counts b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .study-start { margin-top: 14px; width: 100%; }

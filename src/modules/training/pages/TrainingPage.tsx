@@ -8,6 +8,7 @@ import { workoutSeconds } from '../domain/metrics';
 import { formatDuration } from '../domain/units';
 import { describeDays, describeRoutine, move, routinesForDay } from '../domain/workout';
 import { useTrainingData } from '../hooks/useTrainingData';
+import { joinParts } from '../../../shared/text';
 
 /** Entrenar: today's routine, the routine list and the exercise library. */
 export function TrainingPage() {
@@ -65,7 +66,7 @@ export function TrainingPage() {
               <li key={r.id} className="routine-row">
                 <Link to={`/entreno/rutina/${r.id}`} className="routine-main">
                   <span className="tx-title">{r.name}</span>
-                  <span className="tx-sub">{describeDays(r.days)} · {describeRoutine(r)}</span>
+                  <span className="tx-sub">{joinParts(describeDays(r.days), describeRoutine(r))}</span>
                 </Link>
                 {startButton(r.id)}
                 <div className="reorder">

@@ -8,6 +8,7 @@ import type { Workout } from '../domain/types';
 import { formatLength, formatVolume } from '../domain/units';
 import { durationMinutes } from '../domain/workout';
 import { useTrainingData } from '../hooks/useTrainingData';
+import { joinParts } from '../../../shared/text';
 
 /** Finished workouts by month, newest first, with their records count. */
 export function HistoryPage() {
@@ -38,7 +39,7 @@ export function HistoryPage() {
                     <Link to={`/entreno/historial/${w.id}`} className="tx-row">
                       <span className="tx-text">
                         <span className="tx-title">{w.name}</span>
-                        <span className="tx-sub">{formatDayLong(w.day)} · {formatLength(durationMinutes(w) * 60)} · {formatVolume(workoutVolume(w))}</span>
+                        <span className="tx-sub">{joinParts(formatDayLong(w.day), formatLength(durationMinutes(w) * 60), formatVolume(workoutVolume(w)))}</span>
                       </span>
                       {n > 0 && <span className="badge" aria-label={`${n} récords`}>🏆 {n}</span>}
                     </Link>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { buildQueue, queueCounts } from '../domain/queue';
 import { todayStats } from '../domain/stats';
 import { useCards, useDayLogs, useDecks } from '../hooks/useChinese';
+import { joinParts } from '../../../shared/text';
 
 /** Hoy → Chino: cards due today with Estudiar, or what was done. Hidden without decks. */
 export function TodayChineseCard({ today }: { today: string }) {
@@ -23,7 +24,7 @@ export function TodayChineseCard({ today }: { today: string }) {
           {counts.total > 0 ? (
             <>
               <span className="tx-title">{counts.total} {counts.total === 1 ? 'tarjeta' : 'tarjetas'} por repasar</span>
-              <span className="tx-sub">Nuevas {counts.fresh} · Aprendiendo {counts.learning} · Repaso {counts.review}</span>
+              <span className="tx-sub">{joinParts(`Nuevas ${counts.fresh}`, `Aprendiendo ${counts.learning}`, `Repaso ${counts.review}`)}</span>
             </>
           ) : (
             <>

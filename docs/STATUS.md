@@ -9,6 +9,7 @@
 | 4 | Chino with Anki import | Done (confirmed on iPhone) |
 | 5 | Push reminders (Cloudflare Worker) | Done (confirmed on iPhone) |
 | 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Done, waiting for iPhone check |
+| 7 | Design: Home logo palette, dark mode, new icon and name, polish | Done, waiting for iPhone check |
 
 Live: https://neilburt5.github.io/life-app/
 
@@ -81,3 +82,13 @@ Owner choices: real account into Finanzas → Patrimonio with a typed USD→EUR 
 - [x] 240 tests
 - [ ] Owner check on the iPhone
 
+
+## Phase 7 — done (2026-12-13), waiting for iPhone check
+Owner choices: the logo's palette (warm black, cream, leaf green, gold) in light and dark; app renamed "Home"; icon = house mark without the word; polish of tabs and lists, buttons and cards, numbers and charts, fine details.
+- [x] Step 1: design audit with screenshots of 24 screens on demo data
+- [x] Step 2: every colour a CSS variable; charts take `var(--chart-*)`
+- [x] Step 3: new palette, dark theme, Ajustes → Apariencia (Automático · Claro · Oscuro), status-bar colour, applied before first paint
+- [x] Step 4: polish (tabs, Movimientos in one card, buttons, cards, chevrons, wrapping, figures, chart labels, motion)
+- [x] Step 5: name "Home", icons from the logo (`scripts/make-icons.ps1`), favicon, logo in Ajustes
+- [x] 244 tests
+- [ ] Owner check on the iPhone

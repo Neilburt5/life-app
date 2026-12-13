@@ -9,6 +9,7 @@ import { ACCOUNT_LABELS, setupLabel } from '../domain/labels';
 import { formatPct, formatR, formatUsd, formatUsdSigned, pnlTone } from '../domain/money';
 import { bySetup, equityCurve, summarize, type TradeSummary } from '../domain/stats';
 import { useTradeBook } from '../hooks/useTrading';
+import { joinParts } from '../../../shared/text';
 
 const dash = '–';
 const usdOrDash = (c: number | null) => (c === null ? dash : formatUsdSigned(c));
@@ -73,7 +74,7 @@ export function StatsPage() {
           <div className="panel-head"><h2>Resultado acumulado</h2></div>
           <LineChart
             ariaLabel="Resultado acumulado por día"
-            tableTitle="Resultado acumulado"
+            tableTitle="Ver datos"
             formatY={(v) => formatUsd(Math.round(v * 100)).replace(/,00/, '')}
             formatX={(x) => formatDayShort(toIsoDay(new Date(x)))}
             series={[{
@@ -110,7 +111,7 @@ function SetupRow({ setup, s }: { setup: string; s: TradeSummary }) {
       <div className="plain-row">
         <span className="tx-text">
           <span className="tx-title">{setup ? setupLabel(setup) : 'Sin plan'}</span>
-          <span className="tx-sub">{s.count} {s.count === 1 ? 'operación' : 'operaciones'} · aciertos {s.winRate === null ? dash : formatPct(s.winRate)}{s.avgR !== null ? ` · ${formatR(s.avgR)}` : ''}</span>
+          <span className="tx-sub">{joinParts(`${s.count} ${s.count === 1 ? 'operación' : 'operaciones'}`, `aciertos ${s.winRate === null ? dash : formatPct(s.winRate)}`, s.avgR !== null && formatR(s.avgR))}</span>
         </span>
         <span className={`money right ${pnlTone(s.pnlCents)}`}>{formatUsdSigned(s.pnlCents)}</span>
       </div>

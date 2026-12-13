@@ -6,6 +6,7 @@ import { streaks } from '../domain/stats';
 import type { DayValues, Habit } from '../domain/types';
 import { HabitControl } from './HabitControl';
 import { HabitIcon } from './HabitIcon';
+import { joinParts } from '../../../shared/text';
 
 /** A habit on a day's list: icon, name, time and progress, and its one-tap control. */
 export function HabitRow({ habit, values, day, today, showControl = true }: { habit: Habit; values: DayValues; day: IsoDay; today: IsoDay; showControl?: boolean }) {
@@ -26,7 +27,7 @@ export function HabitRow({ habit, values, day, today, showControl = true }: { ha
         <HabitIcon icon={habit.icon} color={habit.color} />
         <span className="tx-text">
           <span className="tx-title">{habit.name}</span>
-          <span className="tx-sub">{parts.join(' · ')}</span>
+          <span className="tx-sub">{joinParts(...parts)}</span>
         </span>
       </Link>
       {showControl && <HabitControl habit={habit} day={day} value={value} />}

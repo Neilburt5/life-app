@@ -49,14 +49,16 @@ export function Movements() {
         (groups.length === 0 ? (
           <Empty text="No hay movimientos este mes." to="/finanzas/nuevo" cta="Apuntar un movimiento" />
         ) : (
-          groups.map((g) => (
-            <section key={g.date} className="day-group">
-              <h2 className="day-title">{formatDayLong(g.date)}</h2>
-              <ul className="tx-list">
-                {g.transactions.map((t) => <TransactionRow key={t.id} tx={t} accountName={accountName} />)}
-              </ul>
-            </section>
-          ))
+          <div className="day-groups">
+            {groups.map((g) => (
+              <section key={g.date} className="day-group">
+                <h2 className="day-title">{formatDayLong(g.date)}</h2>
+                <ul className="tx-list">
+                  {g.transactions.map((t) => <TransactionRow key={t.id} tx={t} accountName={accountName} />)}
+                </ul>
+              </section>
+            ))}
+          </div>
         ))}
 
       {view === 'expense' &&
