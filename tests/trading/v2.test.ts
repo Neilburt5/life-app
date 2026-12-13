@@ -117,3 +117,12 @@ describe('periods, drawdown and discipline', () => {
     expect(d.outsideWindow.map((t) => t.id)).toEqual(['g', 'f']); // 09:30 too early, 15:45 too late
   });
 });
+
+describe('setups', () => {
+  it('are one whatever the case, most used first', async () => {
+    const { knownSetups } = await import('../../src/modules/trading/domain/manual');
+    const { setupLabel } = await import('../../src/modules/trading/domain/labels');
+    expect(knownSetups(['orb', 'ORB', 'bandera', ' ', 'Orb'])).toEqual(['orb', 'bandera']);
+    expect(setupLabel('ORB')).toBe('Rango de apertura');
+  });
+});

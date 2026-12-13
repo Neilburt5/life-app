@@ -61,7 +61,7 @@ export interface SetupRow {
 export function bySetup(all: Trade[]): SetupRow[] {
   const groups = new Map<string, Trade[]>();
   for (const t of closedTrades(all)) {
-    const key = t.setup;
+    const key = t.setup.trim().toLowerCase();
     groups.set(key, [...(groups.get(key) ?? []), t]);
   }
   return [...groups.entries()]

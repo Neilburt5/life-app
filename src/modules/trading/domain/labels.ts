@@ -12,4 +12,4 @@ const SETUPS: Record<string, string> = {
 };
 
 /** Spanish name of a trader-scanner setup; unknown ones are shown as written. */
-export const setupLabel = (setup: string): string => SETUPS[setup] ?? (setup || 'Sin setup');
+export const setupLabel = (setup: string): string => SETUPS[setup.trim().toLowerCase()] ?? (setup || 'Sin setup');

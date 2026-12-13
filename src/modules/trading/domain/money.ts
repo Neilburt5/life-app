@@ -1,3 +1,4 @@
+import { parseMoney } from '../../finance/domain/money';
 import type { UsdCents } from './types';
 
 /** Dollars from the skill's files -> integer cents. Sub-penny prices are rounded (decision T52). */
@@ -32,3 +33,20 @@ export function formatPct(ratio: number): string {
 
 /** CSS class for a P&L amount: green/red only for money, nothing for zero. */
 export const pnlTone = (cents: number | null): string => (cents === null || cents === 0 ? '' : cents > 0 ? 'tone-income' : 'tone-expense');
+
+/** "364,20" / "364.20" / "$364.20" → cents; null unless a positive amount. */
+export function parseUsd(input: string): UsdCents | null {
+  const cents = parseMoney(input.replace(/US\$|\$/g, ''));
+  return cents !== null && cents > 0 ? cents : null;
+}
+
+/** USD cents at a EUR-per-USD rate → EUR cents. */
+export const toEurCents = (usdCents: UsdCents, eurPerUsd: number): number => Math.round(usdCents * eurPerUsd);
+
+const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** "+11,40 €" / "−3,80 €". */
+export function formatEurSigned(cents: number): string {
+  if (cents === 0) return eur.format(0);
+  return (cents > 0 ? '+' : '−') + eur.format(Math.abs(cents) / 100);
+}

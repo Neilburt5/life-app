@@ -2,7 +2,8 @@ import { type LifeDatabase, db as defaultDb } from '../../../data/db';
 import { decisionIds, fillIds, type DecisionDraft, type FillDraft, type PlanDraft, planId, type PortfolioDraft } from '../domain/skillFiles';
 import type { IsoDay } from '../../../shared/dates';
 import { FINANCE_INVESTMENT_ID, tradingInvestment } from '../domain/finance';
-import type { Fill, TradeAccount, TradeDecision, TradePlan, TradePortfolio, UsdCents } from '../domain/types';
+import { manualFills, type ManualTradeDraft } from '../domain/manual';
+import type { Fill, TradeAccount, TradeDecision, TradeLimits, TradeNote, TradePlan, TradePortfolio, UsdCents } from '../domain/types';
 
 const RATE_KEY = 'trading.eurPerUsd';
 
@@ -70,6 +71,48 @@ export function createTradingRepository(db: LifeDatabase, clock: () => Date = ()
         await db.meta.put({ key: RATE_KEY, value: input.eurPerUsd });
         return inv;
       });
+    },
+
+    /** The owner's note, setup, rate and max loss for one trade. An empty note is removed. */
+    async saveNote(tradeId: string, data: Omit<TradeNote, 'tradeId' | 'updatedAt'>): Promise<void> {
+      const clean = { note: data.note.trim().slice(0, 2000), setup: data.setup.trim().slice(0, 40), eurPerUsd: data.eurPerUsd, maxLossCents: data.maxLossCents };
+      if (!clean.note && !clean.setup && clean.eurPerUsd === null && clean.maxLossCents === null) {
+        await db.tradeNotes.delete(tradeId);
+        return;
+      }
+      await db.tradeNotes.put({ tradeId, ...clean, updatedAt: nowIso() });
+    },
+
+    /** A trade typed by hand: its fills (source 'manual') and, if given, its note. Returns the trade id. */
+    async addManualTrade(draft: ManualTradeDraft, extra: Omit<TradeNote, 'tradeId' | 'updatedAt' | 'eurPerUsd'>, key: string = crypto.randomUUID()): Promise<string> {
+      const fills = manualFills(draft, key, nowIso());
+      await db.transaction('rw', db.tradeFills, db.tradeNotes, db.meta, async () => {
+        await db.tradeFills.bulkAdd(fills);
+        await this.saveNote(fills[0].id, { ...extra, eurPerUsd: null });
+        if (draft.eurPerUsd !== null) await db.meta.put({ key: RATE_KEY, value: draft.eurPerUsd });
+      });
+      return fills[0].id;
+    },
+
+    /** Closes an open manual trade (adds its sell). */
+    async closeManualTrade(tradeId: string, exit: { at: string; day: string; priceCents: UsdCents }): Promise<void> {
+      const buy = await db.tradeFills.get(tradeId);
+      if (!buy || buy.source !== 'manual') throw new Error('Solo se pueden cerrar aquí las operaciones a mano.');
+      await db.tradeFills.add({ ...buy, id: tradeId.replace(/\|in$/, '|out'), day: exit.day, at: exit.at, side: 'sell', priceCents: exit.priceCents, importedAt: nowIso() });
+    },
+
+    /** Deletes a manual trade: its fills and note. Imported trades can't be deleted one by one. */
+    async deleteManualTrade(fillIds: string[], tradeId: string): Promise<void> {
+      await db.transaction('rw', db.tradeFills, db.tradeNotes, async () => {
+        const fills = (await db.tradeFills.bulkGet(fillIds)).filter((f): f is Fill => !!f);
+        if (fills.some((f) => f.source !== 'manual')) throw new Error('Solo se pueden borrar las operaciones a mano.');
+        await db.tradeFills.bulkDelete(fills.map((f) => f.id));
+        await db.tradeNotes.delete(tradeId);
+      });
+    },
+
+    async saveLimits(limits: Omit<TradeLimits, 'id' | 'updatedAt'>): Promise<void> {
+      await db.tradeSettings.put({ ...limits, id: 'limits', updatedAt: nowIso() });
     },
 
     async lastRate(): Promise<number | null> {

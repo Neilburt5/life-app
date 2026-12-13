@@ -48,6 +48,8 @@ const NoteForm = lazy(() => import('./modules/chinese/pages/NoteForm').then((m) 
 const StatsPage = lazy(() => import('./modules/chinese/pages/StatsPage').then((m) => ({ default: m.StatsPage })));
 const StudyPage = lazy(() => import('./modules/chinese/pages/StudyPage').then((m) => ({ default: m.StudyPage })));
 // Inversiones loads on first visit too.
+const TradingTrade = lazy(() => import('./modules/trading/pages/TradePage').then((m) => ({ default: m.TradePage })));
+const TradingManual = lazy(() => import('./modules/trading/pages/ManualTradePage').then((m) => ({ default: m.ManualTradePage })));
 const TradingJournal = lazy(() => import('./modules/trading/pages/JournalPage').then((m) => ({ default: m.JournalPage })));
 const TradingStats = lazy(() => import('./modules/trading/pages/StatsPage').then((m) => ({ default: m.StatsPage })));
 const TradingImport = lazy(() => import('./modules/trading/pages/ImportPage').then((m) => ({ default: m.ImportPage })));
@@ -112,6 +114,8 @@ export default function App() {
           <Route path="/inversiones" element={<TradingJournal />} />
           <Route path="/inversiones/estadisticas" element={<TradingStats />} />
           <Route path="/inversiones/importar" element={<TradingImport />} />
+          <Route path="/inversiones/nueva" element={<TradingManual />} />
+          <Route path="/inversiones/operacion/:id" element={<TradingTrade />} />
           <Route path="/ajustes" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

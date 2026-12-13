@@ -776,3 +776,10 @@ fieldset:disabled .chips { opacity: 0.55; }
 .trade-file { font-size: 0.95rem; word-break: break-all; }
 .trade-day::first-letter { text-transform: uppercase; }
 .trade-time { font-size: 0.82rem; font-weight: 500; }
+.row-link { color: inherit; }
+.form-section { margin: 8px 0 -4px; font-size: 1rem; font-weight: 700; }
+.trade-facts { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.trade-facts div { display: flex; gap: 10px; align-items: baseline; }
+.trade-facts dt { flex: none; width: 64px; font-size: 0.85rem; color: var(--ink-soft); }
+.trade-facts dd { margin: 0; font-weight: 600; }
+.trade-facts dd::first-letter { text-transform: uppercase; }

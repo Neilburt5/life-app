@@ -10,6 +10,8 @@ import { createTradingRepository, type TradingRepository } from '../../src/modul
 import { parseSkillFile, type FillDraft, type PlanDraft } from '../../src/modules/trading/domain/skillFiles';
 import { fillFromBackup, isFill, isTradeDecision, isTradeLimits, isTradeNote, isTradePortfolio } from '../../src/modules/trading/domain/validation';
 import { DEFAULT_LIMITS, type TradeDecision } from '../../src/modules/trading/domain/types';
+import { validateManualTrade, type ManualTradeDraft } from '../../src/modules/trading/domain/manual';
+import { buildTrades } from '../../src/modules/trading/domain/trades';
 import { brokerJson, fill, planJson, timemachineJson } from './fixtures';
 
 let repo: TradingRepository;
@@ -151,6 +153,39 @@ describe('trading repository', () => {
     expect(sheets.CARTERA.map((r) => [r.Concepto, r['Coste USD']])).toEqual([['Efectivo', 500], ['MSFT', 840]]);
     expect(sheets.OPERACIONES[0]).toMatchObject({ Símbolo: 'TSLA', Setup: 'bandera', 'Cambio EUR/USD': 0.95, 'Resultado EUR': 44.38, Nota: 'Entré tarde', Origen: 'Skill' });
     expect(sheets.OPERACIONES[1]).toMatchObject({ 'Cambio EUR/USD': 0.9, Nota: null });
+  });
+
+  it('adds a manual trade in Madrid time, with its note; closes and deletes it', async () => {
+    const draft: ManualTradeDraft = {
+      account: 'real', symbol: 'AMD', qty: 2, entryDay: '2026-12-11', entryTime: '16:00', entryCents: 12000, exit: null, eurPerUsd: 0.93,
+    };
+    const id = await repo.addManualTrade(draft, { note: 'Fuera de la skill', setup: 'bandera', maxLossCents: 400 }, 'k1');
+    expect(id).toBe('manual|k1|in');
+    expect(await repo.db.tradeFills.get(id)).toMatchObject({ at: '2026-12-11T10:00:00-05:00', day: '2026-12-11', source: 'manual', eurPerUsd: 0.93 });
+    await repo.closeManualTrade(id, { at: '2026-12-11T11:00:00-05:00', day: '2026-12-11', priceCents: 12300 });
+    const [t] = buildTrades(await repo.db.tradeFills.toArray(), [], { notes: await repo.db.tradeNotes.toArray() }).trades;
+    expect(t).toMatchObject({ pnlCents: 600, maxLossCents: 400, r: 1.5, setup: 'bandera', source: 'manual', eurPerUsd: 0.93 });
+    await repo.deleteManualTrade(t.fillIds, t.id);
+    expect(await repo.db.tradeFills.count()).toBe(0);
+    expect(await repo.db.tradeNotes.count()).toBe(0);
+  });
+
+  it('never deletes imported fills as a manual trade; an empty note is removed', async () => {
+    await repo.importFills(fills().slice(0, 1), 'paper');
+    const f = (await repo.db.tradeFills.toArray())[0];
+    await expect(repo.deleteManualTrade([f.id], f.id)).rejects.toThrow();
+    await repo.saveNote(f.id, { note: ' ok ', setup: '', eurPerUsd: null, maxLossCents: null });
+    expect((await repo.db.tradeNotes.get(f.id))?.note).toBe('ok');
+    await repo.saveNote(f.id, { note: ' ', setup: '', eurPerUsd: null, maxLossCents: null });
+    expect(await repo.db.tradeNotes.get(f.id)).toBeUndefined();
+  });
+
+  it('checks a manual trade before saving it', () => {
+    const ok: ManualTradeDraft = { account: 'paper', symbol: 'TSLA', qty: 1, entryDay: '2026-12-11', entryTime: '16:00', entryCents: 100, exit: { day: '2026-12-11', time: '17:00', priceCents: 110 }, eurPerUsd: null };
+    expect(validateManualTrade(ok)).toEqual([]);
+    expect(validateManualTrade({ ...ok, symbol: '' })).toEqual(['Escribe el símbolo, por ejemplo TSLA.']);
+    expect(validateManualTrade({ ...ok, exit: { day: '2026-12-11', time: '15:00', priceCents: 110 } })).toEqual(['La salida tiene que ser después de la entrada.']);
+    expect(validateManualTrade({ ...ok, qty: NaN, entryCents: 0 })).toHaveLength(2);
   });
 
   it('rejects broken rows in a backup', () => {
