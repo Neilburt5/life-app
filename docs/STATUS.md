@@ -5,7 +5,7 @@
 | 0 | Repo, PWA, deploy, module structure, tab bar, empty Hoy, Ajustes with global backup and Excel | Done |
 | 1 | Finanzas migrated + import of the old Mis Finanzas backup | Done (confirmed on iPhone) |
 | 2 | Hábitos (no push) | Done (confirmed on iPhone) |
-| 3 | Entreno, comidas, progreso | In progress |
+| 3 | Entreno, comidas, progreso | Done, waiting for iPhone check |
 | 4 | Chino with Anki import | Not started |
 | 5 | Push reminders (Cloudflare Worker) | Not started |
 | 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Not started |
@@ -41,7 +41,7 @@ Live: https://neilburt5.github.io/life-app/
 - [x] 112 tests
 - [x] Owner confirmed on the iPhone (2026-12-13)
 
-## Phase 3 — in progress
+## Phase 3 — done (2026-12-13)
 Owner choices: routines with weekdays (Hoy proposes them), normal + drop sets, rest timer with beep.
 - [x] Step 1: Dexie v4 (exercises, routines, workouts, bodyWeights) in the backup (schemaVersion 4); library of ~100 exercises; units, Epley, volume, records, last time, progress, 7-day average, live-workout operations; tests
 - [x] Step 2: exercise library (search, muscle filter, own exercises: archive if used), routines (weekdays, normal/drop sets, targets, rest, reorder, duplicate), exercise picker with quick create
@@ -50,4 +50,5 @@ Owner choices: routines with weekdays (Hoy proposes them), normal + drop sets, r
 - [x] Step 5: Progreso: body weight (one per day, edit/delete, last / 7-day average / 30-day change, chart 3 m · 1 y · all) and per-exercise progress (bests, 1RM + heaviest weight chart, sessions); hand-made SVG chart with legend, end labels, tap crosshair and table view
 - [x] Step 6: progress photos (camera or library, resized to 1080 px JPEG 0.8, Blob in Dexie v5; date and note editable; compare two side by side); backup carries photos as data URLs (TableSpec toBackup/fromBackup), Excel leaves them out
 - [x] Step 7: Comidas: day switcher, meals by time (type guessed from the hour), text + optional photo, edit/delete
-- [ ] Step 8: backup with photos (size warning, without photos), Excel sheets, Hoy card
+- [x] Step 8: backup with photos (size shown; "Preparar copia con fotos" then a fresh tap to share, or "Guardar copia sin fotos"), Excel sheets ENTRENOS, SERIES, EJERCICIOS, RUTINAS, PESO CORPORAL, COMIDAS; Hoy card (workout in progress, today's routines with Empezar, last workout)
+- [x] 173 tests

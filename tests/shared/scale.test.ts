@@ -20,3 +20,12 @@ describe('chart scale', () => {
     expect(nearestIndex([], 1)).toBe(-1);
   });
 });
+
+describe('formatBytes', () => {
+  it('shows KB and MB', async () => {
+    const { formatBytes } = await import('../../src/shared/formatBytes');
+    expect(formatBytes(45_000)).toBe('45 KB');
+    expect(formatBytes(1_234_567)).toBe('1,2 MB');
+    expect(formatBytes(10)).toBe('1 KB');
+  });
+});

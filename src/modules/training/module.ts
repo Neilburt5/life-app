@@ -1,8 +1,9 @@
 import type { ModuleData } from '../../data/modules';
+import { trainingSheets } from './excelSheets';
 import { isMealRow, isProgressPhotoRow, mealFromBackup, mealToBackup, photoFromBackup, photoToBackup } from './domain/media';
 import { isBodyWeight, isCustomExercise, isRoutine, isWorkout } from './domain/validation';
 
-/** Entreno in the global backup. Excel sheets come with the rest of phase 3 (step 8). */
+/** Entreno in the global backup and the Excel export. */
 export const trainingModule: ModuleData = {
   id: 'training',
   tables: [
@@ -13,4 +14,5 @@ export const trainingModule: ModuleData = {
     { name: 'progressPhotos', key: 'id', label: 'Fotos de progreso', isValid: isProgressPhotoRow, toBackup: photoToBackup, fromBackup: photoFromBackup },
     { name: 'meals', key: 'id', label: 'Comidas', isValid: isMealRow, toBackup: mealToBackup, fromBackup: mealFromBackup },
   ],
+  sheets: trainingSheets,
 };

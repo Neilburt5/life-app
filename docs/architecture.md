@@ -82,3 +82,11 @@ workouts     id, status (active|done), name, routineId, day, startedAt, endedAt,
                                                                          indexes: status, day, routineId
 bodyWeights  day (key), grams, updatedAt
 ```
+- **v5 (Phase 3):** photos as Blobs (backup: data URLs, see T32).
+
+```text
+progressPhotos  id, day, blob (JPEG ≤1080 px), width, height, note, createdAt, updatedAt     index: day
+meals           id, day, time (HH:MM | null), type (breakfast|lunch|dinner|snack), text, photo (Blob | null), createdAt, updatedAt     index: day
+```
+
+Device-local in `meta`: `training.rest` (running rest timer), `training.beep` (beep on/off).

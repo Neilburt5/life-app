@@ -4,6 +4,7 @@ import { backupNudge } from '../../../shared/backupNudge';
 import { formatDayLong, todayIso } from '../../../shared/dates';
 import { TodayFinanceCard } from '../../finance/components/TodayFinanceCard';
 import { TodayHabitsCard } from '../../habits/components/TodayHabitsCard';
+import { TodayTrainingCard } from '../../training/components/TodayTrainingCard';
 
 export function TodayPage() {
   const today = todayIso();
@@ -29,10 +30,12 @@ export function TodayPage() {
 
       <TodayHabitsCard today={today} />
 
+      <TodayTrainingCard today={today} />
+
       <TodayFinanceCard today={today} />
 
       <div className="empty">
-        <p>Pronto verás aquí también tu entreno y las tarjetas de chino por repasar.</p>
+        <p>Pronto verás aquí también las tarjetas de chino por repasar.</p>
       </div>
     </div>
   );

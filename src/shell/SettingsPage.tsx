@@ -12,6 +12,8 @@ import { shareFile } from '../services/shareFile';
 import { isStoragePersisted, requestPersistentStorage } from '../services/storagePersistence';
 import { repo as financeRepo } from '../modules/finance/data/repository';
 import { parseFinanceTrackerBackup } from '../modules/finance/domain/legacyBackup';
+import { usePhotoStats } from '../modules/training/hooks/usePhotoStats';
+import { formatBytes } from '../shared/formatBytes';
 import { PageHeader } from '../shared/ui';
 
 const outcomeText = { shared: 'Listo.', downloaded: 'Descargado.', cancelled: 'Cancelado.' } as const;
@@ -22,27 +24,50 @@ export function SettingsPage() {
   const lastBackup = useLastBackup();
   const fileInput = useRef<HTMLInputElement>(null);
   const legacyInput = useRef<HTMLInputElement>(null);
+  const photoStats = usePhotoStats();
+  const [prepared, setPrepared] = useState<{ blob: Blob; rows: number } | null>(null);
+  const [preparing, setPreparing] = useState(false);
 
   useEffect(() => {
     void isStoragePersisted().then(setPersisted);
   }, []);
 
+  const sendBackup = async (blob: Blob, rows: number) => {
+    const outcome = await shareFile(blob, backupFilename());
+    if (outcome === 'cancelled') {
+      setMessage('Copia cancelada.');
+      return;
+    }
+    await markBackupDone();
+    setPrepared(null);
+    // Safari is likelier to grant persistent storage after the user acts on their data.
+    if (!persisted) setPersisted(await requestPersistentStorage());
+    setMessage(`Copia guardada (${rows} registros, ${formatBytes(blob.size)}). Guárdala en Archivos o iCloud Drive.`);
+  };
+
   // iOS only opens the share sheet while the tap is fresh, so the data is read first
   // and shareFile is called right after, with nothing slow in between.
-  const backup = async () => {
+  const backup = async (photos: boolean) => {
     try {
-      const tables = await exportTables(db, allTableSpecs());
-      const outcome = await shareFile(buildBackupBlob(tables), backupFilename());
-      if (outcome === 'cancelled') {
-        setMessage('Copia cancelada.');
-        return;
-      }
-      await markBackupDone();
-      // Safari is likelier to grant persistent storage after the user acts on their data.
-      if (!persisted) setPersisted(await requestPersistentStorage());
-      setMessage(`Copia guardada (${countRows(tables)} registros). Guárdala en Archivos o iCloud Drive.`);
+      const tables = await exportTables(db, allTableSpecs(), { photos });
+      await sendBackup(buildBackupBlob(tables), countRows(tables));
     } catch {
       setMessage('No se pudo crear la copia. Tus datos siguen intactos.');
+    }
+  };
+
+  // With photos, encoding can take a few seconds: that would make the share sheet refuse the tap.
+  // So it is prepared first, and shared with a second, fresh tap.
+  const prepareWithPhotos = async () => {
+    setPreparing(true);
+    setMessage(null);
+    try {
+      const tables = await exportTables(db, allTableSpecs(), { photos: true });
+      setPrepared({ blob: buildBackupBlob(tables), rows: countRows(tables) });
+    } catch {
+      setMessage('No se pudo preparar la copia. Tus datos siguen intactos.');
+    } finally {
+      setPreparing(false);
     }
   };
 
@@ -94,7 +119,25 @@ export function SettingsPage() {
         <p className="small">
           {lastBackup ? `Última copia: ${new Date(lastBackup).toLocaleDateString('es-ES')}` : 'Aún no has guardado ninguna copia.'}
         </p>
-        <button type="button" className="btn btn-primary" onClick={backup}>Guardar copia</button>
+        {photoStats && photoStats.count > 0 ? (
+          <>
+            <p className="notice">
+              Tienes {photoStats.count} {photoStats.count === 1 ? 'foto' : 'fotos'}: ocupan unos {formatBytes(photoStats.backupBytes)} en la copia.
+            </p>
+            {prepared ? (
+              <button type="button" className="btn btn-primary" onClick={() => void sendBackup(prepared.blob, prepared.rows).catch(() => setMessage("No se pudo guardar la copia. Tus datos siguen intactos."))}>
+                Guardar copia con fotos ({formatBytes(prepared.blob.size)})
+              </button>
+            ) : (
+              <button type="button" className="btn btn-primary" disabled={preparing} onClick={prepareWithPhotos}>
+                {preparing ? 'Preparando la copia…' : 'Preparar copia con fotos'}
+              </button>
+            )}
+            <button type="button" className="btn btn-secondary" onClick={() => void backup(false)}>Guardar copia sin fotos</button>
+          </>
+        ) : (
+          <button type="button" className="btn btn-primary" onClick={() => void backup(true)}>Guardar copia</button>
+        )}
         <button type="button" className="btn btn-secondary" onClick={() => fileInput.current?.click()}>Restaurar una copia</button>
         <input
           ref={fileInput}
