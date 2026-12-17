@@ -1,0 +1,14 @@
+# Life App widget sync Worker (phase 14). Step-by-step deploy: sync-worker/README.md
+# No secrets live here: each phone makes its own write secret and only its SHA-256 is stored in KV.
+name = "life-app-sync"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://neilburt5.github.io,http://localhost:5173"
+
+# Create it with: npx wrangler kv namespace create SUMMARIES   (then paste the id it prints)
+[[kv_namespaces]]
+binding = "SUMMARIES"
+id = "PASTE_THE_KV_NAMESPACE_ID_HERE"

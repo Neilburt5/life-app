@@ -1,0 +1,66 @@
+# Widget sync Worker (phase 14)
+
+Publishes the app's Hoy summary at a secret, read-only URL so an iPhone widget can read it.
+Cloudflare Workers + KV, free plan. The app keeps working offline without it.
+
+```
+PUT    /s/<id>   Authorization: Bearer <write secret>   store the summary (shape-checked, ≤ 8 KB, ≤ 1 write/s)
+GET    /s/<id>   no auth                                the summary JSON, Cache-Control: no-store; 404 if none
+DELETE /s/<id>   Authorization: Bearer <write secret>   forget it
+anything else    405 (unknown paths 404)
+```
+
+- `<id>` (43 random URL-safe characters) is the secret *read* address. The write secret is a
+  different random value; it travels only in the `Authorization` header, never in a URL.
+- The first PUT to a new id sets its secret. KV stores only the secret's SHA-256, so nothing in
+  KV or in this repo lets anyone write.
+- CORS allows only the app's origin (`ALLOWED_ORIGINS`) for PUT and DELETE. GET sends no CORS
+  headers; the widget does not need them.
+- What is stored: `docs/widget-brief.md` and `src/protocol.ts`. Habit names and totals only;
+  never movements, notes, merchants or accounts.
+
+## Deploy, step by step
+
+You need a free Cloudflare account and Node.js. Run everything from this folder.
+
+1. Install Wrangler:
+   ```
+   cd sync-worker
+   npm install
+   ```
+2. Log in (opens the browser once):
+   ```
+   npx wrangler login
+   ```
+3. Create the KV namespace:
+   ```
+   npx wrangler kv namespace create SUMMARIES
+   ```
+   It prints an `id`. Paste it into `wrangler.toml` instead of `PASTE_THE_KV_NAMESPACE_ID_HERE`.
+   The id is not a secret: it is useless without your Cloudflare login.
+4. Deploy:
+   ```
+   npx wrangler deploy
+   ```
+   It prints the Worker's URL, e.g. `https://life-app-sync.<your-subdomain>.workers.dev`.
+5. Check it answers (a 404 with `{"error":"not found"}` is right: nothing is stored yet):
+   ```
+   curl -i https://life-app-sync.<your-subdomain>.workers.dev/s/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   ```
+6. In the app: **Ajustes → Widget**, paste the Worker URL, tap **Activar** and copy the read
+   URL it shows: `https://life-app-sync.<your-subdomain>.workers.dev/s/<id>`. That URL is what the
+   widget reads. Treat it like a password: anyone with it can read the summary.
+
+To stop: **Ajustes → Widget → Desactivar y borrar** (deletes the summary from KV too).
+Logs while testing: `npx wrangler tail`.
+
+## Free plan limits
+
+KV allows 1 000 writes and 100 000 reads a day. The app writes at most once every 2 s while you
+use it (debounced) plus once when it opens and at midnight: a busy day is a few hundred writes.
+A widget refreshing every 15 minutes is about 100 reads a day.
+
+## Tests
+
+`tests/sync/app.test.ts` (run with `npm test` from the repo root) covers auth, size and shape
+checks, the rate limit, CORS and deletes, against an in-memory store.

@@ -1,0 +1,13 @@
+{
+  "name": "life-app-sync",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Hoy summary for the iPhone widget (Cloudflare Workers + KV, free plan).",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}
