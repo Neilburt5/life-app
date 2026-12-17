@@ -14,6 +14,7 @@ import { HabitDetail } from './modules/habits/pages/HabitDetail';
 import { HabitForm } from './modules/habits/pages/HabitForm';
 import { HabitsPage } from './modules/habits/pages/HabitsPage';
 import { TodayPage } from './modules/today/pages/TodayPage';
+import { WeekPage } from './modules/week/pages/WeekPage';
 import { ExerciseForm } from './modules/training/pages/ExerciseForm';
 import { ExerciseProgress } from './modules/training/pages/ExerciseProgress';
 import { ExerciseLibrary } from './modules/training/pages/ExerciseLibrary';
@@ -62,6 +63,7 @@ export default function App() {
         <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<TodayPage />} />
+          <Route path="/semana" element={<WeekPage />} />
           <Route path="/habitos" element={<HabitsPage />} />
           <Route path="/habitos/nuevo" element={<HabitForm />} />
           <Route path="/habitos/archivados" element={<ArchivedHabits />} />

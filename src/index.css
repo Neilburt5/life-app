@@ -191,6 +191,12 @@ span.hero-before { display: block; margin-top: 10px; }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--card-shadow); }
 .panel h2 { font-size: 1.05rem; font-weight: 700; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; min-height: 32px; }
+/* Tu semana: stat grid; arrows stay neutral (green/red are for money only). */
+.week-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 0; }
+.week-stat dt { font-size: 0.8rem; color: var(--ink-soft); }
+.week-stat dd { margin: 2px 0 0; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.week-stat dd.small { font-size: 0.8rem; font-weight: 400; }
+.week-trend { color: var(--ink-soft); font-weight: 600; }
 
 .month-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin: 0; }
 .month-grid dt, .strip dt { font-size: 0.82rem; color: var(--ink-soft); }
