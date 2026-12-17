@@ -5,7 +5,7 @@ import { disablePush, enablePush, pushSupport, sendTestPush, setSetting } from '
 import type { ReminderSettings } from '../domain/pushPlan';
 import { usePushDevice, useReminderSettings } from '../hooks/usePush';
 
-/** Ajustes → Avisos: turn push on/off, Chino and backup reminders, a test notification. */
+/** Ajustes → Avisos: turn push on/off, Chino, backup and Sunday reminders, a test notification. */
 export function PushSettings() {
   const device = usePushDevice();
   const settings = useReminderSettings();
@@ -50,6 +50,7 @@ export function PushSettings() {
           <p className="muted">Activados en este iPhone · {habitReminders} {habitReminders === 1 ? 'recordatorio' : 'recordatorios'} de hábitos (se configuran en cada hábito).</p>
           <TimedSwitch label="Chino: recordatorio diario" hint="No avisa si ya no te quedan tarjetas hoy." settingKey="chinese" value={settings.chinese} fallback="20:30" />
           <TimedSwitch label="Copia de seguridad" hint="Avisa a esa hora cuando tu última copia tiene más de 30 días." settingKey="backup" value={settings.backup} fallback="20:00" />
+          <TimedSwitch label="Tu semana: aviso del domingo" hint="Los domingos a esa hora, para ver tu resumen semanal." settingKey="weekly" value={settings.weekly} fallback="20:00" />
           <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => run(sendTestPush, 'Aviso de prueba enviado. Debería llegar en unos segundos.')}>Enviar aviso de prueba</button>
           <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => run(disablePush, 'Avisos desactivados en este iPhone.')}>Desactivar avisos</button>
         </>

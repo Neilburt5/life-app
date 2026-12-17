@@ -8,7 +8,7 @@ const habit = (over: Partial<Habit>): Habit => ({
 });
 
 const base: PushPlanInput = {
-  today: '2026-12-16', timeZone: 'Europe/Madrid', habits: [], values: new Map(), settings: { chinese: null, backup: null },
+  today: '2026-12-16', timeZone: 'Europe/Madrid', habits: [], values: new Map(), settings: { chinese: null, backup: null, weekly: null },
   chineseLeft: null, lastBackup: null, recordCount: 50,
 };
 
@@ -52,7 +52,7 @@ describe('push plan', () => {
   });
 
   it('adds Chino when there are cards, quiet once nothing is left today', () => {
-    const on = { ...base, settings: { chinese: '20:30', backup: null } };
+    const on = { ...base, settings: { chinese: '20:30', backup: null, weekly: null } };
     expect(buildPushSync({ ...on, chineseLeft: null }).reminders).toEqual([]);
     const left = buildPushSync({ ...on, chineseLeft: 12 });
     expect(left.reminders[0]).toMatchObject({ id: 'chinese', url: '/life-app/#/chino', schedule: { type: 'at', time: '20:30', days: [] } });
@@ -61,10 +61,19 @@ describe('push plan', () => {
   });
 
   it('reminds of a backup only after 30 days, or if there was none, with enough data', () => {
-    const on = { ...base, settings: { chinese: null, backup: '20:00' } };
+    const on = { ...base, settings: { chinese: null, backup: '20:00', weekly: null } };
     expect(buildPushSync({ ...on, lastBackup: null }).skips).toEqual({});
     expect(buildPushSync({ ...on, recordCount: 3 }).skips).toEqual({ backup: SKIP_FOREVER });
     expect(buildPushSync({ ...on, lastBackup: '2026-12-01T18:00:00.000Z' }).skips).toEqual({ backup: '2026-12-31' });
     expect(buildPushSync({ ...on, lastBackup: '2026-11-01T18:00:00.000Z' }).skips).toEqual({});
+  });
+
+  it('sends "Tu semana" on Sundays at its time, opening the weekly screen', () => {
+    const sync = buildPushSync({ ...base, settings: { chinese: null, backup: null, weekly: '20:00' } });
+    expect(sync.reminders).toEqual([{
+      id: 'weekly', title: '📅 Tu semana está lista', body: 'Mira cómo te ha ido frente a la semana pasada.', url: '/life-app/#/semana', group: 'weekly',
+      schedule: { type: 'at', time: '20:00', days: [7] },
+    }]);
+    expect(sync.skips).toEqual({});
   });
 });

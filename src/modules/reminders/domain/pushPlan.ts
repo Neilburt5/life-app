@@ -11,6 +11,8 @@ export interface ReminderSettings {
   chinese: string | null;
   /** Backup reminder time (sent daily once the last backup is over 30 days old). */
   backup: string | null;
+  /** Sunday "Tu semana está lista" time (phase 12). Missing in settings saved before it: off. */
+  weekly: string | null;
 }
 
 export interface PushPlanInput {
@@ -81,6 +83,13 @@ export function buildPushSync(input: PushPlanInput): DeviceSync {
       skips.backup = addDays(last, NUDGE_MAX_AGE_DAYS);
       if (daysBetween(last, today) > NUDGE_MAX_AGE_DAYS) delete skips.backup;
     }
+  }
+
+  if (settings.weekly) {
+    reminders.push({
+      id: 'weekly', title: '📅 Tu semana está lista', body: 'Mira cómo te ha ido frente a la semana pasada.', url: `${BASE}/semana`, group: 'weekly',
+      schedule: { type: 'at', time: settings.weekly, days: [7] },
+    });
   }
 
   return { timeZone: input.timeZone, reminders, skips };

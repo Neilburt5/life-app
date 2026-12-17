@@ -18,7 +18,7 @@ export interface PushDevice {
   endpoint: string;
 }
 
-export const DEFAULT_SETTINGS: ReminderSettings = { chinese: null, backup: null };
+export const DEFAULT_SETTINGS: ReminderSettings = { chinese: null, backup: null, weekly: null };
 
 export type PushSupport = 'ok' | 'install' | 'unsupported' | 'unconfigured';
 
