@@ -16,6 +16,7 @@
 | 11 | Salud via Shortcuts (steps, sleep, resting pulse, kcal), sleep ↔ performance, steps habit | Done, waiting for iPhone check |
 | 12 | Tu semana + Sunday push | Planned |
 | 13 | Chino: stroke-order writing, "origen" field | Planned |
+| 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Planned |
 
 Live: https://neilburt5.github.io/life-app/
 
