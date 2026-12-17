@@ -64,12 +64,22 @@ function weeklyStreaks(habit: HabitShape, values: DayValues, today: IsoDay, time
  * A limit day with nothing logged counts as not done. null when there is nothing to measure.
  */
 export function completionRate(habit: HabitShape, values: DayValues, today: IsoDay, days = 30): number | null {
-  const windowStart = addDays(today, 1 - days);
-  const from = habit.startDate > windowStart ? habit.startDate : windowStart;
+  const { done, expected } = completionCounts(habit, values, addDays(today, 1 - days), today, today);
+  return expected > 0 ? Math.min(1, done / expected) : null;
+}
+
+/**
+ * The pieces of completionRate over [from, to] (never before startDate nor after today), so several
+ * habits can be added up (Tu semana). `expected` is planned days, or for "X per week" the quota
+ * pro rata; `done` never exceeds it for those.
+ */
+export function completionCounts(habit: HabitShape, values: DayValues, from: IsoDay, to: IsoDay, today: IsoDay): { done: number; expected: number } {
+  const start = habit.startDate > from ? habit.startDate : from;
+  const end = to < today ? to : today;
   let planned = 0;
   let done = 0;
   let span = 0;
-  for (let d = from; d <= today; d = addDays(d, 1)) {
+  for (let d = start; d <= end; d = addDays(d, 1)) {
     const isDoneDay = doneOn(habit, values, d);
     if (d === today && !isDoneDay && !isOver(habit, values.get(d))) continue;
     span += 1;
@@ -82,9 +92,9 @@ export function completionRate(habit: HabitShape, values: DayValues, today: IsoD
   }
   if (habit.frequency.type === 'perWeek') {
     const expected = (habit.frequency.times * span) / 7;
-    return expected > 0 ? Math.min(1, done / expected) : null;
+    return { done: Math.min(done, expected), expected };
   }
-  return planned > 0 ? done / planned : null;
+  return { done, expected: planned };
 }
 
 /** How a calendar day looks. 'over' and 'unlogged' are for limits: ✕, and grey "sin apuntar". */

@@ -33,3 +33,8 @@ export function weekAverages(days: HealthDay[], today: IsoDay) {
 export function lastDay(days: HealthDay[]): IsoDay | null {
   return days.reduce<IsoDay | null>((last, d) => (last === null || d.day > last ? d.day : last), null);
 }
+
+/** Tu semana: mean steps and sleep over [from, to]. */
+export function healthWeek(days: HealthDay[], from: IsoDay, to: IsoDay) {
+  return { steps: averageOf(days, 'steps', from, to), sleepMin: averageOf(days, 'sleepMin', from, to) };
+}

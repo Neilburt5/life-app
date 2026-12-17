@@ -28,7 +28,7 @@ export function todayStats(logs: ReviewLog[], today: IsoDay): TodayStats {
 }
 
 /** Consecutive days with at least one review, ending today (or yesterday while today is still open). */
-export function streak(logs: ReviewLog[], today: IsoDay): number {
+export function streak(logs: Pick<ReviewLog, 'day'>[], today: IsoDay): number {
   const days = new Set(logs.map((l) => l.day));
   let day = days.has(today) ? today : addDays(today, -1);
   let n = 0;
