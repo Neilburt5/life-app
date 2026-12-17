@@ -15,7 +15,7 @@ Full spec: `docs/prompt.md` (owner's brief, Spanish, source of truth for feature
 ## Fixed decisions (ask before changing)
 - PWA installed from Safari, GitHub Pages `base: '/life-app/'`, deployed by GitHub Actions on push to `main`. Works offline.
 - Strict TypeScript, React, Vite, HashRouter, Dexie + dexie-react-hooks, vite-plugin-pwa (`registerType: 'prompt'`), Vitest + fake-indexeddb, SheetJS vendored (`vendor/xlsx-*.tgz`).
-- Data lives only on the phone (IndexedDB). No accounts, no cloud. Only exception: the push Worker, which knows only reminder text + schedule.
+- Data lives only on the phone (IndexedDB). No accounts, no cloud. Exceptions: the push Worker (reminder text + schedule) and, when activated in Ajustes → Widget, the Hoy summary on the sync Worker (`sync-worker/`, totals only, T75).
 - UI in Spanish. Code, comments, docs and commits in English.
 - Money: integer cents (EUR; trading in USD cents). Dates: local days `YYYY-MM-DD`.
 - Derived values (totals, streaks, balances, records) are computed on the fly, never stored.

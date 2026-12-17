@@ -16,7 +16,7 @@
 | 11 | Salud via Shortcuts (steps, sleep, resting pulse, kcal), sleep ↔ performance, steps habit | Done, waiting for iPhone check |
 | 12 | Tu semana + Sunday push | Done, waiting for iPhone check |
 | 13 | Chino: stroke-order writing, "origen" field | Planned |
-| 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Planned |
+| 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done; Worker to deploy, then iPhone check |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
 
@@ -142,6 +142,14 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] Step 5: steps habit (form chip "Pasos", ticks itself from the imported steps)
 - [x] 334 tests
 - [ ] Owner check on the iPhone
+
+## Phase 14 — done (2026-12-17); the owner deploys the Worker, then checks on the iPhone
+- [x] Step 1: `buildSummary` (pure, reuses Hoy's functions) and the shared shape/check `sync-worker/src/protocol.ts`; under 8 KB (T75)
+- [x] Step 2: `sync-worker/` Worker (PUT/GET/DELETE `/s/<id>`, KV, secret hash, 8 KB, 1 write/s, CORS on writes, 405) with README; checked on local workerd (`wrangler dev`)
+- [x] Step 3: Ajustes → Widget (Worker URL, Activar, read URL to copy, preview, last upload, Desactivar y borrar) and `WidgetSync` in the shell (2 s debounce, open/resume, midnight, offline pending)
+- [x] 367 tests
+- [ ] Owner deploys `sync-worker/` (README) and activates it on the iPhone
+- [ ] Owner check on the iPhone; the widget itself (Scriptable or Shortcuts) is not built yet
 
 ## Phase 12 — done (2026-12-17), waiting for iPhone check
 - [x] Step 1: weekly block per module (`<module>/domain/week.ts`) and `src/modules/week` composing them: the current week runs Monday–today against the same days of the week before, a past week Monday–Sunday against the whole week before; a block without data is hidden (T74)
