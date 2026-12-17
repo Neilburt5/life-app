@@ -14,9 +14,11 @@
 | 9 | Habits that tick themselves (sources) + "límite" habits (screen time, typed by hand) + reminder opens the habit | Done (confirmed on iPhone) |
 | 10 | Inversiones v2 (portfolio.json, R from max loss, events, manual trades, rate per trade, periods, drawdown, discipline, notes) | Done, waiting for iPhone check |
 | 11 | Salud via Shortcuts (steps, sleep, resting pulse, kcal), sleep ↔ performance, steps habit | Done, waiting for iPhone check |
-| 12 | Tu semana + Sunday push | Planned |
+| 12 | Tu semana + Sunday push | Done, waiting for iPhone check |
 | 13 | Chino: stroke-order writing, "origen" field | Planned |
 | 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Planned |
+
+Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
 
 Live: https://neilburt5.github.io/life-app/
 
@@ -141,6 +143,13 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] 334 tests
 - [ ] Owner check on the iPhone
 
+## Phase 12 — done (2026-12-17), waiting for iPhone check
+- [x] Step 1: weekly block per module (`<module>/domain/week.ts`) and `src/modules/week` composing them: the current week runs Monday–today against the same days of the week before, a past week Monday–Sunday against the whole week before; a block without data is hidden (T74)
+- [x] Step 2: `/semana` with a week switcher, neutral ↑/↓ and the value before; Hoy shows "Tu semana está lista" on Sundays and a quiet link the other days
+- [x] Step 3: Ajustes → Avisos → "Tu semana: aviso del domingo" (20:00 by default), opens `/semana`; no Worker change
+- [x] 343 tests
+- [ ] Owner check on the iPhone
+
 ## Brief updated (2026-12-13): gap against what is built
 The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these features are new or differ from what was built. Order approved by the owner (T64): see the phase table at the top.
 
@@ -161,7 +170,7 @@ The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these fe
 - [x] iOS Shortcut writes `iCloud Drive/Atajos/salud.txt` (`fecha|pasos|sueño|fc reposo|kcal activas`); import in Entreno → Salud; charts; sleep before each workout; sleep ↔ performance view; in-app instructions (phase 11; owner uses steps only)
 
 **Tu semana (new)**
-- [ ] Weekly screen (Sundays on Hoy + past weeks): training done vs planned, sets per muscle, records, habits %, kcal/protein, weight trend, TDEE, sleep, steps, spending/saving, Chinese reviews and streak; ↑/↓ vs last week; Sunday 20:00 push (time configurable)
+- [x] Weekly screen (Sundays on Hoy + past weeks): training done vs planned, sets per muscle, records, habits %, kcal/protein, weight trend, TDEE, sleep, steps, spending/saving, Chinese reviews and streak; ↑/↓ vs last week; Sunday 20:00 push (time configurable)
 
 **Inversiones (differs from T54–T57)**
 - [x] Import `portfolio.json` too; Finanzas link becomes "Trading (bróker)" = cash + positions of the last real portfolio at the typed rate (today: money in + closed P&L)
