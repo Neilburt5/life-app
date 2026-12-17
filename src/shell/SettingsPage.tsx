@@ -13,6 +13,7 @@ import { isStoragePersisted, requestPersistentStorage } from '../services/storag
 import { repo as financeRepo } from '../modules/finance/data/repository';
 import { parseFinanceTrackerBackup } from '../modules/finance/domain/legacyBackup';
 import { PushSettings } from '../modules/reminders/components/PushSettings';
+import { WidgetSettings } from '../modules/widget/components/WidgetSettings';
 import { usePhotoStats } from '../modules/training/hooks/usePhotoStats';
 import { formatBytes } from '../shared/formatBytes';
 import { PageHeader } from '../shared/ui';
@@ -182,6 +183,8 @@ export function SettingsPage() {
       </section>
 
       <PushSettings />
+
+      <WidgetSettings />
 
       {message && <p className="notice" role="status">{message}</p>}
 
