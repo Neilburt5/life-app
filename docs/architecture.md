@@ -22,6 +22,8 @@ Services    src/services (backup file, Excel, share sheet, storage persistence)
 | Avisos push | `server/` + `src/modules/habits` | 5 |
 | Inversiones | `src/modules/trading` | 6 |
 | Salud (screens inside Entreno) | `src/modules/health` | 11 |
+| Tu semana | `src/modules/week` (+ each module's `domain/week.ts`) | 12 |
+| Widget (Hoy summary) | `sync-worker/` + `src/modules/widget` | 14 |
 
 ## Routes (HashRouter)
 Phase 8 adds `/entreno/mis-comidas` (list, one tap), `/entreno/mis-comidas/nueva|:id` (editor) and `/entreno/nutricion` (Gasto y objetivo).
@@ -47,6 +49,14 @@ Cloudflare Worker `life-app-push` (https://life-app-push.life-app-push.workers.d
 - Secret `VAPID_PRIVATE_JWK` (never in the repo); vars `VAPID_PUBLIC_KEY`, `VAPID_SUBJECT`, `ALLOWED_ORIGINS`.
 - Shared protocol: `server/src/protocol.ts` (imported by the app). App side: `src/modules/reminders` (plan, client, `PushSync`, Ajustes section), `public/push-sw.js`.
 - Device-local `meta`: `push.device`, `push.settings`, `push.lastSync`.
+
+## Widget sync Worker (`sync-worker/`, phase 14)
+
+Cloudflare Worker `life-app-sync`, deployed by the owner following `sync-worker/README.md`.
+- `PUT /s/<id>` (Bearer secret; first PUT sets it) stores the summary; `GET /s/<id>` public, `no-store`; `DELETE /s/<id>` (Bearer); other methods 405.
+- KV namespace `SUMMARIES`, key `s:<id>`: {tokenHash, summary, writtenAt}. No secrets in the repo.
+- Shared shape and check: `sync-worker/src/protocol.ts`. App side: `src/modules/widget` (`buildSummary`, client with pending queue, `WidgetSync` in the shell, Ajustes section).
+- Device-local `localStorage['widget.sync']`: config (Worker URL, id, secret), lastOkAt, pending, lastSent, pendingDelete.
 
 ## Cross-module backup and Excel
 
