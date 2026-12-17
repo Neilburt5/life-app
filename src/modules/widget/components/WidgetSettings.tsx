@@ -7,6 +7,7 @@ import { loadSummaryInput } from '../data/loadSummaryInput';
 import { readUrl, widgetClient } from '../data/widgetClient';
 import { buildSummary } from '../domain/summary';
 import { useWidgetState } from '../hooks/useWidgetState';
+import scriptableScript from '../../../../widget/home-widget.js?raw';
 
 const time = (iso: string) => {
   const d = new Date(iso);
@@ -27,12 +28,12 @@ export function WidgetSettings() {
   const activate = () => {
     setMessage(client.activate(url) ? null : 'Esa dirección no vale. Pega la URL del Worker, empieza por https://');
   };
-  const copy = async (text: string) => {
+  const copy = async (text: string, done = 'URL copiada.') => {
     try {
       await navigator.clipboard.writeText(text);
-      setMessage('URL copiada.');
+      setMessage(done);
     } catch {
-      setMessage('No se pudo copiar. Mantén pulsada la URL para copiarla.');
+      setMessage('No se pudo copiar. Inténtalo otra vez.');
     }
   };
   const deactivate = async () => {
@@ -68,10 +69,45 @@ export function WidgetSettings() {
           </p>
           <button type="button" className="btn btn-secondary" onClick={() => setShowJson((v) => !v)}>{showJson ? 'Ocultar lo que se sube' : 'Ver lo que se sube'}</button>
           {showJson && preview && <pre className="json-preview">{JSON.stringify(preview, null, 2)}</pre>}
+          <ScriptableSetup onCopy={() => void copy(scriptableScript, 'Script copiado. Pégalo en Scriptable.')} />
           <DeleteButton label="Desactivar y borrar" confirmLabel="Toca otra vez para desactivar y borrar" onConfirm={() => void deactivate()} />
         </>
       )}
       {message && <p className="notice" role="status">{message}</p>}
     </section>
+  );
+}
+
+/** Step-by-step Scriptable setup, with "¿No funciona?", like the Shortcuts instructions. */
+function ScriptableSetup({ onCopy }: { onCopy: () => void }) {
+  return (
+    <>
+      <details className="setup">
+        <summary>Poner el widget en el iPhone</summary>
+        <ol className="steps">
+          <li>Instala <b>Scriptable</b> (gratis) desde el App Store.</li>
+          <li>
+            Toca este botón para copiar el script:
+            <button type="button" className="btn btn-secondary" onClick={onCopy}>Copiar script</button>
+          </li>
+          <li>Abre Scriptable, toca <b>+</b> arriba a la derecha y pega. Toca el título de arriba y llámalo <b>Home</b>. Toca <b>OK</b>.</li>
+          <li>Vuelve aquí, toca <b>Copiar URL</b>, y en Scriptable toca el script <b>Home</b>: pega la URL y toca <b>Guardar</b>. Verás una vista previa.</li>
+          <li>En la pantalla de inicio, mantén pulsado un hueco → <b>Editar</b> → <b>Añadir widget</b> → <b>Scriptable</b>. Elige el tamaño (pequeño, mediano o grande) y toca <b>Añadir widget</b>.</li>
+          <li>Mantén pulsado el widget → <b>Editar widget</b> → <b>Script</b>: <b>Home</b>.</li>
+          <li>Pantalla de bloqueo (opcional): mantenla pulsada → <b>Personalizar</b> → <b>Pantalla de bloqueo</b> → toca la zona de widgets → <b>Scriptable</b>, y en el widget elige el script <b>Home</b>.</li>
+        </ol>
+        <p className="muted small">Al tocar el widget se abre Home en Safari: iOS no deja que un widget abra directamente una app añadida a la pantalla de inicio.</p>
+      </details>
+      <details className="setup">
+        <summary>¿No funciona?</summary>
+        <ul className="steps">
+          <li><b>«Falta la URL de lectura»</b>: repite el paso 4, o pega la URL en <b>Parameter</b> al editar el widget.</li>
+          <li><b>«Aún no hay datos»</b>: abre Home una vez; sube el resumen al abrirse. Comprueba que la URL es la de arriba.</li>
+          <li><b>«Datos del …»</b> o una hora antigua: iOS decide cuándo refresca los widgets (cada 15 minutos o más). Abrir Home sube el resumen al momento.</li>
+          <li><b>«Sin conexión»</b>: el widget enseña lo último que recibió y se pondrá al día cuando vuelva la red.</li>
+          <li>Si cambias de móvil o desactivas y vuelves a activar, la URL cambia: pégala otra vez en Scriptable (paso 4).</li>
+        </ul>
+      </details>
+    </>
   );
 }

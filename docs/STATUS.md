@@ -147,9 +147,10 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] Step 1: `buildSummary` (pure, reuses Hoy's functions) and the shared shape/check `sync-worker/src/protocol.ts`; under 8 KB (T75)
 - [x] Step 2: `sync-worker/` Worker (PUT/GET/DELETE `/s/<id>`, KV, secret hash, 8 KB, 1 write/s, CORS on writes, 405) with README; checked on local workerd (`wrangler dev`)
 - [x] Step 3: Ajustes → Widget (Worker URL, Activar, read URL to copy, preview, last upload, Desactivar y borrar) and `WidgetSync` in the shell (2 s debounce, open/resume, midnight, offline pending)
-- [x] 367 tests
+- [x] Step 5: the widget itself in Scriptable (`widget/home-widget.js`; small, medium, large, lock screen), copied from Ajustes → Widget with step-by-step instructions and "¿No funciona?" (T76)
+- [x] 382 tests
 - [ ] Owner deploys `sync-worker/` (README) and activates it on the iPhone
-- [ ] Owner check on the iPhone; the widget itself (Scriptable or Shortcuts) is not built yet
+- [ ] Owner check on the iPhone
 
 ## Phase 12 — done (2026-12-17), waiting for iPhone check
 - [x] Step 1: weekly block per module (`<module>/domain/week.ts`) and `src/modules/week` composing them: the current week runs Monday–today against the same days of the week before, a past week Monday–Sunday against the whole week before; a block without data is hidden (T74)

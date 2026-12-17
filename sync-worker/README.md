@@ -51,6 +51,9 @@ You need a free Cloudflare account and Node.js. Run everything from this folder.
    URL it shows: `https://life-app-sync.<your-subdomain>.workers.dev/s/<id>`. That URL is what the
    widget reads. Treat it like a password: anyone with it can read the summary.
 
+The widget itself is the Scriptable script `widget/home-widget.js`; the app copies it and shows the
+steps in **Ajustes → Widget → Poner el widget en el iPhone**.
+
 To stop: **Ajustes → Widget → Desactivar y borrar** (deletes the summary from KV too).
 Logs while testing: `npx wrangler tail`.
 
