@@ -6,6 +6,7 @@ import { usePrefetchStrokes } from '../hooks/usePrefetchStrokes';
 /** Sections of Chino; they appear as each one is built. */
 const sections = [
   { to: '/chino', label: 'Estudiar' },
+  { to: '/chino/escribir', label: 'Escribir' },
   { to: '/chino/mazos', label: 'Mazos' },
   { to: '/chino/estadisticas', label: 'Estadísticas' },
 ];

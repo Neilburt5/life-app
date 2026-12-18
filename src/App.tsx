@@ -49,6 +49,7 @@ const DecksPage = lazy(() => import('./modules/chinese/pages/DecksPage').then((m
 const ImportPage = lazy(() => import('./modules/chinese/pages/ImportPage').then((m) => ({ default: m.ImportPage })));
 const NoteForm = lazy(() => import('./modules/chinese/pages/NoteForm').then((m) => ({ default: m.NoteForm })));
 const StatsPage = lazy(() => import('./modules/chinese/pages/StatsPage').then((m) => ({ default: m.StatsPage })));
+const WritePage = lazy(() => import('./modules/chinese/pages/WritePage').then((m) => ({ default: m.WritePage })));
 const StudyPage = lazy(() => import('./modules/chinese/pages/StudyPage').then((m) => ({ default: m.StudyPage })));
 // Inversiones loads on first visit too.
 const TradingTrade = lazy(() => import('./modules/trading/pages/TradePage').then((m) => ({ default: m.TradePage })));
@@ -108,6 +109,8 @@ export default function App() {
           <Route path="/mas" element={<MorePage />} />
           <Route path="/chino" element={<ChinesePage />} />
           <Route path="/chino/estudiar" element={<StudyPage />} />
+          <Route path="/chino/escribir" element={<WritePage />} />
+          <Route path="/chino/escribir/:id" element={<WritePage />} />
           <Route path="/chino/estadisticas" element={<StatsPage />} />
           <Route path="/chino/importar" element={<ImportPage />} />
           <Route path="/chino/mazos" element={<DecksPage />} />

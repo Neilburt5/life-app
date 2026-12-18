@@ -6,13 +6,13 @@ import { ToneHanzi, TonePinyin } from './Tones';
 const LIMIT = 200;
 
 /** Notes as rows: coloured hanzi, pinyin and meaning. Shows the first 200; search narrows it. */
-export function NoteList({ notes, deckName }: { notes: Note[]; deckName?: (id: string) => string }) {
+export function NoteList({ notes, deckName, hrefOf }: { notes: Note[]; deckName?: (id: string) => string; hrefOf?: (n: Note) => string }) {
   return (
     <>
       <ul className="nav-list note-list">
         {notes.slice(0, LIMIT).map((n) => (
           <li key={n.id}>
-            <Link to={`/chino/nota/${n.id}`} className="nav-row note-row">
+            <Link to={hrefOf ? hrefOf(n) : `/chino/nota/${n.id}`} className="nav-row note-row">
               <ToneHanzi hanzi={n.hanzi} pinyin={n.pinyin} className="note-hanzi" />
               <span className="tx-text">
                 <TonePinyin pinyin={n.pinyin} className="tx-sub" />

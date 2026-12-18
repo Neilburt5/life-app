@@ -813,3 +813,20 @@ fieldset:disabled .chips { opacity: 0.55; }
 .trade-facts dt { flex: none; width: 64px; font-size: 0.85rem; color: var(--ink-soft); }
 .trade-facts dd { margin: 0; font-weight: 600; }
 .trade-facts dd::first-letter { text-transform: uppercase; }
+
+/* Chino → Escribir (phase 13): Hanzi Writer on a 田 grid. */
+.write-word { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.write-hanzi { font-size: 2.4rem; line-height: 1.2; letter-spacing: 0.08em; }
+.write-hanzi span { color: var(--ink-soft); }
+.write-hanzi span.on { color: var(--ink); text-decoration: underline 2px var(--accent-chinese); text-underline-offset: 6px; }
+.write-area { display: flex; justify-content: center; }
+.char-writer { position: relative; border: 1.5px solid var(--line-strong); border-radius: 14px; background-color: var(--card);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(45deg, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(-45deg, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  background-size: 100% 50%, 50% 100%, 100% 100%, 100% 100%; background-position: 0 calc(50% + 0.5px), calc(50% + 0.5px) 0, 0 0, 0 0; background-repeat: no-repeat;
+  touch-action: none; user-select: none; -webkit-user-select: none; }
+.char-writer-canvas { position: absolute; inset: 0; }
+.char-writer-msg { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--ink-soft); background: var(--card); border-radius: 14px; }
+.write-pick { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+.credits a { color: inherit; }
