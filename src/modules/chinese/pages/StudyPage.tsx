@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { canSpeak, primeSpeech, speakChinese, stopSpeech } from '../../../services/speech';
 import { todayIso } from '../../../shared/dates';
 import { useNow } from '../../../shared/useNow';
 import { Loading, PageHeader } from '../../../shared/ui';
+import { CharWriter, type WriteResult } from '../components/CharWriter';
 import { ToneHanzi, TonePinyin } from '../components/Tones';
 import { chineseRepo } from '../data/repository';
 import { useStudySettings } from '../data/settings';
@@ -11,7 +12,9 @@ import { GRADE_LABELS } from '../domain/labels';
 import { buildQueue, nextCard, queueCounts, type StudyQueue } from '../domain/queue';
 import { formatInterval, GRADES, previewGrades } from '../domain/scheduler';
 import { todayStats } from '../domain/stats';
+import { hanSequence } from '../domain/strokes';
 import type { Card, Grade, Note } from '../domain/types';
+import { describeMistakes, suggestedGrade } from '../domain/writing';
 import { useCards, useDayLogs, useDecks, useNotes } from '../hooks/useChinese';
 
 type Undo = { before: Card; logId: string };
@@ -43,6 +46,8 @@ export function StudyPage() {
   /** After undo: wait until the live data shows the restored card. */
   const [holding, setHolding] = useState(false);
   const [revealed, setRevealed] = useState(false);
+  /** Writing cards: the grade the mistakes suggest, and the mistakes made. */
+  const [suggest, setSuggest] = useState<{ grade: Grade; text: string } | null>(null);
   const [undo, setUndo] = useState<Undo | null>(null);
   const [busy, setBusy] = useState(false);
   const noteById = useMemo(() => new Map((notes ?? []).map((n) => [n.id, n])), [notes]);
@@ -78,6 +83,7 @@ export function StudyPage() {
       setUndo(result);
       setAnswered({ id: card.id, reps: card.reps });
       setRevealed(false);
+      setSuggest(null);
       setCurrent(null);
     } finally {
       setBusy(false);
@@ -93,6 +99,7 @@ export function StudyPage() {
       setHolding(true);
       setCurrent({ id: undo.before.id, reps: undo.before.reps });
       setRevealed(false);
+      setSuggest(null);
       setUndo(null);
     } finally {
       setBusy(false);
@@ -122,25 +129,41 @@ export function StudyPage() {
   }
 
   const preview = revealed ? previewGrades(card, now) : null;
+  const writing = card.direction === 'writing';
   return (
     <div className="screen study">
       {header}
       <Counts queue={queue} current={card} />
-      <button type="button" className="study-card" onClick={revealed ? undefined : reveal} aria-label={revealed ? undefined : 'Mostrar respuesta'}>
-        <Front card={card} note={note} hidePinyin={settings.hidePinyin} revealed={revealed} />
-        {revealed && <Back card={card} note={note} />}
-      </button>
+      {writing ? (
+        <div className="study-card study-write">
+          <Front card={card} note={note} hidePinyin={settings.hidePinyin} revealed={revealed} />
+          {revealed ? <Back card={card} note={note} /> : (
+            <WritingTask key={`${card.id}-${card.reps}`} hanzi={note.hanzi} onDone={(mistakes, strokes) => {
+              setSuggest({ grade: suggestedGrade(mistakes, strokes), text: describeMistakes(mistakes) });
+              reveal();
+            }} />
+          )}
+          {revealed && suggest && <span className="study-write-result">{suggest.text} · te propongo «{GRADE_LABELS[suggest.grade]}»</span>}
+        </div>
+      ) : (
+        <button type="button" className="study-card" onClick={revealed ? undefined : reveal} aria-label={revealed ? undefined : 'Mostrar respuesta'}>
+          <Front card={card} note={note} hidePinyin={settings.hidePinyin} revealed={revealed} />
+          {revealed && <Back card={card} note={note} />}
+        </button>
+      )}
       {hanziVisible && canSpeak() && (
         <button type="button" className="speak-btn" onClick={() => speakChinese(note.hanzi)} aria-label="Escuchar">🔊 Escuchar</button>
       )}
       <div className="study-actions">
         {preview ? (
           GRADES.map((g) => (
-            <button key={g} type="button" className={`grade-btn grade-${g}`} disabled={busy} onClick={() => answer(g)}>
+            <button key={g} type="button" className={`grade-btn grade-${g}${suggest?.grade === g ? ' suggested' : ''}`} disabled={busy} onClick={() => answer(g)}>
               <span className="grade-when">{formatInterval(now, new Date(preview[g].due))}</span>
               <span className="grade-label">{GRADE_LABELS[g]}</span>
             </button>
           ))
+        ) : writing ? (
+          <button type="button" className="btn btn-secondary reveal-btn" onClick={() => { setSuggest({ grade: 1, text: 'No te acordabas' }); reveal(); }}>No me acuerdo</button>
         ) : (
           <button type="button" className="btn btn-primary reveal-btn" onClick={reveal}>Mostrar respuesta</button>
         )}
@@ -150,6 +173,15 @@ export function StudyPage() {
 }
 
 function Front({ card, note, hidePinyin, revealed }: { card: Card; note: Note; hidePinyin: boolean; revealed: boolean }) {
+  if (card.direction === 'writing') {
+    return (
+      <span className="study-front">
+        <span className="study-prompt">Escríbelo</span>
+        <span className="study-meaning">{note.meaning}</span>
+        {!revealed && note.pinyin && <TonePinyin pinyin={note.pinyin} className="study-pinyin" />}
+      </span>
+    );
+  }
   if (card.direction === 'production') {
     return (
       <span className="study-front">
@@ -170,7 +202,7 @@ function Front({ card, note, hidePinyin, revealed }: { card: Card; note: Note; h
 function Back({ card, note }: { card: Card; note: Note }) {
   return (
     <span className="study-back">
-      {card.direction === 'production' ? (
+      {card.direction !== 'recognition' ? (
         <>
           <ToneHanzi hanzi={note.hanzi} pinyin={note.pinyin} className="study-hanzi" />
           {note.pinyin && <TonePinyin pinyin={note.pinyin} className="study-pinyin" />}
@@ -180,6 +212,26 @@ function Back({ card, note }: { card: Card; note: Note }) {
       )}
       {note.example && <span className="study-example" lang="zh-CN">{note.example}</span>}
     </span>
+  );
+}
+
+/** "Escribir el hanzi": each character from memory (a hint after 3 misses), then the total mistakes. */
+function WritingTask({ hanzi, onDone }: { hanzi: string; onDone: (mistakes: number, strokes: number) => void }) {
+  const chars = hanSequence(hanzi);
+  const [index, setIndex] = useState(0);
+  const total = useRef({ mistakes: 0, strokes: 0 });
+  const size = Math.min(280, Math.max(200, window.innerWidth - 64));
+  if (chars.length === 0) return null;
+  const done = (r: WriteResult) => {
+    total.current = { mistakes: total.current.mistakes + r.mistakes, strokes: total.current.strokes + r.strokes };
+    const last = index >= chars.length - 1;
+    window.setTimeout(() => (last ? onDone(total.current.mistakes, total.current.strokes) : setIndex(index + 1)), 600);
+  };
+  return (
+    <div className="study-write-task">
+      {chars.length > 1 && <span className="muted small">Carácter {index + 1} de {chars.length}</span>}
+      <CharWriter key={index} char={chars[index]} mode="free" size={size} onDone={done} />
+    </div>
   );
 }
 

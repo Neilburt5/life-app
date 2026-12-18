@@ -26,6 +26,11 @@ export function hanChars(text: string): string[] {
   return out;
 }
 
+/** Every Chinese character of a text in order, repeats included (谢谢 is written twice). */
+export function hanSequence(text: string): string[] {
+  return [...text.normalize('NFC')].filter((ch) => HAN.test(ch));
+}
+
 export function isCharData(v: unknown): v is CharData {
   if (typeof v !== 'object' || v === null) return false;
   const d = v as Record<string, unknown>;

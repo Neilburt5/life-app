@@ -1,7 +1,7 @@
 import { type Card as FsrsCard, fsrs, State } from 'ts-fsrs';
 import { toIsoDay } from '../../../shared/dates';
 import { RETENTION } from './constants';
-import type { Card, CardState, Direction, Grade, ReviewLog } from './types';
+import { DIRECTIONS, type Card, type CardState, type Direction, type Grade, type Note, type ReviewLog } from './types';
 
 const scheduler = fsrs({ request_retention: RETENTION, enable_fuzz: true, maximum_interval: 36500 });
 
@@ -78,4 +78,32 @@ export function formatInterval(now: Date, due: Date): string {
   }
   const years = days / 365;
   return `${oneDecimal(years)} ${years < 1.05 ? 'año' : 'años'}`;
+}
+
+/**
+ * New cards for the directions a note does not have yet (notes from before the writing card, or
+ * restored from older backups). They take the order of the note's other cards, so the note's
+ * cards stay together; a note with no card at all goes after the deck's last one.
+ */
+export function missingCards(notes: Pick<Note, 'id' | 'deckId'>[], cards: Pick<Card, 'id' | 'noteId' | 'deckId' | 'order'>[], now: Date): Card[] {
+  const have = new Set(cards.map((c) => c.id));
+  const orderOf = new Map<string, number>();
+  const deckMax = new Map<string, number>();
+  for (const c of cards) {
+    if (!orderOf.has(c.noteId) || c.order < orderOf.get(c.noteId)!) orderOf.set(c.noteId, c.order);
+    deckMax.set(c.deckId, Math.max(deckMax.get(c.deckId) ?? -1, c.order));
+  }
+  const out: Card[] = [];
+  for (const n of notes) {
+    let order = orderOf.get(n.id);
+    for (const d of DIRECTIONS) {
+      if (have.has(cardId(n.id, d))) continue;
+      if (order === undefined) {
+        order = (deckMax.get(n.deckId) ?? -1) + 1;
+        deckMax.set(n.deckId, order);
+      }
+      out.push(newCard(n.id, n.deckId, d, order, now));
+    }
+  }
+  return out;
 }

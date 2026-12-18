@@ -17,7 +17,7 @@ export interface StudyQueue {
 
 export const dueDay = (card: Card): IsoDay => toIsoDay(new Date(card.due));
 
-const DIRECTION_ORDER: Record<Direction, number> = { recognition: 0, production: 1 };
+const DIRECTION_ORDER: Record<Direction, number> = { recognition: 0, production: 1, writing: 2 };
 const byDue = (a: Card, b: Card) => a.due.localeCompare(b.due) || a.id.localeCompare(b.id);
 const byOrder = (a: Card, b: Card) => a.order - b.order || DIRECTION_ORDER[a.direction] - DIRECTION_ORDER[b.direction];
 

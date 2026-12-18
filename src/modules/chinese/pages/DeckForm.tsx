@@ -4,7 +4,7 @@ import { DeleteButton, Errors, Field, Loading, PageHeader } from '../../../share
 import { chineseRepo } from '../data/repository';
 import { DIRECTION_LABELS } from '../domain/labels';
 import { DEFAULT_NEW_PER_DAY, DEFAULT_REVIEWS_PER_DAY } from '../domain/constants';
-import { DIRECTIONS, type Deck, type Direction } from '../domain/types';
+import { DEFAULT_DIRECTIONS, DIRECTIONS, type Deck, type Direction } from '../domain/types';
 import { validateDeck } from '../domain/validation';
 import { useDecks, useNoteCounts } from '../hooks/useChinese';
 
@@ -26,7 +26,7 @@ function DeckEditor({ existing, noteCount }: { existing?: Deck; noteCount: numbe
   const [name, setName] = useState(existing?.name ?? '');
   const [newPerDay, setNewPerDay] = useState(String(existing?.newPerDay ?? DEFAULT_NEW_PER_DAY));
   const [reviewsPerDay, setReviewsPerDay] = useState(String(existing?.reviewsPerDay ?? DEFAULT_REVIEWS_PER_DAY));
-  const [directions, setDirections] = useState<Direction[]>(existing?.directions ?? [...DIRECTIONS]);
+  const [directions, setDirections] = useState<Direction[]>(existing?.directions ?? [...DEFAULT_DIRECTIONS]);
   const [errors, setErrors] = useState<string[]>([]);
 
   const toggle = (d: Direction) => setDirections((cur) => (cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d]));
@@ -68,7 +68,7 @@ function DeckEditor({ existing, noteCount }: { existing?: Deck; noteCount: numbe
             <button key={d} type="button" className="chip" aria-pressed={directions.includes(d)} onClick={() => toggle(d)}>{DIRECTION_LABELS[d]}</button>
           ))}
         </div>
-        <span className="field-hint">Cada nota tiene una tarjeta por dirección. Si quitas una, su progreso se guarda por si la vuelves a activar.</span>
+        <span className="field-hint">Cada nota tiene una tarjeta por dirección. Si quitas una, su progreso se guarda por si la vuelves a activar. «Escribir el hanzi»: ves el significado y escribes los caracteres con el dedo.</span>
       </fieldset>
       <Errors errors={errors} />
       <div className="form-actions">

@@ -1,15 +1,17 @@
 import type { IsoDay } from '../../../shared/dates';
 
 /**
- * Chinese flashcards. A note is one word or phrase; each note has two cards,
- * one per direction. The deck decides which directions are studied.
+ * Chinese flashcards. A note is one word or phrase; each note has one card
+ * per direction. The deck decides which directions are studied.
  * Times are ISO strings (UTC); days are local `YYYY-MM-DD`.
  */
 
-/** recognition: hanzi -> meaning. production: meaning -> hanzi. */
-export type Direction = 'recognition' | 'production';
+/** recognition: hanzi -> meaning. production: meaning -> hanzi. writing: meaning -> write the hanzi (phase 13). */
+export type Direction = 'recognition' | 'production' | 'writing';
 
-export const DIRECTIONS: readonly Direction[] = ['recognition', 'production'];
+export const DIRECTIONS: readonly Direction[] = ['recognition', 'production', 'writing'];
+/** What a new deck studies: writing is opt-in. */
+export const DEFAULT_DIRECTIONS: readonly Direction[] = ['recognition', 'production'];
 
 export type CardState = 'new' | 'learning' | 'review' | 'relearning';
 

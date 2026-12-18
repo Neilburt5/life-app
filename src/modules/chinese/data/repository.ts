@@ -1,6 +1,6 @@
 import { type LifeDatabase, db as defaultDb } from '../../../data/db';
 import type { ImportPlan } from '../domain/anki';
-import { answerCard, newCard } from '../domain/scheduler';
+import { answerCard, missingCards, newCard } from '../domain/scheduler';
 import { DIRECTIONS, type Card, type Deck, type Grade, type Note } from '../domain/types';
 import { type DeckDraft, hanziKey, type NoteDraft } from '../domain/validation';
 
@@ -40,6 +40,7 @@ export function createChineseRepository(db: LifeDatabase, clock: () => Date = ()
         const existing = await db.zhDecks.get(draft.id);
         if (!existing) throw new Error('El mazo ya no existe.');
         await db.zhDecks.put({ ...existing, ...data, updatedAt: now });
+        await this.ensureCards();
         return existing.id;
       }
       const all = await db.zhDecks.toArray();
@@ -106,6 +107,17 @@ export function createChineseRepository(db: LifeDatabase, clock: () => Date = ()
         await db.zhDecks.bulkAdd(plan.decks);
         await db.zhNotes.bulkAdd(plan.notes);
         await db.zhCards.bulkAdd(plan.cards);
+      });
+      await this.ensureCards();
+    },
+
+    /** Adds the cards notes are missing (e.g. "Escribir el hanzi" for older notes). Returns how many. */
+    async ensureCards(): Promise<number> {
+      return db.transaction('rw', db.zhNotes, db.zhCards, async () => {
+        const [notes, cards] = await Promise.all([db.zhNotes.toArray(), db.zhCards.toArray()]);
+        const add = missingCards(notes, cards, clock());
+        if (add.length > 0) await db.zhCards.bulkAdd(add);
+        return add.length;
       });
     },
 

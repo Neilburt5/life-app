@@ -32,7 +32,7 @@ describe('chinese repository', () => {
     const n2 = await repo.saveNote(noteDraft(a, '谢谢'));
     expect(await repo.db.zhNotes.get(n1)).toMatchObject({ hanzi: '你好', meaning: 'hola', tags: ['hsk1'], origin: 'Duolingo' });
     const cards = await repo.db.zhCards.where('noteId').equals(n2).toArray();
-    expect(cards.map((c) => [c.direction, c.state, c.order])).toEqual([['production', 'new', 1], ['recognition', 'new', 1]]);
+    expect(cards.map((c) => [c.direction, c.state, c.order])).toEqual([['production', 'new', 1], ['recognition', 'new', 1], ['writing', 'new', 1]]);
   });
 
   it('finds duplicates by characters within a deck', async () => {
@@ -51,7 +51,7 @@ describe('chinese repository', () => {
     const id = await repo.saveNote(noteDraft(a));
     await repo.saveNote({ ...noteDraft(b), id });
     const cards = await repo.db.zhCards.where('noteId').equals(id).toArray();
-    expect(cards.map((c) => [c.deckId, c.order])).toEqual([[b, 1], [b, 1]]);
+    expect(cards.map((c) => [c.deckId, c.order])).toEqual([[b, 1], [b, 1], [b, 1]]);
   });
 
   it('answers, undoes and keeps history when deleting', async () => {
@@ -91,12 +91,12 @@ describe('chinese repository', () => {
     const other = createChineseRepository(freshDb());
     await importTables(other.db, specs, parsed.tables);
     expect([await other.db.zhDecks.count(), await other.db.zhNotes.count(), await other.db.zhCards.count(), await other.db.zhReviews.count()])
-      .toEqual([1, 1, 2, 1]);
+      .toEqual([1, 1, 3, 1]);
 
     const sheets = chineseSheets(parsed.tables);
     expect(sheets.MAZOS[0]).toMatchObject({ Mazo: 'HSK 1', 'Nuevas al día': 20, Direcciones: 'Hanzi → significado · Significado → hanzi', Notas: 1 });
     expect(sheets.NOTAS[0]).toMatchObject({ Hanzi: '你好', Pinyin: 'nǐ hǎo', Significado: 'hola', Etiquetas: 'hsk1', Creada: '2026-12-14 11:00' });
-    expect(sheets.TARJETAS).toHaveLength(2);
+    expect(sheets.TARJETAS).toHaveLength(3);
     expect(sheets.TARJETAS[0]).toMatchObject({ Dirección: 'Hanzi → significado', Estado: 'Aprendiendo', Repasos: 1, Fallos: 0 });
     expect(sheets.TARJETAS[1]).toMatchObject({ Estado: 'Nueva', 'Próximo repaso': null });
     expect(sheets.REPASOS[0]).toMatchObject({ Fecha: '2026-12-14', Hora: '11:00', Hanzi: '你好', Respuesta: 'Otra vez', 'Estado previo': 'Nueva' });
@@ -117,7 +117,7 @@ describe('anki import into the database', () => {
     const cards = [newCard('n1', 'd1', 'recognition', 0, clockNow), newCard('n1', 'd1', 'production', 0, clockNow)];
     const summary = { notes: 1, withProgress: 0, learningAsNew: 0, newCards: 1, duplicates: 0, empty: 0, suspended: 0, decksCreated: 1 };
     await repo.importPlan({ decks: [d], notes: [n], cards, summary, needPinyin: [] });
-    expect([await repo.db.zhDecks.count(), await repo.db.zhNotes.count(), await repo.db.zhCards.count()]).toEqual([1, 1, 2]);
+    expect([await repo.db.zhDecks.count(), await repo.db.zhNotes.count(), await repo.db.zhCards.count()]).toEqual([1, 1, 3]); // + the writing card ensureCards adds
     // A clash rolls everything back.
     await expect(repo.importPlan({ decks: [{ ...d, id: 'd2' }], notes: [n], cards: [], summary, needPinyin: [] })).rejects.toThrow();
     expect(await repo.db.zhDecks.count()).toBe(1);
