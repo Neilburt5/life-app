@@ -8,7 +8,7 @@ workers_dev = true
 [vars]
 ALLOWED_ORIGINS = "https://neilburt5.github.io,http://localhost:5173"
 
-# Create it with: npx wrangler kv namespace create SUMMARIES   (then paste the id it prints)
+# Created with: npx wrangler kv namespace create SUMMARIES (the id is not a secret)
 [[kv_namespaces]]
 binding = "SUMMARIES"
-id = "PASTE_THE_KV_NAMESPACE_ID_HERE"
+id = "97c5aa032fde47c5af73b92280c10c97"
