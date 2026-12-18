@@ -2,6 +2,7 @@ import Dexie, { type Table } from 'dexie';
 import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
 import type { Habit, HabitLog } from '../modules/habits/domain/types';
 import type { Card as ZhCard, Deck as ZhDeck, Note as ZhNote, ReviewLog as ZhReviewLog } from '../modules/chinese/domain/types';
+import type { StrokeEntry } from '../modules/chinese/domain/strokes';
 import type { HealthDay } from '../modules/health/domain/types';
 import type { NutritionDay, NutritionGoal, SavedMeal } from '../modules/nutrition/domain/types';
 import type { Fill as TradeFill, TradeDecision, TradeLimits, TradeNote, TradePlan, TradePortfolio } from '../modules/trading/domain/types';
@@ -45,6 +46,8 @@ export class LifeDatabase extends Dexie {
   tradePortfolios!: Table<TradePortfolio, string>;
   tradeSettings!: Table<TradeLimits, string>;
   healthDays!: Table<HealthDay, string>;
+  /** Stroke data cache (phase 13). Not user data: not in the backup, fetched again if missing. */
+  zhStrokes!: Table<StrokeEntry, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -136,6 +139,10 @@ export class LifeDatabase extends Dexie {
         if (n.origin === undefined) n.origin = '';
       }),
     );
+    // v13 (phase 13): cache of stroke data per character for writing practice (not backed up).
+    this.version(13).stores({
+      zhStrokes: 'char',
+    });
   }
 }
 

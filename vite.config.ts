@@ -1,7 +1,45 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite'
+import { copyFileSync, createReadStream, existsSync, mkdirSync, readdirSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+
+/**
+ * Chinese stroke data (phase 13, T77): hanzi-writer-data's JSON files, unmodified, served from the
+ * app's own site at /life-app/strokes/<char>.json with ARPHICPL.TXT beside them (Arphic Public
+ * License, section 1). Copied at build time, never committed, never precached (fetched per
+ * character and cached in Dexie).
+ */
+function strokesPlugin(): Plugin {
+  const src = resolve('node_modules/hanzi-writer-data')
+  const wanted = (f: string) => (f.endsWith('.json') && f !== 'package.json') || f === 'ARPHICPL.TXT'
+  let outDir = resolve('dist')
+  return {
+    name: 'life-app-strokes',
+    configResolved(c) {
+      outDir = resolve(c.root, c.build.outDir)
+    },
+    configureServer(server) {
+      server.middlewares.use('/life-app/strokes/', (req, res, next) => {
+        const name = decodeURIComponent((req.url ?? '').split('?')[0].replace(/^\//, ''))
+        if (name.includes('/') || name.includes('\\') || !wanted(name)) return next()
+        const file = join(src, name)
+        if (!existsSync(file)) {
+          res.statusCode = 404
+          return res.end()
+        }
+        res.setHeader('Content-Type', name.endsWith('.json') ? 'application/json' : 'text/plain; charset=utf-8')
+        createReadStream(file).pipe(res)
+      })
+    },
+    closeBundle() {
+      const dest = join(outDir, 'strokes')
+      mkdirSync(dest, { recursive: true })
+      for (const f of readdirSync(src)) if (wanted(f)) copyFileSync(join(src, f), join(dest, f))
+    },
+  }
+}
 
 // `base` must match the GitHub repository name.
 export default defineConfig({
@@ -20,6 +58,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    strokesPlugin(),
     VitePWA({
       // 'prompt': a new service worker waits until the user accepts the update.
       registerType: 'prompt',

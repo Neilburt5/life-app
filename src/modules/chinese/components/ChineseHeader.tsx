@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { PageHeader } from '../../../shared/ui';
+import { usePrefetchStrokes } from '../hooks/usePrefetchStrokes';
 
 /** Sections of Chino; they appear as each one is built. */
 const sections = [
@@ -10,6 +11,7 @@ const sections = [
 ];
 
 export function ChineseHeader({ action }: { action?: ReactNode }) {
+  usePrefetchStrokes();
   return (
     <>
       <PageHeader title="Chino" back action={action} />
