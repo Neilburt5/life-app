@@ -52,7 +52,7 @@ Cloudflare Worker `life-app-push` (https://life-app-push.life-app-push.workers.d
 
 ## Widget sync Worker (`sync-worker/`, phase 14)
 
-Cloudflare Worker `life-app-sync`, deployed by the owner following `sync-worker/README.md`.
+Cloudflare Worker `life-app-sync` (https://life-app-sync.life-app-push.workers.dev), deployed with `cd sync-worker && npx wrangler deploy` (README).
 - `PUT /s/<id>` (Bearer secret; first PUT sets it) stores the summary; `GET /s/<id>` public, `no-store`; `DELETE /s/<id>` (Bearer); other methods 405.
 - KV namespace `SUMMARIES`, key `s:<id>`: {tokenHash, summary, writtenAt}. No secrets in the repo.
 - Shared shape and check: `sync-worker/src/protocol.ts`. App side: `src/modules/widget` (`buildSummary`, client with pending queue, `WidgetSync` in the shell, Ajustes section).

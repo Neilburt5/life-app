@@ -16,7 +16,7 @@
 | 11 | Salud via Shortcuts (steps, sleep, resting pulse, kcal), sleep ↔ performance, steps habit | Done, waiting for iPhone check |
 | 12 | Tu semana + Sunday push | Done, waiting for iPhone check |
 | 13 | Chino: stroke-order writing, "origen" field | Done, waiting for iPhone check |
-| 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done; Worker to deploy, then iPhone check |
+| 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done, Worker deployed; waiting for iPhone check |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
 
@@ -158,7 +158,8 @@ Owner choices: stroke data served from the app's own site; origin as free text; 
 - [x] Step 3: Ajustes → Widget (Worker URL, Activar, read URL to copy, preview, last upload, Desactivar y borrar) and `WidgetSync` in the shell (2 s debounce, open/resume, midnight, offline pending)
 - [x] Step 5: the widget itself in Scriptable (`widget/home-widget.js`; small, medium, large, lock screen), copied from Ajustes → Widget with step-by-step instructions and "¿No funciona?" (T76)
 - [x] 382 tests
-- [ ] Owner deploys `sync-worker/` (README) and activates it on the iPhone
+- [x] Worker deployed (2026-12-18): https://life-app-sync.life-app-push.workers.dev (KV `SUMMARIES`)
+- [ ] Owner activates it on the iPhone
 - [ ] Owner check on the iPhone
 
 ## Phase 12 — done (2026-12-17), waiting for iPhone check
