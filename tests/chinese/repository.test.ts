@@ -19,7 +19,7 @@ beforeEach(() => {
 });
 
 const deckDraft = { name: ' HSK 1 ', newPerDay: 20, reviewsPerDay: 200, directions: ['production', 'recognition'] as const };
-const noteDraft = (deckId: string, hanzi = '你好') => ({ deckId, hanzi: ` ${hanzi} `, pinyin: 'nǐ hǎo', meaning: 'hola ', example: '', tags: ['hsk1', ' ', 'hsk1'] });
+const noteDraft = (deckId: string, hanzi = '你好') => ({ deckId, hanzi: ` ${hanzi} `, pinyin: 'nǐ hǎo', meaning: 'hola ', example: '', tags: ['hsk1', ' ', 'hsk1'], origin: ' Duolingo ' });
 
 describe('chinese repository', () => {
   it('creates decks in order and notes with one card per direction', async () => {
@@ -30,7 +30,7 @@ describe('chinese repository', () => {
 
     const n1 = await repo.saveNote(noteDraft(a));
     const n2 = await repo.saveNote(noteDraft(a, '谢谢'));
-    expect(await repo.db.zhNotes.get(n1)).toMatchObject({ hanzi: '你好', meaning: 'hola', tags: ['hsk1'] });
+    expect(await repo.db.zhNotes.get(n1)).toMatchObject({ hanzi: '你好', meaning: 'hola', tags: ['hsk1'], origin: 'Duolingo' });
     const cards = await repo.db.zhCards.where('noteId').equals(n2).toArray();
     expect(cards.map((c) => [c.direction, c.state, c.order])).toEqual([['production', 'new', 1], ['recognition', 'new', 1]]);
   });
@@ -112,7 +112,7 @@ describe('chinese repository', () => {
 describe('anki import into the database', () => {
   it('adds the planned decks, notes and cards together', async () => {
     const d = { id: 'd1', name: 'Anki', newPerDay: 20, reviewsPerDay: 200, directions: ['recognition' as const], position: 0, createdAt: '', updatedAt: '' };
-    const n = { id: 'n1', deckId: 'd1', hanzi: '好', pinyin: 'hǎo', meaning: 'bien', example: '', tags: [], createdAt: '', updatedAt: '' };
+    const n = { id: 'n1', deckId: 'd1', hanzi: '好', pinyin: 'hǎo', meaning: 'bien', example: '', tags: [], origin: '', createdAt: '', updatedAt: '' };
     const { newCard } = await import('../../src/modules/chinese/domain/scheduler');
     const cards = [newCard('n1', 'd1', 'recognition', 0, clockNow), newCard('n1', 'd1', 'production', 0, clockNow)];
     const summary = { notes: 1, withProgress: 0, learningAsNew: 0, newCards: 1, duplicates: 0, empty: 0, suspended: 0, decksCreated: 1 };

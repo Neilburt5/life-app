@@ -130,6 +130,12 @@ export class LifeDatabase extends Dexie {
     this.version(11).stores({
       healthDays: 'day',
     });
+    // v12 (phase 13): Chino notes gain `origin` (free text; existing notes get '').
+    this.version(12).stores({}).upgrade((tx) =>
+      tx.table('zhNotes').toCollection().modify((n: Record<string, unknown>) => {
+        if (n.origin === undefined) n.origin = '';
+      }),
+    );
   }
 }
 

@@ -38,6 +38,8 @@ export interface Note {
   meaning: string;
   example: string;
   tags: string[];
+  /** Where the word comes from, free text ("Duolingo", "Libro HSK2 L5"); '' when not set. v12. */
+  origin: string;
   createdAt: string;
   updatedAt: string;
 }

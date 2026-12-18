@@ -41,6 +41,7 @@ export function chineseSheets(tables: BackupTables): Record<string, SheetRows> {
       Significado: n.meaning,
       Ejemplo: n.example || null,
       Etiquetas: n.tags.join(' ') || null,
+      Origen: n.origin || null,
       Creada: localTime(n.createdAt),
       Modificada: localTime(n.updatedAt),
       ID: n.id,

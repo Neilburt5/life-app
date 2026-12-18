@@ -1,12 +1,13 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { db } from '../../../data/db';
 import { DeleteButton, Errors, Field, Loading, PageHeader } from '../../../shared/ui';
 import { ToneHanzi } from '../components/Tones';
 import { suggestPinyin } from '../data/pinyin';
 import { chineseRepo, getLastDeck, setLastDeck } from '../data/repository';
 import type { Deck, Note } from '../domain/types';
-import { parseTags, validateNote } from '../domain/validation';
+import { MAX_ORIGIN, parseTags, validateNote } from '../domain/validation';
 import { useDecks, useNote } from '../hooks/useChinese';
 
 export function NoteForm() {
@@ -41,6 +42,7 @@ function NoteEditor({ existing, decks, defaultDeck }: { existing?: Note; decks: 
   const [meaning, setMeaning] = useState(existing?.meaning ?? '');
   const [example, setExample] = useState(existing?.example ?? '');
   const [tags, setTags] = useState(existing?.tags.join(' ') ?? '');
+  const [origin, setOrigin] = useState(existing?.origin ?? '');
   const [errors, setErrors] = useState<string[]>([]);
   const [added, setAdded] = useState<string | null>(null);
   const hanziRef = useRef<HTMLInputElement>(null);
@@ -58,10 +60,17 @@ function NoteEditor({ existing, decks, defaultDeck }: { existing?: Note; decks: 
     };
   }, [hanzi, pinyinOwn]);
 
+  /** Origins already used, most used first, for the suggestions. */
+  const origins = useLiveQuery(async () => {
+    const counts = new Map<string, number>();
+    await db.zhNotes.each((n) => { if (n.origin) counts.set(n.origin, (counts.get(n.origin) ?? 0) + 1); });
+    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([o]) => o);
+  }, []);
+
   const duplicate = useLiveQuery(() => chineseRepo.findDuplicate(deckId, hanzi, existing?.id), [deckId, hanzi, existing?.id]);
 
   const save = async () => {
-    const draft = { deckId, hanzi, pinyin, meaning, example, tags: parseTags(tags) };
+    const draft = { deckId, hanzi, pinyin, meaning, example, tags: parseTags(tags), origin };
     const found = validateNote(draft);
     setErrors(found);
     if (found.length > 0) return;
@@ -71,7 +80,7 @@ function NoteEditor({ existing, decks, defaultDeck }: { existing?: Note; decks: 
       return;
     }
     await setLastDeck(deckId);
-    // Quick add: keep deck and tags, clear the rest, ready for the next word.
+    // Quick add: keep deck, tags and origin, clear the rest, ready for the next word.
     setAdded(hanzi.trim());
     setHanzi('');
     setPinyin('');
@@ -122,6 +131,10 @@ function NoteEditor({ existing, decks, defaultDeck }: { existing?: Note; decks: 
           <input type="text" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="hsk1 comida" autoCapitalize="none" autoComplete="off" />
         </Field>
       </div>
+      <Field label="Origen (opcional)" hint="De dónde sale: Duolingo, un libro, una serie…">
+        <input type="text" list="zh-origins" value={origin} maxLength={MAX_ORIGIN} onChange={(e) => setOrigin(e.target.value)} placeholder="Libro HSK2 L5" autoComplete="off" />
+        <datalist id="zh-origins">{origins?.map((o) => <option key={o} value={o} />)}</datalist>
+      </Field>
       <Errors errors={errors} />
       <div className="form-actions">
         <button type="button" className="btn btn-primary" onClick={save}>{existing ? 'Guardar' : 'Añadir y seguir'}</button>

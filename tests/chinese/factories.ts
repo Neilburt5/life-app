@@ -12,7 +12,7 @@ export function deck(over: Partial<Deck> = {}): Deck {
 
 export function note(deckId: string, over: Partial<Note> = {}): Note {
   return {
-    id: `n${++n}`, deckId, hanzi: '你好', pinyin: 'nǐ hǎo', meaning: 'hola', example: '', tags: [],
+    id: `n${++n}`, deckId, hanzi: '你好', pinyin: 'nǐ hǎo', meaning: 'hola', example: '', tags: [], origin: '',
     createdAt: '2026-12-01T00:00:00.000Z', updatedAt: '2026-12-01T00:00:00.000Z', ...over,
   };
 }

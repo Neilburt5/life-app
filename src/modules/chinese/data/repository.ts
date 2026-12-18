@@ -13,6 +13,7 @@ const cleanNote = (d: NoteDraft) => ({
   meaning: d.meaning.trim(),
   example: d.example.trim(),
   tags: [...new Set(d.tags.map((t) => t.trim()).filter((t) => t !== ''))],
+  origin: d.origin.trim(),
 });
 
 export function createChineseRepository(db: LifeDatabase, clock: () => Date = () => new Date()) {

@@ -102,7 +102,7 @@ describe('import plan', () => {
     // Order: non-new first, then new by Anki position (再见 due 3; 你 好 due 1 is a duplicate of 你好).
     expect(plan.notes.map((x) => x.hanzi)).toEqual(['你好', '谢谢', '再见']);
     expect(plan.notes[0]).toMatchObject({ pinyin: 'nǐ hǎo', meaning: 'hello; hi', tags: ['greet', 'hsk1'] });
-    expect(plan.notes[1]).toMatchObject({ hanzi: '谢谢', meaning: 'thanks & more', example: '谢谢你' });
+    expect(plan.notes[1]).toMatchObject({ hanzi: '谢谢', meaning: 'thanks & more', example: '谢谢你', origin: 'Anki' });
     expect(plan.needPinyin).toEqual([plan.notes[2].id]);
     const rec = plan.cards.find((x) => x.noteId === plan.notes[0].id && x.direction === 'recognition')!;
     expect(rec).toMatchObject({ state: 'review', stability: 41.5, difficulty: 4.2, scheduledDays: 30, reps: 6, lapses: 1, due: '2026-12-20T03:00:00.000Z', lastReview: new Date(1764000000 * 1000).toISOString() });

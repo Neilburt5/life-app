@@ -176,8 +176,8 @@ describe('validation', () => {
   it('checks deck and note forms', () => {
     expect(validateDeck({ name: 'HSK', newPerDay: 20, reviewsPerDay: 200, directions: ['recognition'] })).toEqual([]);
     expect(validateDeck({ name: ' ', newPerDay: -1, reviewsPerDay: 1.5, directions: [] })).toHaveLength(4);
-    expect(validateNote({ deckId: 'd', hanzi: '好', pinyin: '', meaning: 'bien', example: '', tags: [] })).toEqual([]);
-    expect(validateNote({ deckId: '', hanzi: ' ', pinyin: '', meaning: '', example: '', tags: [] })).toHaveLength(3);
+    expect(validateNote({ deckId: 'd', hanzi: '好', pinyin: '', meaning: 'bien', example: '', tags: [], origin: '' })).toEqual([]);
+    expect(validateNote({ deckId: '', hanzi: ' ', pinyin: '', meaning: '', example: '', tags: [], origin: '' })).toHaveLength(3);
   });
 
   it('normalises hanzi for duplicates and parses tags', () => {

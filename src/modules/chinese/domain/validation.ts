@@ -2,7 +2,10 @@ import { isIsoDay } from '../../../shared/dates';
 import { DIRECTIONS, type CardState, type Deck, type Direction, type Note } from './types';
 
 export type DeckDraft = Pick<Deck, 'name' | 'newPerDay' | 'reviewsPerDay' | 'directions'>;
-export type NoteDraft = Pick<Note, 'deckId' | 'hanzi' | 'pinyin' | 'meaning' | 'example' | 'tags'>;
+export type NoteDraft = Pick<Note, 'deckId' | 'hanzi' | 'pinyin' | 'meaning' | 'example' | 'tags' | 'origin'>;
+
+/** Longest origin kept. */
+export const MAX_ORIGIN = 80;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isInt = (v: unknown, min: number, max: number): v is number => Number.isInteger(v) && (v as number) >= min && (v as number) <= max;
@@ -25,7 +28,13 @@ export function isDeck(v: unknown): boolean {
 
 export function isNote(v: unknown): boolean {
   return isObj(v) && isStr(v.id) && isStr(v.deckId) && isStr(v.hanzi) && isStr(v.pinyin) && isStr(v.meaning) && isStr(v.example)
-    && Array.isArray(v.tags) && v.tags.every(isStr) && isStr(v.createdAt) && isStr(v.updatedAt);
+    && Array.isArray(v.tags) && v.tags.every(isStr) && (v.origin === undefined || isStr(v.origin)) && isStr(v.createdAt) && isStr(v.updatedAt);
+}
+
+/** Backups before v12 have no `origin`: read as ''. */
+export function noteFromBackup(row: unknown): Note {
+  const n = row as Note;
+  return n.origin === undefined ? { ...n, origin: '' } : n;
 }
 
 export function isCard(v: unknown): boolean {
@@ -56,6 +65,7 @@ export function validateNote(d: NoteDraft): string[] {
   if (d.hanzi.trim() === '') errors.push('Escribe los caracteres.');
   if (d.meaning.trim() === '') errors.push('Escribe el significado.');
   if (d.deckId === '') errors.push('Elige un mazo.');
+  if (d.origin.trim().length > MAX_ORIGIN) errors.push('El origen es demasiado largo.');
   return errors;
 }
 

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Note } from '../domain/types';
+import { joinParts } from '../../../shared/text';
 import { ToneHanzi, TonePinyin } from './Tones';
 
 const LIMIT = 200;
@@ -16,7 +17,7 @@ export function NoteList({ notes, deckName }: { notes: Note[]; deckName?: (id: s
               <span className="tx-text">
                 <TonePinyin pinyin={n.pinyin} className="tx-sub" />
                 <span className="note-meaning">{n.meaning}</span>
-                {deckName && <span className="tx-sub">{deckName(n.deckId)}</span>}
+                {(deckName || n.origin) && <span className="tx-sub">{joinParts(deckName?.(n.deckId), n.origin)}</span>}
               </span>
               <span className="nav-chevron" aria-hidden="true">›</span>
             </Link>

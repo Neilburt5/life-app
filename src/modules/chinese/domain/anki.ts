@@ -71,6 +71,9 @@ export interface FieldMapping {
 
 export type MappingKey = keyof FieldMapping;
 
+/** Origin of the notes an Anki import adds. */
+export const ANKI_ORIGIN = 'Anki';
+
 const GUESSES: [MappingKey, RegExp][] = [
   ['pinyin', /pin\s*yin|pronunc|reading|lectura/i],
   ['example', /example|sentence|ejemplo|frase|例/i],
@@ -270,7 +273,7 @@ export function planImport(args: {
 
     const note: Note = {
       id: newId(), deckId: deck.id, hanzi, pinyin: field(mapping.pinyin), meaning: field(mapping.meaning), example: field(mapping.example),
-      tags: an.tags.filter((t) => t !== ''), createdAt: nowIso, updatedAt: nowIso,
+      tags: an.tags.filter((t) => t !== ''), origin: ANKI_ORIGIN, createdAt: nowIso, updatedAt: nowIso,
     };
     const order = nextOrder.get(deck.id) ?? 0;
     nextOrder.set(deck.id, order + 1);
