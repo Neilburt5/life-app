@@ -15,7 +15,7 @@
 | 10 | Inversiones v2 (portfolio.json, R from max loss, events, manual trades, rate per trade, periods, drawdown, discipline, notes) | Done, waiting for iPhone check |
 | 11 | Salud via Shortcuts (steps, sleep, resting pulse, kcal), sleep ↔ performance, steps habit | Done, waiting for iPhone check |
 | 12 | Tu semana + Sunday push | Done, waiting for iPhone check |
-| 13 | Chino: stroke-order writing, "origen" field | Planned |
+| 13 | Chino: stroke-order writing, "origen" field | Done, waiting for iPhone check |
 | 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done; Worker to deploy, then iPhone check |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
@@ -143,6 +143,15 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] 334 tests
 - [ ] Owner check on the iPhone
 
+## Phase 13 — done (2026-12-18), waiting for iPhone check
+Owner choices: stroke data served from the app's own site; origin as free text; Arphic licence condition accepted (T77).
+- [x] Step 1: note "origen" (Dexie v12 / backup v12, form with suggestions, search, list, Excel, Anki = "Anki")
+- [x] Step 2: hanzi-writer + stroke data copied to `/life-app/strokes/` at build with ARPHICPL.TXT, Dexie v13 cache, prefetch of the notes' characters (T77)
+- [x] Step 3: Chino → Escribir: Ver · Con guía · Sin guía, from a note or any typed characters; credits and licence linked
+- [x] Step 4: optional "Escribir el hanzi" card per deck with a suggested grade (T78)
+- [x] 397 tests
+- [ ] Owner check on the iPhone
+
 ## Phase 14 — done (2026-12-17); the owner deploys the Worker, then checks on the iPhone
 - [x] Step 1: `buildSummary` (pure, reuses Hoy's functions) and the shared shape/check `sync-worker/src/protocol.ts`; under 8 KB (T75)
 - [x] Step 2: `sync-worker/` Worker (PUT/GET/DELETE `/s/<id>`, KV, secret hash, 8 KB, 1 write/s, CORS on writes, 405) with README; checked on local workerd (`wrangler dev`)
@@ -172,8 +181,8 @@ The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these fe
 - [x] Maintenance estimate (MacroFactor style): weight trend EMA α≈0.1, TDEE over 21 days, needs 14 days with kcal + 2 weigh-ins/week, goal lose/keep/gain with pace, history chart; tests on synthetic series
 
 **Chino**
-- [ ] Note field "origen"
-- [ ] Stroke-order writing (animation, traced, free with correction), optional "write the hanzi" card; Hanzi Writer after a licence check; stroke data cached in Dexie per character
+- [x] Note field "origen"
+- [x] Stroke-order writing (animation, traced, free with correction), optional "write the hanzi" card; Hanzi Writer after a licence check; stroke data cached in Dexie per character
 
 **Salud (new module)**
 - [x] iOS Shortcut writes `iCloud Drive/Atajos/salud.txt` (`fecha|pasos|sueño|fc reposo|kcal activas`); import in Entreno → Salud; charts; sleep before each workout; sleep ↔ performance view; in-app instructions (phase 11; owner uses steps only)
