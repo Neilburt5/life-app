@@ -5,6 +5,8 @@ import { ChineseHeader } from '../components/ChineseHeader';
 import { buildQueue, queueCounts } from '../domain/queue';
 import { setStudySetting, useStudySettings } from '../data/settings';
 import { useCards, useDayLogs, useDecks } from '../hooks/useChinese';
+import { MoreList } from '../../../shared/SectionHeader';
+import { chineseSections } from '../components/chineseSections';
 
 /** Estudiar: what is due today, per deck. */
 export function ChinesePage() {
@@ -54,6 +56,7 @@ export function ChinesePage() {
             })}
           </ul>
           <StudyOptions />
+          <MoreList sections={chineseSections} />
         </div>
       </div>
     </div>

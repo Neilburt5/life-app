@@ -249,6 +249,20 @@ span.hero-before { display: block; margin-top: 10px; }
 .compare-table td { white-space: nowrap; }
 .compare-table tbody tr:last-child th, .compare-table tbody tr:last-child td { border-bottom: 0; }
 
+/* Hoy's quick capture (T91): two glass buttons under the date. */
+.quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: -4px; }
+.quick-add {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 14px;
+  font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap;
+  background: var(--glass-bg); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.quick-add:active { transform: scale(0.97); }
+.quick-icon { width: 20px; height: 20px; }
+.quick-add:first-child .quick-icon { color: var(--accent-finance); }
+.quick-add:last-child .quick-icon { color: var(--accent-training); }
+@media (min-width: 800px) and (min-height: 600px) { .quick-row { max-width: 420px; } }
 .nudge { display: block; padding: 14px 16px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 14px; font-weight: 600; text-decoration: none; }
 .notice { margin: 0; padding: 12px 14px; background: var(--accent-soft); border-radius: 12px; font-weight: 600; }
 .empty { display: flex; flex-direction: column; gap: 14px; align-items: stretch; padding: 24px 16px; text-align: center; color: var(--ink-soft); background: var(--card); border: 1px dashed var(--line-strong); border-radius: 16px; }

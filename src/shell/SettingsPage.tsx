@@ -18,6 +18,7 @@ import { usePhotoStats } from '../modules/training/hooks/usePhotoStats';
 import { formatBytes } from '../shared/formatBytes';
 import { PageHeader } from '../shared/ui';
 import { AppearanceSettings } from './AppearanceSettings';
+import { deviceWord } from '../shared/layout';
 
 const outcomeText = { shared: 'Listo.', downloaded: 'Descargado.', cancelled: 'Cancelado.' } as const;
 
@@ -123,7 +124,7 @@ export function SettingsPage() {
 
       <section className="panel stack">
         <h2>Copia de seguridad</h2>
-        <p className="muted">Tus datos solo viven en este móvil. Guarda una copia de vez en cuando por si cambias de móvil o borras la app.</p>
+        <p className="muted">Tus datos solo viven en este {deviceWord()}. Guarda una copia de vez en cuando por si lo cambias o borras la app.</p>
         <p className="small">
           {lastBackup ? `Última copia: ${new Date(lastBackup).toLocaleDateString('es-ES')}` : 'Aún no has guardado ninguna copia.'}
         </p>

@@ -9,6 +9,8 @@ import { TodayTrainingCard } from '../../training/components/TodayTrainingCard';
 import { TodayNutritionCard } from '../../nutrition/components/TodayNutritionCard';
 import { TodayTradingCard } from '../../trading/components/TodayTradingCard';
 import { TodayWeekCard } from '../../week/components/TodayWeekCard';
+import { deviceWord } from '../../../shared/layout';
+import { Icon } from '../../../shared/icons';
 
 export function TodayPage() {
   const today = todayIso();
@@ -25,11 +27,17 @@ export function TodayPage() {
         </div>
       </header>
 
+      {/* Quick capture first (T91): the two things most often written down during the day. */}
+      <div className="quick-row">
+        <Link to="/finanzas/nuevo" className="quick-add"><Icon name="finance" className="quick-icon" />Apuntar gasto</Link>
+        <Link to="/entreno/comida/nueva" className="quick-add"><Icon name="training" className="quick-icon" />Apuntar comida</Link>
+      </div>
+
       {weekdayOf(today) === 7 && <TodayWeekCard today={today} />}
 
       {nudge && (
         <Link to="/ajustes" className="nudge">
-          Tus datos solo están en este móvil.{' '}
+          Tus datos solo están en este {deviceWord()}.{' '}
           {nudge === 'never' ? 'Aún no has guardado ninguna copia.' : 'Hace más de un mes de tu última copia.'} Guarda una ahora.
         </Link>
       )}

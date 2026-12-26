@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useActiveTheme } from '../../../shared/theme';
 import { strokeStore } from '../data/strokes';
 import type { WriteMode } from '../domain/writing';
+import { deviceWord } from '../../../shared/layout';
 
 export interface WriteResult {
   char: string;
@@ -108,7 +109,7 @@ export function CharWriter({ char, mode, size, replay = 0, onDone }: { char: str
   return (
     <div className="char-writer" style={{ width: size, height: size }}>
       <div ref={box} className="char-writer-canvas" lang="zh-CN" aria-label={`Escribir ${char}`} />
-      {state === 'offline' && <p className="char-writer-msg">Sin conexión: los trazos de «{char}» aún no están en este móvil. Se descargan solos la próxima vez que haya red.</p>}
+      {state === 'offline' && <p className="char-writer-msg">Sin conexión: los trazos de «{char}» aún no están en este {deviceWord()}. Se descargan solos la próxima vez que haya red.</p>}
       {state === 'missing' && <p className="char-writer-msg">No hay trazos para «{char}».</p>}
     </div>
   );

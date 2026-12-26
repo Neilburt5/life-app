@@ -20,7 +20,7 @@
 | 15 | UI polish from the iPhone sweep + `/impeccable audit` (15/20): touch targets, inputs, notices, money sign, lazy SheetJS | Done, checked on the iPhone |
 | 16 | Motion (press, sliding indicators, slides, counters, morphing icons, undo, sorting, drag) + Finanzas bento with glass, mesh and parallax ledger; glass and drawn backdrops in every section | Done, checked on the iPhone |
 | 17 | Widget on the iPad: extra-large layout, iPad steps in Ajustes | Done, waiting for iPad check |
-| 18 | Two layouts: iPhone "pocket" (everything, ordered for quick capture) and iPad extended (sidebar, multi-column, list + detail) | Planned (T87) |
+| 18 | Two layouts: iPhone "pocket" (everything, ordered for quick capture) and iPad extended (sidebar, multi-column, list + detail) | Done, waiting for iPhone and iPad check |
 | 19 | Sync iPhone ↔ iPad, end-to-end encrypted through the owner's Worker; no photos | Planned (T87) |
 | 20 | Guitar (iPad only): chord library, change practice with metronome, progress | Planned (T87) |
 
@@ -148,6 +148,13 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] Step 5: steps habit (form chip "Pasos", ticks itself from the imported steps)
 - [x] 334 tests
 - [x] Owner check on the iPhone
+
+## Phase 18 — done (2026-12-26), waiting for iPhone and iPad check
+- [x] Step 1: layout by the window; iPad side bar (rail of icons upright), hubs in two columns, Finanzas bento in four, forms in a 720 px column, fixed bars over the content (T89)
+- [x] Step 2: list and detail side by side on the iPad on its side: Movimientos, Historial, Mazos, Inversiones (T90)
+- [x] Step 3: pocket iPhone: analysis and import screens as rows of their section, quick capture on Hoy, device-aware copy (T91)
+- [x] 415 tests; sweeps at iPhone 390 px, iPad 820 × 1180 and 1180 × 820, light and dark: no overflow, no console errors
+- [ ] Owner check on the iPhone and the iPad
 
 ## Phase 17 — done (2026-12-26), waiting for iPad check
 - [x] Extra-large widget (iPad only): three columns, every habit with its time, workout, kcal and protein vs goal, Chinese split, spending with budget and income; iPad preview is extra-large (T88)

@@ -31,3 +31,10 @@ export const useWide = () => useMedia(WIDE_QUERY);
 
 /** True while a list and its detail fit side by side. */
 export const useSplit = () => useMedia(SPLIT_QUERY);
+
+/** iPadOS Safari says "Macintosh" but has touch; the copy names the device the data is on. */
+export const isIpad = () =>
+  typeof navigator !== 'undefined' && (/iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+
+/** "móvil" or "iPad", for sentences like "en este móvil". */
+export const deviceWord = () => (isIpad() ? 'iPad' : 'móvil');

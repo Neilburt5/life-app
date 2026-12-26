@@ -9,6 +9,8 @@ import { workoutSeconds } from '../domain/metrics';
 import { formatDuration } from '../domain/units';
 import { describeRoutine, routinesForDay } from '../domain/workout';
 import { useTrainingData } from '../hooks/useTrainingData';
+import { MoreItems } from '../../../shared/SectionHeader';
+import { trainingSections } from '../components/trainingSections';
 
 /** Entrenar: today's routine, the routine list and the exercise library. */
 export function TrainingPage() {
@@ -77,6 +79,7 @@ export function TrainingPage() {
                 <span className="nav-chevron" aria-hidden="true">›</span>
               </Link>
             </li>
+            <MoreItems sections={trainingSections} />
           </ul>
         </div>
       </div>

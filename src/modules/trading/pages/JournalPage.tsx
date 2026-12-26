@@ -11,6 +11,8 @@ import { toMadrid } from '../domain/time';
 import { openTrades, type Trade, tradesByDay } from '../domain/trades';
 import { EVENT_STATUSES, type TradeDecision } from '../domain/types';
 import { useDecisions, useTradeBook } from '../hooks/useTrading';
+import { MoreList } from '../../../shared/SectionHeader';
+import { tradingSections } from '../components/tradingSections';
 
 const PAGE = 20;
 
@@ -33,6 +35,7 @@ export function JournalPage() {
     return (
       <div className="screen">
         <TradingHeader account={account} action={newTrade} />
+        <MoreList sections={tradingSections} />
         <Empty text={`Aún no hay operaciones en ${ACCOUNT_LABELS[account].toLowerCase()}. Importa el broker.json del day-trader-skill o apunta una a mano.`} to="/inversiones/importar" cta="Importar" />
         <Events events={events} />
       </div>
@@ -44,6 +47,7 @@ export function JournalPage() {
   return (
     <div className="screen">
       <TradingHeader account={account} action={newTrade} />
+      <MoreList sections={tradingSections} />
 
       {open.length > 0 && (
         <section className="panel" aria-label="Posiciones abiertas">
