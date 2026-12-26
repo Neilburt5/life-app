@@ -50,6 +50,8 @@ export const changeJournal: Middleware<DBCore> = {
       ...down,
       table(name) {
         const table = down.table(name);
+        // Sync marks are bookkeeping: an undone row gets a fresh mark of its own.
+        if (name === 'syncState') return table;
         return {
           ...table,
           async mutate(req): Promise<DBCoreMutateResponse> {

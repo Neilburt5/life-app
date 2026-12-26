@@ -19,6 +19,7 @@ import { formatBytes } from '../shared/formatBytes';
 import { PageHeader } from '../shared/ui';
 import { AppearanceSettings } from './AppearanceSettings';
 import { deviceWord } from '../shared/layout';
+import { SyncSettings } from '../modules/sync/components/SyncSettings';
 
 const outcomeText = { shared: 'Listo.', downloaded: 'Descargado.', cancelled: 'Cancelado.' } as const;
 
@@ -121,6 +122,8 @@ export function SettingsPage() {
       <PageHeader title="Ajustes" back />
 
       <AppearanceSettings />
+
+      <SyncSettings />
 
       <section className="panel stack">
         <h2>Copia de seguridad</h2>

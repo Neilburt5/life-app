@@ -1,4 +1,9 @@
-# Widget sync Worker (phase 14)
+# Sync Worker (phases 14 and 19)
+
+Two jobs on one Worker: the widget summary (KV, phase 14, below) and the encrypted change log
+that keeps the owner's iPhone and iPad in step (D1, phase 19, "Device sync" further down).
+
+## Widget summary
 
 Publishes the app's Hoy summary at a secret, read-only URL so an iPhone widget can read it.
 Cloudflare Workers + KV, free plan. The app keeps working offline without it.
@@ -63,7 +68,34 @@ KV allows 1 000 writes and 100 000 reads a day. The app writes at most once ever
 use it (debounced) plus once when it opens and at midnight: a busy day is a few hundred writes.
 A widget refreshing every 15 minutes is about 100 reads a day.
 
+## Device sync (phase 19, T92)
+
+```
+PUT    /v/<vault>                 Authorization: Bearer <token>   create the vault (201) or check the token (204); 403 if wrong
+POST   /v/<vault>/changes         Authorization: Bearer <token>   append {device, data}; data is ciphertext, ≤ 1 MB (413 above)
+GET    /v/<vault>/changes?after=N Authorization: Bearer <token>   {items:[{seq, device, data}], more}; ≤ 200 items / 4 MB a page
+DELETE /v/<vault>                 Authorization: Bearer <token>   delete the vault and its log
+```
+
+- The vault id and token are random; D1 stores only the token's SHA-256.
+- `data` is AES-GCM ciphertext made on the device. The key travels only inside the pairing code
+  (clipboard or AirDrop); the Worker cannot read any row.
+- CORS allows only the app's origins.
+
+Setup (once, already done for the owner's account):
+
+```
+npx wrangler d1 create life-app-vault          # paste the database_id into wrangler.toml
+npx wrangler d1 migrations apply life-app-vault --remote
+npx wrangler deploy
+```
+
+In the app: **Ajustes → Sincronizar → Activar en este iPhone**, then **Copiar código para el otro
+dispositivo**, and on the iPad (inside the installed app, not Safari) paste it and tap **Unir este
+iPad**. D1's free plan (5 GB, 100 000 writes a day) is far above what two devices use.
+
 ## Tests
 
 `tests/sync/app.test.ts` (run with `npm test` from the repo root) covers auth, size and shape
-checks, the rate limit, CORS and deletes, against an in-memory store.
+checks, the rate limit, CORS and deletes, against an in-memory store. `tests/sync/vault.test.ts`
+covers the vault routes; `tests/sync/engine.test.ts` runs two devices against an in-memory vault.

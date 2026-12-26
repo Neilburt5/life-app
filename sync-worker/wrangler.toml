@@ -12,3 +12,12 @@ ALLOWED_ORIGINS = "https://neilburt5.github.io,http://localhost:5173"
 [[kv_namespaces]]
 binding = "SUMMARIES"
 id = "97c5aa032fde47c5af73b92280c10c97"
+
+# Encrypted sync between the owner's devices (phase 19). Created with:
+#   npx wrangler d1 create life-app-vault        (the id is not a secret)
+#   npx wrangler d1 migrations apply life-app-vault --remote
+[[d1_databases]]
+binding = "VAULT"
+database_name = "life-app-vault"
+database_id = "4f6a580b-fe53-48bd-ab04-10b895022308"
+migrations_dir = "migrations"

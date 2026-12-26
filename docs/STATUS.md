@@ -21,7 +21,7 @@
 | 16 | Motion (press, sliding indicators, slides, counters, morphing icons, undo, sorting, drag) + Finanzas bento with glass, mesh and parallax ledger; glass and drawn backdrops in every section | Done, checked on the iPhone |
 | 17 | Widget on the iPad: extra-large layout, iPad steps in Ajustes | Done, waiting for iPad check |
 | 18 | Two layouts: iPhone "pocket" (everything, ordered for quick capture) and iPad extended (sidebar, multi-column, list + detail) | Done, waiting for iPhone and iPad check |
-| 19 | Sync iPhone ↔ iPad, end-to-end encrypted through the owner's Worker; no photos | Planned (T87) |
+| 19 | Sync iPhone ↔ iPad, end-to-end encrypted through the owner's Worker; no photos | Done, waiting for iPhone and iPad check |
 | 20 | Guitar (iPad only): chord library, change practice with metronome, progress | Planned (T87) |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
@@ -148,6 +148,12 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] Step 5: steps habit (form chip "Pasos", ticks itself from the imported steps)
 - [x] 334 tests
 - [x] Owner check on the iPhone
+
+## Phase 19 — done (2026-12-26), waiting for iPhone and iPad check
+- [x] Worker: encrypted change log in D1 (`/v/<vault>`), deployed to the owner's account; local and remote smoke tests, test data removed
+- [x] App: change tracking (DB version 14), hybrid clock, AES-GCM batches, last-write-wins merge, Ajustes → Sincronizar with pairing code (T92)
+- [x] 431 tests (two devices against an in-memory vault: pairing, merge, edits, deletes, ciphertext only, offline); end-to-end in two browsers against the real Worker
+- [ ] Owner check on the iPhone and the iPad
 
 ## Phase 18 — done (2026-12-26), waiting for iPhone and iPad check
 - [x] Step 1: layout by the window; iPad side bar (rail of icons upright), hubs in two columns, Finanzas bento in four, forms in a 720 px column, fixed bars over the content (T89)

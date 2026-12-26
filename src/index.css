@@ -842,6 +842,9 @@ fieldset:disabled .chips { opacity: 0.55; }
   background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 12px;
 }
 .textarea:focus { border-color: var(--ink); outline: none; }
+/* Ajustes → Sincronizar (T92): sub-headings and the pasted pairing code (long, unbroken). */
+.sync-sub { margin: 8px 0 0; font-size: 1rem; }
+.sync-code { min-height: 76px; font-size: 0.85rem; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .chip.file-btn { display: inline-flex; align-items: center; }
 .today-last { display: block; padding-top: 8px; text-decoration: none; }
 

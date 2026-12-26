@@ -1,4 +1,5 @@
 import { changeJournal } from './changeJournal';
+import { syncTracker, type SyncMark } from './syncTracker';
 import Dexie, { type Table } from 'dexie';
 import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
 import type { Habit, HabitLog } from '../modules/habits/domain/types';
@@ -49,6 +50,8 @@ export class LifeDatabase extends Dexie {
   healthDays!: Table<HealthDay, string>;
   /** Stroke data cache (phase 13). Not user data: not in the backup, fetched again if missing. */
   zhStrokes!: Table<StrokeEntry, string>;
+  /** Sync marks per row (phase 19). Device-local bookkeeping: not in the backup. */
+  syncState!: Table<SyncMark, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -144,8 +147,14 @@ export class LifeDatabase extends Dexie {
     this.version(13).stores({
       zhStrokes: 'char',
     });
+    // v14 (phase 19): sync marks, one per synced row (stamp of its last change, sent or not). Not backed up.
+    this.version(14).stores({
+      syncState: 'id, dirty',
+    });
     // Undo for deletes (T82): notes how rows looked before an action run under recordChanges.
     this.use(changeJournal);
+    // Sync (T92): marks every row a write touches, to send it to the owner's other devices.
+    this.use(syncTracker(this));
   }
 }
 

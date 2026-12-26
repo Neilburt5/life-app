@@ -45,6 +45,7 @@ import { UpdatePrompt } from './shell/UpdatePrompt';
 import { PushSync } from './modules/reminders/hooks/usePush';
 import { WidgetSync } from './modules/widget/hooks/useWidgetSync';
 import { Loading } from './shared/ui';
+import { SyncAgent } from './modules/sync/hooks/SyncAgent';
 
 // Chino loads on first visit (it brings the FSRS scheduler); its files are precached, so it works offline.
 const ChinesePage = lazy(() => import('./modules/chinese/pages/ChinesePage').then((m) => ({ default: m.ChinesePage })));
@@ -151,6 +152,7 @@ export default function App() {
       <UndoToast />
       <PushSync />
       <WidgetSync />
+      <SyncAgent />
     </HashRouter>
   );
 }

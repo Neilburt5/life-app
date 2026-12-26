@@ -176,6 +176,15 @@ export function createWidgetClient(deps: ClientDeps) {
       return true;
     },
 
+    /** Takes the other device's widget address and secret (sync pairing, T92), unless this one already has its own. */
+    adopt(config: WidgetConfig): boolean {
+      if (state.config) return false;
+      const workerUrl = normalizeWorkerUrl(config.workerUrl);
+      if (!workerUrl || !/^[A-Za-z0-9_-]{32,128}$/.test(config.id) || config.secret.length < 32) return false;
+      set({ config: { workerUrl, id: config.id, secret: config.secret }, lastOkAt: null, pending: null, lastSent: null });
+      return true;
+    },
+
     /** Stops uploading and asks the Worker to delete the summary. Resolves true once deleted (else retried later). */
     async deactivate(): Promise<boolean> {
       if (!state.config) return true;
