@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
-import { SectionBackdrop } from '../../../shared/SectionBackdrop';
 import { SectionTabs } from '../../../shared/SectionTabs';
 import { PageHeader } from '../../../shared/ui';
 import { AddMenu } from './AddMenu';
@@ -12,7 +11,7 @@ const sections = [
   { to: '/finanzas/patrimonio', label: 'Patrimonio', end: false },
 ];
 
-/** Title, section switcher, the "+" menu and the ledger backdrop shared by the four main finance screens. */
+/** Title, section switcher, and the "+" menu shared by the four main finance screens. */
 export function FinanceHeader({ action, canAdd = true }: { action?: ReactNode; canAdd?: boolean }) {
   return (
     <>
@@ -25,7 +24,6 @@ export function FinanceHeader({ action, canAdd = true }: { action?: ReactNode; c
         ))}
       </SectionTabs>
       {canAdd && <AddMenu />}
-      <SectionBackdrop motif="ledger" />
     </>
   );
 }

@@ -5,7 +5,7 @@ import { weekdayOf, type IsoDay } from '../../../shared/dates';
 export function TodayWeekCard({ today }: { today: IsoDay }) {
   if (weekdayOf(today) === 7) {
     return (
-      <Link to="/semana" className="panel today-card" aria-label="Tu semana">
+      <Link to="/semana" data-expand className="panel today-card" aria-label="Tu semana">
         <div className="panel-head">
           <h2>Tu semana está lista</h2>
           <span className="nav-chevron" aria-hidden="true">›</span>

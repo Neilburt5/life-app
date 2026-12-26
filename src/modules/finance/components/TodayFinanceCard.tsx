@@ -11,7 +11,7 @@ export function TodayFinanceCard({ today }: { today: string }) {
   const month = monthKey(today);
   const summary = summarizeMonth(data.transactions, month);
   return (
-    <Link to="/finanzas" className="panel today-card" aria-label="Finanzas de este mes">
+    <Link to="/finanzas" data-expand className="panel today-card" aria-label="Finanzas de este mes">
       <div className="panel-head">
         <h2>Finanzas · {formatMonth(month)}</h2>
         <span className="nav-chevron" aria-hidden="true">›</span>

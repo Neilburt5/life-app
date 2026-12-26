@@ -35,6 +35,7 @@ import { WorkoutDetail } from './modules/training/pages/WorkoutDetail';
 import { WorkoutEdit } from './modules/training/pages/WorkoutEdit';
 import { MorePage } from './shell/MorePage';
 import { NavTransitions } from './shell/NavTransitions';
+import { RouteBackdrop } from './shell/RouteBackdrop';
 import { UndoToast } from './shell/UndoToast';
 import { SettingsPage } from './shell/SettingsPage';
 import { TabBar } from './shell/TabBar';
@@ -133,6 +134,7 @@ export default function App() {
       </main>
       <TabBar />
       <NavTransitions />
+      <RouteBackdrop />
       <UpdatePrompt />
       <UndoToast />
       <PushSync />

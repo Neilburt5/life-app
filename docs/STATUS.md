@@ -153,7 +153,8 @@ Owner's choices: new look in Finanzas first, own line drawings, deletes keep two
 - [x] Step 4: Finanzas bento with glass tiles over a gradient mesh and a parallax ledger drawing; tiles expand into their screen; the + opens a menu (T85)
 - [x] 411 tests
 - [ ] Owner check on the iPhone (Safari: View Transitions need iOS 18+)
-- [ ] Owner decides whether the glass look goes to the other sections
+- [x] Owner: glass goes to the other sections. Every section has its own drawing and tint (T86)
+- [x] 413 tests
 
 ## Phase 15 — done (2026-12-26), waiting for iPhone check
 Audit: iPhone 13 viewport, light + dark, 29 screens with the demo backup (playwright-skill); `/impeccable audit` by hand (its binary detector not run): 15/20. Owner approved the plan (T80).
