@@ -39,6 +39,11 @@ Full spec: `docs/prompt.md` (owner's brief, Spanish, source of truth for feature
 - Touch targets ≥ 44 px, big buttons in live workout, `inputMode="decimal"` on numbers, iPhone safe areas.
 - Short copy that says what happens ("Guardar entreno", not "Enviar"). Empty screens invite action.
 
+## Design & QA plugins
+- Enabled for this repo in `.claude/settings.json`: impeccable, taste-skill, emil (Emil Kowalski), playwright-skill. Third-party, installed per machine (T79).
+- Before any UI work, load the project skill **home-ui** (`.claude/skills/home-ui/SKILL.md`): it says how each plugin applies to this iPhone PWA and that this file, `docs/decisions.md`, `PRODUCT.md` and `DESIGN.md` win over any plugin.
+- Check screens with `.claude/skills/home-ui/iphone-sweep.cjs` (playwright-skill executor): iPhone and SE sizes, light and dark, overflow and tap-target report.
+
 ## Conventions
 - Spanish user-facing routes and labels; English identifiers.
 - Module folder: `src/modules/<module>/{domain,pages,components,hooks}`; shared code in `src/shared`, DB in `src/data`.

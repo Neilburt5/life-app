@@ -1,0 +1,22 @@
+{
+  "extraKnownMarketplaces": {
+    "taste-skill": {
+      "source": { "source": "github", "repo": "Leonxlnx/taste-skill" }
+    },
+    "emilkowalski": {
+      "source": { "source": "github", "repo": "emilkowalski/skills" }
+    },
+    "impeccable": {
+      "source": { "source": "github", "repo": "pbakaus/impeccable" }
+    },
+    "playwright-skill": {
+      "source": { "source": "github", "repo": "lackeyjb/playwright-skill" }
+    }
+  },
+  "enabledPlugins": {
+    "taste-skill@taste-skill": true,
+    "emil@emilkowalski": true,
+    "impeccable@impeccable": true,
+    "playwright-skill@playwright-skill": true
+  }
+}
