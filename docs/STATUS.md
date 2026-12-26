@@ -18,7 +18,7 @@
 | 13 | Chino: stroke-order writing, "origen" field | Done, waiting for iPhone check |
 | 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done, Worker deployed; waiting for iPhone check |
 | 15 | UI polish from the iPhone sweep + `/impeccable audit` (15/20): touch targets, inputs, notices, money sign, lazy SheetJS | Done, waiting for iPhone check |
-| 16 | Motion (press, sliding indicators, slides, counters, morphing icons, undo, sorting, drag) + Finanzas bento with glass, mesh and parallax ledger | Done, waiting for iPhone check |
+| 16 | Motion (press, sliding indicators, slides, counters, morphing icons, undo, sorting, drag) + Finanzas bento with glass, mesh and parallax ledger; glass and drawn backdrops in every section | Done, checked on the iPhone |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
 
@@ -145,14 +145,14 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] 334 tests
 - [ ] Owner check on the iPhone
 
-## Phase 16 — done (2026-12-26), waiting for iPhone check
+## Phase 16 — done (2026-12-26), checked on the iPhone
 Owner's choices: new look in Finanzas first, own line drawings, deletes keep two taps + Deshacer, counters also on open (T81).
 - [x] Step 1: one press style; tab bar, section and segmented markers slide; push/pop and previous/next period slide (View Transitions); study card slides on grading (T81)
 - [x] Step 2: Deshacer after every delete via a Dexie change journal, and for sets/exercises in the live workout (T82); rolling totals and morphing icons (T83)
 - [x] Step 3: gliding reorder in routines, routine form and live workout; drag the routine list by its handle (T84)
 - [x] Step 4: Finanzas bento with glass tiles over a gradient mesh and a parallax ledger drawing; tiles expand into their screen; the + opens a menu (T85)
 - [x] 411 tests
-- [ ] Owner check on the iPhone (Safari: View Transitions need iOS 18+)
+- [x] Owner check on the iPhone (2026-12-26)
 - [x] Owner: glass goes to the other sections. Every section has its own drawing and tint (T86)
 - [x] 413 tests
 
