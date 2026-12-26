@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import type { IsoDay } from '../../../shared/dates';
+import { CheckMark } from '../../../shared/icons';
 import { habitsRepo } from '../data/repository';
 import { formatAmount } from '../domain/describe';
 import { isDone, isOver } from '../domain/schedule';
@@ -42,7 +43,7 @@ export function HabitControl({ habit, day, value, sourceDone = false }: { habit:
         aria-label={done ? `Desmarcar ${habit.name}` : `Marcar ${habit.name}`}
         onClick={() => run(() => habitsRepo.toggle(habit, day, sourceDone))}
       >
-        {done ? '✓' : ''}
+        <CheckMark />
       </button>
     );
   }
@@ -60,7 +61,8 @@ export function HabitControl({ habit, day, value, sourceDone = false }: { habit:
         aria-label={`Sumar ${habit.step} a ${habit.name}`}
         onClick={() => run(() => habitsRepo.addToDay(habit.id, day, habit.step))}
       >
-        +{habit.step}
+        <span className="habit-plus-label">+{habit.step}</span>
+        <CheckMark />
       </button>
     </span>
   );

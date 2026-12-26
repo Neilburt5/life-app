@@ -47,11 +47,11 @@ export function FinanceHome() {
 
       <section className="hero" aria-label="Patrimonio">
         <span className="hero-label">Patrimonio</span>
-        <Money cents={nw.total} className="hero-amount total" />
+        <Money count cents={nw.total} className="hero-amount total" />
         <dl className="hero-split">
-          <div><dt>Disponible</dt><dd><Money cents={nw.liquid} /></dd></div>
-          <div><dt>Ahorro</dt><dd><Money cents={nw.savings} /></dd></div>
-          <div><dt>Invertido</dt><dd><Money cents={nw.investments} /></dd></div>
+          <div><dt>Disponible</dt><dd><Money count cents={nw.liquid} /></dd></div>
+          <div><dt>Ahorro</dt><dd><Money count cents={nw.savings} /></dd></div>
+          <div><dt>Invertido</dt><dd><Money count cents={nw.investments} /></dd></div>
         </dl>
       </section>
 
@@ -61,12 +61,12 @@ export function FinanceHome() {
           <Link to="/finanzas/movimientos" className="link-quiet">Ver mes</Link>
         </div>
         <dl className="month-grid">
-          <div><dt>Ingresos</dt><dd><Money cents={summary.income} tone="income" /></dd></div>
-          <div><dt>Gastos</dt><dd><Money cents={summary.expense} tone="expense" /></dd></div>
+          <div><dt>Ingresos</dt><dd><Money count cents={summary.income} tone="income" /></dd></div>
+          <div><dt>Gastos</dt><dd><Money count cents={summary.expense} tone="expense" /></dd></div>
           <div className="month-net">
             <dt>Ahorrado este mes</dt>
             <dd>
-              <Money cents={summary.net} tone="auto" signed className="total" />
+              <Money count cents={summary.net} tone="auto" signed className="total" />
               {summary.savingsRate !== null && (
                 <span className="rate">{Math.round(summary.savingsRate * 100)} % de lo ingresado</span>
               )}

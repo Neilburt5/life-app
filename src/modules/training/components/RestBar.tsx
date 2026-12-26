@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { vibrate } from '../../../services/beep';
+import { BellIcon } from '../../../shared/icons';
 import { useNow } from '../../../shared/useNow';
 import { formatDuration } from '../domain/units';
 import type { RestControls } from '../hooks/useRest';
@@ -43,7 +44,7 @@ export function RestBar({ controls }: { controls: RestControls }) {
           <button type="button" className="rest-btn" onClick={() => controls.adjust(-15)} aria-label="Quitar 15 segundos">−15</button>
           <span className="rest-text"><strong className="rest-time">{formatDuration(left)}</strong><span className="rest-label">Descanso · {rest.label}</span></span>
           <button type="button" className="rest-btn" onClick={() => controls.adjust(15)} aria-label="Añadir 15 segundos">+15</button>
-          <button type="button" className="rest-btn" onClick={controls.toggleBeep} aria-pressed={beep} aria-label={beep ? 'Pitido activado. Toca para silenciar' : 'Pitido silenciado. Toca para activar'}>{beep ? '🔔' : '🔕'}</button>
+          <button type="button" className="rest-btn" onClick={controls.toggleBeep} aria-pressed={beep} aria-label={beep ? 'Pitido activado. Toca para silenciar' : 'Pitido silenciado. Toca para activar'}><BellIcon muted={!beep} /></button>
           <button type="button" className="rest-btn" onClick={controls.skip}>Saltar</button>
         </>
       )}

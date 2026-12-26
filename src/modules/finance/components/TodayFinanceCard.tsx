@@ -17,8 +17,8 @@ export function TodayFinanceCard({ today }: { today: string }) {
         <span className="nav-chevron" aria-hidden="true">›</span>
       </div>
       <dl className="month-grid">
-        <div><dt>Gastado</dt><dd><Money cents={summary.expense} tone="expense" /></dd></div>
-        <div><dt>Ahorrado</dt><dd><Money cents={summary.net} tone="auto" signed className="total" /></dd></div>
+        <div><dt>Gastado</dt><dd><Money count cents={summary.expense} tone="expense" /></dd></div>
+        <div><dt>Ahorrado</dt><dd><Money count cents={summary.net} tone="auto" signed className="total" /></dd></div>
       </dl>
     </Link>
   );

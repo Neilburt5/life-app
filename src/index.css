@@ -919,3 +919,32 @@ fieldset:disabled .chips { opacity: 0.55; }
 .study-write-result { display: block; margin-top: 10px; font-weight: 600; color: var(--ink-soft); }
 .grade-btn.suggested { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+
+/* Number counter (T81): the final text sizes the box, the rolling text sits on top of it. */
+.count-up { display: inline-grid; font-variant-numeric: tabular-nums; }
+.count-up > * { grid-area: 1 / 1; text-align: inherit; }
+.count-up-size { visibility: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Icon morphing (T81): the check draws itself, "+1" turns into the check at the goal, the bell gets its slash,
+   disclosure arrows turn. Fill colour changes at once so a tap never waits for the drawing. */
+.check-mark { width: 24px; height: 24px; }
+.check-mark path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--dur-move) var(--ease-out); }
+.done > .check-mark path { stroke-dashoffset: 0; }
+.habit-check { display: grid; place-items: center; transition: background-color 0.15s, transform var(--dur-press) var(--ease-out); }
+.habit-plus { display: inline-grid; place-items: center; transition: background-color 0.15s, color 0.15s, transform var(--dur-press) var(--ease-out); }
+.habit-plus > * { grid-area: 1 / 1; }
+.habit-plus .check-mark { width: 22px; height: 22px; }
+.habit-plus-label { transition: opacity var(--dur-press) var(--ease-out), transform var(--dur-move) var(--ease-out); }
+.habit-plus.done .habit-plus-label { opacity: 0; transform: scale(0.6); }
+.habit-check:active, .habit-plus:active, .habit-minus:active { transform: scale(0.94); }
+.bell-icon { width: 22px; height: 22px; vertical-align: middle; }
+.bell-slash { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--dur-move) var(--ease-out); }
+.bell-icon.muted .bell-slash { stroke-dashoffset: 0; }
+details.panel summary { list-style: none; }
+details.panel summary::-webkit-details-marker { display: none; }
+details.panel summary::after {
+  content: '›'; margin-left: auto; padding-left: 12px; font-size: 1.4rem; line-height: 1; color: var(--ink-soft);
+  transition: transform var(--dur-move) var(--ease-out);
+}
+details.panel[open] > summary::after { transform: rotate(90deg); }

@@ -15,6 +15,25 @@ const paths = {
 
 export type IconName = keyof typeof paths;
 
+/** A check mark whose stroke draws itself in when its parent gets `.done` (icon morphing, T81). */
+export function CheckMark({ className = 'check-mark' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path d="m6 12.5 4 4 8-9" pathLength={1} fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** A bell; with `muted` a slash draws across it (the rest timer's beep, T81). */
+export function BellIcon({ muted }: { muted: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`bell-icon${muted ? ' muted' : ''}`} aria-hidden="true">
+      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5ZM10 20.5a2 2 0 0 0 4 0" {...stroke} />
+      <path className="bell-slash" d="M4 4l16 16" pathLength={1} {...stroke} strokeWidth={2.2} />
+    </svg>
+  );
+}
+
 export function Icon({ name, className }: { name: IconName; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">

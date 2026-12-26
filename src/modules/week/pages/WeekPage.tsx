@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { CountUp } from '../../../shared/CountUp';
 import { slideNavigate } from '../../../shared/motion';
 import { addDays, formatDayShort, isIsoDay, todayIso, weekStart, type IsoDay } from '../../../shared/dates';
 import { Loading, PageHeader } from '../../../shared/ui';
@@ -82,7 +83,7 @@ function Stat({ label, now, before, format }: { label: string; now: number | nul
     <div className="week-stat">
       <dt>{label}</dt>
       <dd>
-        {format(now)}
+        <CountUp value={now} format={format} />
         {trend && <span className="week-trend" aria-label={trend === 'up' ? 'sube' : trend === 'down' ? 'baja' : 'igual'}> {ARROW[trend]}</span>}
       </dd>
       {before !== null && before !== undefined && <dd className="muted small">antes {format(before)}</dd>}

@@ -22,9 +22,9 @@ export function Subscriptions() {
 
       <section className="hero compact" aria-label="Coste de las suscripciones">
         <span className="hero-label">Te cuestan al mes</span>
-        <Money cents={totals.monthly} className="hero-amount total" />
+        <Money count cents={totals.monthly} className="hero-amount total" />
         <dl className="hero-split">
-          <div><dt>Al año</dt><dd><Money cents={totals.yearly} /></dd></div>
+          <div><dt>Al año</dt><dd><Money count cents={totals.yearly} /></dd></div>
           <div><dt>Activas</dt><dd className="money">{totals.activeCount}</dd></div>
         </dl>
       </section>

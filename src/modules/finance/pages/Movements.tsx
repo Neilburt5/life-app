@@ -29,9 +29,9 @@ export function Movements() {
       <MonthSwitcher month={month} onChange={setMonth} />
 
       <dl className="strip">
-        <div><dt>Ingresos</dt><dd><Money cents={summary.income} tone="income" /></dd></div>
-        <div><dt>Gastos</dt><dd><Money cents={summary.expense} tone="expense" /></dd></div>
-        <div><dt>Neto</dt><dd><Money cents={summary.net} tone="auto" signed /></dd></div>
+        <div><dt>Ingresos</dt><dd><Money count cents={summary.income} tone="income" /></dd></div>
+        <div><dt>Gastos</dt><dd><Money count cents={summary.expense} tone="expense" /></dd></div>
+        <div><dt>Neto</dt><dd><Money count cents={summary.net} tone="auto" signed /></dd></div>
       </dl>
 
       <Segmented<View>

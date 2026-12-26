@@ -24,7 +24,7 @@ export function Wealth() {
 
       <section className="hero compact" aria-label="Patrimonio total">
         <span className="hero-label">Todo lo que tienes</span>
-        <Money cents={nw.total} className="hero-amount total" />
+        <Money count cents={nw.total} className="hero-amount total" />
       </section>
 
       <section className="panel" aria-label="Cuentas">
