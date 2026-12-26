@@ -4,12 +4,15 @@ import { addDays, formatDayLong, formatMonth, shiftMonth, type IsoDay } from './
 import { undoable } from '../data/undo';
 import { slideNavigate, slideTransition } from './motion';
 import { useSlidingIndicator } from './useSlidingIndicator';
+import { useWide } from './layout';
 
-export function PageHeader({ title, back, action }: { title: string; back?: boolean; action?: ReactNode }) {
+/** `back="pocket"`: a section reached from Más on the iPhone, top level in the iPad side bar (T89). */
+export function PageHeader({ title, back, action }: { title: string; back?: boolean | 'pocket'; action?: ReactNode }) {
   const navigate = useNavigate();
+  const wide = useWide();
   return (
     <header className="page-header">
-      {back && (
+      {(back === true || (back === 'pocket' && !wide)) && (
         <button type="button" className="back" onClick={() => slideNavigate('back', () => navigate(-1))} aria-label="Volver">
           ‹
         </button>

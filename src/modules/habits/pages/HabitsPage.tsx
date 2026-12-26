@@ -15,13 +15,13 @@ export function HabitsPage() {
   const archived = data.habits.filter((h) => h.archived).length;
 
   return (
-    <div className="screen">
+    <div className="screen screen-wide">
       <PageHeader title="Hábitos" action={<Link to="/habitos/nuevo" className="btn-small">Nuevo</Link>} />
 
       {active.length === 0 ? (
         <Empty text="Crea tu primer hábito: beber agua, leer 10 minutos, estirar, estudiar chino…" to="/habitos/nuevo" cta="Crear hábito" />
       ) : (
-        <>
+        <div className={others.length > 0 ? 'hub-cols' : 'stack'}>
           <section className="panel" aria-label="Hoy">
             <div className="panel-head"><h2>Hoy</h2></div>
             {due.length === 0 ? (
@@ -41,7 +41,7 @@ export function HabitsPage() {
               </ul>
             </section>
           )}
-        </>
+        </div>
       )}
 
       {archived > 0 && (

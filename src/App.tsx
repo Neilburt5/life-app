@@ -38,6 +38,7 @@ import { NavTransitions } from './shell/NavTransitions';
 import { RouteBackdrop } from './shell/RouteBackdrop';
 import { UndoToast } from './shell/UndoToast';
 import { SettingsPage } from './shell/SettingsPage';
+import { Sidebar } from './shell/Sidebar';
 import { TabBar } from './shell/TabBar';
 import { UpdatePrompt } from './shell/UpdatePrompt';
 import { PushSync } from './modules/reminders/hooks/usePush';
@@ -133,6 +134,7 @@ export default function App() {
         </Suspense>
       </main>
       <TabBar />
+      <Sidebar />
       <NavTransitions />
       <RouteBackdrop />
       <UpdatePrompt />

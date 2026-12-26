@@ -16,7 +16,7 @@ const sections = [
 export function TradingHeader({ account, action }: { account?: TradeAccount; action?: ReactNode }) {
   return (
     <>
-      <PageHeader title="Inversiones" back action={action} />
+      <PageHeader title="Inversiones" back="pocket" action={action} />
       <SectionTabs label="Secciones de Inversiones">
         {sections.map((s) => (
           <NavLink key={s.to} to={s.to} end replace className="subnav-item">{s.label}</NavLink>

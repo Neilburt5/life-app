@@ -69,7 +69,8 @@ export default defineConfig({
         description: 'Hábitos, entreno, finanzas y chino en un solo sitio',
         lang: 'es',
         display: 'standalone',
-        orientation: 'portrait',
+        // 'any': the iPad uses both orientations (T89); the layout follows the window.
+        orientation: 'any',
         theme_color: '#f5f1e9',
         background_color: '#f5f1e9',
         icons: [

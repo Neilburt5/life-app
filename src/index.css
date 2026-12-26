@@ -19,6 +19,8 @@
   --warn-bg: #fbf0d4;
   --warn-ink: #74500a;
   --tabbar-h: 64px;
+  /* iPad layout (T89): the side bar's width; 0 in the pocket layout. */
+  --sidebar-w: 0px;
   /* Motion (T81): Emil Kowalski's curves; press 120 ms, moves 240 ms, slides 220 ms. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -490,6 +492,7 @@ a.tx-row:active, a.nav-row:active, a.plain-row:active { opacity: 0.55; }
 /* ---------- Slides (T81): push/pop and previous/next period, with View Transitions ---------- */
 /* Fixed chrome keeps its own snapshot, so it stays put while the page slides. */
 .tabbar { view-transition-name: tabbar; }
+.sidebar { view-transition-name: sidebar; }
 .banner { view-transition-name: banner; }
 .fab { view-transition-name: fab; }
 .study-actions { view-transition-name: study-actions; }
@@ -1093,3 +1096,91 @@ a.tile:active { transform: scale(0.98); }
 .add-menu-scrim { position: fixed; inset: 0; z-index: 12; border: 0; padding: 0; background: rgba(var(--shadow-rgb), 0.12); }
 /* While a card expands, the new screen grows as one piece: its header and switcher do not fly on their own. */
 :root[data-slide='expand'] .page-header, :root[data-slide='expand'] .month-switcher { view-transition-name: none; }
+
+/* ---------- Two layouts (T89): pocket (iPhone) and wide (iPad), by the window ---------- */
+/* Keep the query in step with WIDE_QUERY in src/shared/layout.ts. */
+.sidebar { display: none; }
+@media (min-width: 700px) and (min-height: 600px) {
+  :root { --tabbar-h: 0px; --sidebar-w: 232px; }
+  .tabbar { display: none; }
+
+  .sidebar {
+    position: fixed; z-index: 10; top: 0; bottom: 0; left: 0;
+    display: flex; flex-direction: column;
+    width: calc(var(--sidebar-w) + env(safe-area-inset-left, 0px));
+    padding: calc(env(safe-area-inset-top, 0px) + 22px) 12px calc(env(safe-area-inset-bottom, 0px) + 16px) calc(env(safe-area-inset-left, 0px) + 12px);
+    background: var(--tabbar-bg);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+    border-right: 1px solid var(--line);
+  }
+  .sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 22px; font-size: 1.2rem; font-weight: 750; letter-spacing: -0.02em; }
+  .sidebar-brand img { border-radius: 22%; box-shadow: 0 2px 8px rgba(var(--shadow-rgb), 0.16); }
+  .sidebar-list { position: relative; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .side-item {
+    position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px;
+    border-radius: 12px; font-weight: 650; color: var(--ink-soft); text-decoration: none;
+    transition: color 0.15s, transform var(--dur-press) var(--ease-out);
+  }
+  .side-item:active { transform: scale(0.97); }
+  .side-item.active { color: var(--ink); }
+  .side-icon { flex: none; width: 24px; height: 24px; }
+  .side-item.habits .side-icon { color: var(--accent-habits); }
+  .side-item.training .side-icon { color: var(--accent-training); }
+  .side-item.finance .side-icon { color: var(--accent-finance); }
+  .side-item.chinese .side-icon { color: var(--accent-chinese); }
+  .side-item.trading .side-icon { color: var(--accent-trading); }
+  .side-bottom { margin-top: auto; }
+  /* The marker slides between sections like the tab bar's: a neutral pill with the leaf bar on its edge. */
+  .side-indicator {
+    position: absolute; top: 0; left: 0; right: 0; height: 48px; opacity: 0; border-radius: 12px;
+    background: var(--sunken); pointer-events: none;
+    transition: transform var(--dur-move) var(--ease-in-out), height var(--dur-move) var(--ease-in-out), opacity 0.15s;
+  }
+  .side-indicator::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
+
+  .app, .app.with-tabs {
+    max-width: none;
+    padding: calc(env(safe-area-inset-top, 0px) + 24px) calc(env(safe-area-inset-right, 0px) + 32px)
+      calc(env(safe-area-inset-bottom, 0px) + 40px) calc(var(--sidebar-w) + env(safe-area-inset-left, 0px) + 32px);
+  }
+  /* Forms and detail screens keep a comfortable column; hubs opt into the full width. */
+  .screen { width: 100%; max-width: 720px; margin-inline: auto; }
+  .screen.screen-wide { max-width: 1120px; }
+
+  /* Fixed bars sit over the content column, not under the side bar. */
+  .banner, .undo-toast, .rest-bar, .study-actions {
+    left: calc(var(--sidebar-w) + env(safe-area-inset-left, 0px) + 32px); right: calc(env(safe-area-inset-right, 0px) + 32px);
+    max-width: 680px; margin-inline: auto;
+  }
+  .sheet { left: var(--sidebar-w); }
+
+  /* The drawing keeps its phone scale on the right instead of growing with the window. */
+  .backdrop-drawing { left: auto; right: 0; width: 560px; height: 2010px; }
+}
+
+/* Hubs: their own columns vanish in the pocket layout (display: contents keeps the cards' order). */
+.hub-cols, .hub-col { display: contents; }
+/* iPad upright: the side bar becomes a rail of icons with their names, so two card columns fit. */
+@media (min-width: 700px) and (max-width: 1023px) and (min-height: 600px) {
+  :root { --sidebar-w: 88px; }
+  .sidebar { padding-left: calc(env(safe-area-inset-left, 0px) + 8px); padding-right: 8px; }
+  .sidebar-brand { justify-content: center; padding: 0 0 18px; }
+  .sidebar-brand span { display: none; }
+  .side-item { flex-direction: column; justify-content: center; gap: 3px; min-height: 64px; padding: 6px 2px; font-size: 0.7rem; text-align: center; }
+  .side-indicator::before { top: 16px; bottom: 16px; }
+  .app, .app.with-tabs { padding-left: calc(var(--sidebar-w) + env(safe-area-inset-left, 0px) + 24px); padding-right: calc(env(safe-area-inset-right, 0px) + 24px); }
+  .banner, .undo-toast, .rest-bar, .study-actions { left: calc(var(--sidebar-w) + env(safe-area-inset-left, 0px) + 24px); right: calc(env(safe-area-inset-right, 0px) + 24px); }
+}
+@media (min-width: 800px) and (min-height: 600px) {
+  .hub-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .hub-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  /* A column with nothing to show today (e.g. no routine due) gives its room to the other. */
+  .hub-cols:has(> .hub-col:empty) { grid-template-columns: 1fr; }
+  .hub-col:empty { display: none; }
+}
+/* iPad on its side: Finanzas' bento opens to four columns. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .bento { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tile-hero, .bento-title { grid-column: 1 / -1; }
+  .tile-wide:not(.tile-hero) { grid-column: span 2; }
+}

@@ -17,7 +17,7 @@ export function TodayPage() {
   const nudge = lastBackup === undefined || records === undefined ? null : backupNudge(lastBackup, records, today);
 
   return (
-    <div className="screen">
+    <div className="screen screen-wide">
       <header className="home-header">
         <div>
           <h1>Hoy</h1>
@@ -34,16 +34,19 @@ export function TodayPage() {
         </Link>
       )}
 
-      <TodayHabitsCard today={today} />
-
-      <TodayTrainingCard today={today} />
-      <TodayNutritionCard today={today} />
-
-      <TodayChineseCard today={today} />
-
-      <TodayFinanceCard today={today} />
-
-      <TodayTradingCard today={today} />
+      {/* Two columns on the iPad (T89); in the pocket layout the columns vanish and the cards keep this order. */}
+      <div className="hub-cols">
+        <div className="hub-col">
+          <TodayHabitsCard today={today} />
+          <TodayTrainingCard today={today} />
+        </div>
+        <div className="hub-col">
+          <TodayNutritionCard today={today} />
+          <TodayChineseCard today={today} />
+          <TodayFinanceCard today={today} />
+          <TodayTradingCard today={today} />
+        </div>
+      </div>
 
       {weekdayOf(today) !== 7 && <TodayWeekCard today={today} />}
     </div>

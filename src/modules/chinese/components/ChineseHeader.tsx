@@ -16,7 +16,7 @@ export function ChineseHeader({ action }: { action?: ReactNode }) {
   usePrefetchStrokes();
   return (
     <>
-      <PageHeader title="Chino" back action={action} />
+      <PageHeader title="Chino" back="pocket" action={action} />
       <SectionTabs label="Secciones de Chino">
         {sections.map((s) => (
           <NavLink key={s.to} to={s.to} end replace className="subnav-item">{s.label}</NavLink>

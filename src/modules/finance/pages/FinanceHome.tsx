@@ -49,7 +49,7 @@ export function FinanceHome() {
    * are links marked data-expand, so they grow into it.
    */
   return (
-    <div className="screen">
+    <div className="screen screen-wide">
       <FinanceHeader />
 
       <div className="bento">

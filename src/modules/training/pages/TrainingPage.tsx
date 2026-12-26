@@ -27,7 +27,7 @@ export function TrainingPage() {
   const ownCount = custom.filter((e) => !e.archived).length;
 
   return (
-    <div className="screen">
+    <div className="screen screen-wide">
       <TrainingHeader action={<Link to="/entreno/rutina/nueva" className="btn-small">Nueva rutina</Link>} />
 
       {active ? (
@@ -39,42 +39,47 @@ export function TrainingPage() {
         <button type="button" className="btn btn-secondary" onClick={() => start(null)}>Empezar entreno vacío</button>
       )}
 
-      {todays.length > 0 && (
-        <section className="panel" aria-label="Hoy toca">
-          <div className="panel-head"><h2>Hoy toca</h2></div>
-          <ul className="plain-list">
-            {todays.map((r) => (
-              <li key={r.id}>
-                <div className="routine-row">
-                  <Link to={`/entreno/rutina/${r.id}`} className="routine-main"><span className="tx-title">{r.name}</span><span className="tx-sub">{describeRoutine(r)}</span></Link>
-                  {startButton(r.id)}
-                </div>
-              </li>
-            ))}
+      <div className="hub-cols">
+        <div className="hub-col">
+          {todays.length > 0 && (
+            <section className="panel" aria-label="Hoy toca">
+              <div className="panel-head"><h2>Hoy toca</h2></div>
+              <ul className="plain-list">
+                {todays.map((r) => (
+                  <li key={r.id}>
+                    <div className="routine-row">
+                      <Link to={`/entreno/rutina/${r.id}`} className="routine-main"><span className="tx-title">{r.name}</span><span className="tx-sub">{describeRoutine(r)}</span></Link>
+                      {startButton(r.id)}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+        <div className="hub-col">
+          {routines.length === 0 ? (
+            <Empty text="Crea tu primera rutina: elige los ejercicios, las series objetivo, el descanso y los días que toca." to="/entreno/rutina/nueva" cta="Crear rutina" />
+          ) : (
+            <section className="panel" aria-label="Rutinas">
+              <div className="panel-head"><h2>Rutinas</h2></div>
+              <RoutineList routines={routines} startButton={(id) => startButton(id, true)} />
+            </section>
+          )}
+
+          <ul className="nav-list">
+            <li>
+              <Link to="/entreno/ejercicios" className="nav-row">
+                <span className="tx-text">
+                  <span className="tx-title">Ejercicios</span>
+                  <span className="tx-sub">Biblioteca{ownCount > 0 ? ` y ${ownCount} ${ownCount === 1 ? 'propio' : 'propios'}` : ''}</span>
+                </span>
+                <span className="nav-chevron" aria-hidden="true">›</span>
+              </Link>
+            </li>
           </ul>
-        </section>
-      )}
-
-      {routines.length === 0 ? (
-        <Empty text="Crea tu primera rutina: elige los ejercicios, las series objetivo, el descanso y los días que toca." to="/entreno/rutina/nueva" cta="Crear rutina" />
-      ) : (
-        <section className="panel" aria-label="Rutinas">
-          <div className="panel-head"><h2>Rutinas</h2></div>
-          <RoutineList routines={routines} startButton={(id) => startButton(id, true)} />
-        </section>
-      )}
-
-      <ul className="nav-list">
-        <li>
-          <Link to="/entreno/ejercicios" className="nav-row">
-            <span className="tx-text">
-              <span className="tx-title">Ejercicios</span>
-              <span className="tx-sub">Biblioteca{ownCount > 0 ? ` y ${ownCount} ${ownCount === 1 ? 'propio' : 'propios'}` : ''}</span>
-            </span>
-            <span className="nav-chevron" aria-hidden="true">›</span>
-          </Link>
-        </li>
-      </ul>
+        </div>
+      </div>
     </div>
   );
 }

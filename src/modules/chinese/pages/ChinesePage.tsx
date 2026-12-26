@@ -26,30 +26,36 @@ export function ChinesePage() {
 
   const total = queueCounts(buildQueue(cards, decks, logs, now));
   return (
-    <div className="screen">
+    <div className="screen screen-wide">
       <ChineseHeader />
-      <section className="panel" aria-label="Hoy">
-        <p className="zh-due-total"><strong>{total.total}</strong> {total.total === 1 ? 'tarjeta' : 'tarjetas'} para hoy</p>
-        <DueCounts counts={total} />
-        {total.total > 0 && <Link to="/chino/estudiar" className="btn btn-primary study-start">Estudiar</Link>}
-      </section>
-      <ul className="nav-list">
-        {decks.map((d) => {
-          const c = queueCounts(buildQueue(cards, decks, logs, now, d.id));
-          return (
-            <li key={d.id}>
-              <Link to={`/chino/mazo/${d.id}`} className="nav-row">
-                <span className="tx-text">
-                  <span className="tx-title">{d.name}</span>
-                  <DueCounts counts={c} small />
-                </span>
-                <span className="nav-chevron" aria-hidden="true">›</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <StudyOptions />
+      <div className="hub-cols">
+        <div className="hub-col">
+          <section className="panel" aria-label="Hoy">
+            <p className="zh-due-total"><strong>{total.total}</strong> {total.total === 1 ? 'tarjeta' : 'tarjetas'} para hoy</p>
+            <DueCounts counts={total} />
+            {total.total > 0 && <Link to="/chino/estudiar" className="btn btn-primary study-start">Estudiar</Link>}
+          </section>
+        </div>
+        <div className="hub-col">
+          <ul className="nav-list">
+            {decks.map((d) => {
+              const c = queueCounts(buildQueue(cards, decks, logs, now, d.id));
+              return (
+                <li key={d.id}>
+                  <Link to={`/chino/mazo/${d.id}`} className="nav-row">
+                    <span className="tx-text">
+                      <span className="tx-title">{d.name}</span>
+                      <DueCounts counts={c} small />
+                    </span>
+                    <span className="nav-chevron" aria-hidden="true">›</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <StudyOptions />
+        </div>
+      </div>
     </div>
   );
 }

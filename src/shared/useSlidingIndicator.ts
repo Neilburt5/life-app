@@ -7,11 +7,12 @@ import { useLayoutEffect, useRef } from 'react';
  * - center: a fixed-width marker centred under the item (tab bar)
  * - scale: a marker of width `--indicator-base` scaled to the item's width (underline)
  * - fill: a marker as wide as the item (segmented thumb)
+ * - rail: a marker as tall as the item, sliding vertically (iPad side bar, T89)
  *
  * Section tabs are rendered again by every screen, so the last position of each `group` is kept:
  * a new screen starts the marker where the previous one left it and slides from there.
  */
-export type IndicatorMode = 'center' | 'scale' | 'fill';
+export type IndicatorMode = 'center' | 'scale' | 'fill' | 'rail';
 
 const lastPosition = new Map<string, string>();
 /** Width in px of a `scale` marker in CSS (`.subnav-indicator`). */
@@ -37,7 +38,10 @@ export function useSlidingIndicator<C extends HTMLElement>(group: string, mode: 
       let transform: string;
       if (mode === 'center') transform = `translateX(${x + (w - marker.offsetWidth) / 2}px)`;
       else if (mode === 'scale') transform = `translateX(${x}px) scaleX(${w / SCALE_BASE})`;
-      else {
+      else if (mode === 'rail') {
+        marker.style.height = `${active.offsetHeight}px`;
+        transform = `translateY(${active.offsetTop}px)`;
+      } else {
         marker.style.width = `${w}px`;
         transform = `translateX(${x}px)`;
       }
