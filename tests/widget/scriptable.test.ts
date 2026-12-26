@@ -15,6 +15,7 @@ interface Env {
   response?: { status: number; body: unknown } | 'offline';
   cache?: unknown;
   alertInput?: string;
+  pad?: boolean;
 }
 
 function run(env: Env) {
@@ -22,7 +23,7 @@ function run(env: Env) {
   const files = new Map<string, string>(env.cache ? [['/docs/home-widget-cache.json', JSON.stringify(env.cache)]] : []);
   const keychain = new Map(Object.entries(env.keychain ?? {}));
   let set: unknown = null;
-  let presented = false;
+  let presented: string | false = false;
   let requested: string | null = null;
 
   class Stack {
@@ -37,7 +38,8 @@ function run(env: Env) {
       return { font: null, textColor: null, lineLimit: 0, minimumScaleFactor: 1, centerAlignText() {}, leftAlignText() {} };
     }
     addImage(img: unknown) { if (!img) throw new Error('no image'); return { imageSize: null, tintColor: null }; }
-    async presentMedium() { presented = true; }
+    async presentMedium() { presented = 'medium'; }
+    async presentExtraLarge() { presented = 'extraLarge'; }
   }
   class Color { hex: string; constructor(hex: string) { this.hex = hex; } static dynamic(a: Color) { return a; } static white() { return new Color('#fff'); } }
   const Font = { boldSystemFont: (n: number) => n, semiboldSystemFont: (n: number) => n, systemFont: (n: number) => n };
@@ -69,10 +71,11 @@ function run(env: Env) {
   class Size { w: number; h: number; constructor(w: number, h: number) { this.w = w; this.h = h; } }
   const Script = { setWidget: (w: unknown) => { set = w; }, complete: () => undefined };
   const args = { widgetParameter: env.param ?? null };
+  const Device = { isPad: () => env.pad ?? false };
   const config = { runsInWidget: env.inWidget ?? true, widgetFamily: env.family ?? 'medium' };
 
-  const fn = new AsyncFunction('ListWidget', 'Color', 'Font', 'Request', 'FileManager', 'Keychain', 'Alert', 'SFSymbol', 'Size', 'Script', 'args', 'config', SCRIPT);
-  return fn(Stack, Color, Font, Request, FileManager, Keychain, Alert, SFSymbol, Size, Script, args, config)
+  const fn = new AsyncFunction('ListWidget', 'Color', 'Font', 'Request', 'FileManager', 'Keychain', 'Alert', 'SFSymbol', 'Size', 'Script', 'Device', 'args', 'config', SCRIPT);
+  return fn(Stack, Color, Font, Request, FileManager, Keychain, Alert, SFSymbol, Size, Script, Device, args, config)
     .then(() => ({ texts, set: set as Stack | null, presented, requested, keychain, files }));
 }
 
@@ -121,6 +124,22 @@ describe('Scriptable widget', () => {
     expect(texts.some((t) => /892,63/.test(t))).toBe(true);
   });
 
+  it('extraLarge (iPad): every habit with its time, workout, kcal and protein vs goal, Chinese split, spending', async () => {
+    const body = { ...full(), finance: { month: '2026-12', spent: 892.63, income: 2100, budget: 1200, currency: 'EUR' } };
+    const { texts } = await run({ family: 'extraLarge', param: URL_, response: { status: 200, body } });
+    expect(texts).toEqual(expect.arrayContaining(['Hábitos · 2 de 5', 'Leer', 'Agua', 'Gimnasio', 'Meditar', 'Estirar', '18:00', 'Pierna', '1170 kcal', 'de 2200 kcal', '66 de 140 g de proteína', '21 tarjetas', 'Repaso 13 · Nuevas 8', 'Gasto del mes']));
+    expect(texts).not.toContain('y 1 más');
+    expect(texts.some((t) => /^de 1200/.test(t))).toBe(true);
+    expect(texts.some((t) => /^Ingresos 2100/.test(t))).toBe(true);
+    const rest = await run({ family: 'extraLarge', param: URL_, response: { status: 200, body: { ...empty(), workout: { title: '', isRestDay: true } } } });
+    expect(rest.texts).toEqual(expect.arrayContaining(['Hoy no te toca ninguno', 'Descanso', 'Nada apuntado']));
+  });
+
+  it('run on an iPad: the preview is the extra-large one', async () => {
+    const r = await run({ inWidget: false, pad: true, keychain: { 'home-widget-url': URL_ }, alertInput: URL_, response: { status: 200, body: full() } });
+    expect(r.presented).toBe('extraLarge');
+  });
+
   it('says when the data is from another day', async () => {
     const { texts } = await run({ family: 'medium', param: URL_, response: { status: 200, body: { ...full(), date: '2026-12-13' } } });
     expect(texts).toContain('Datos del 13 dic');
@@ -149,7 +168,7 @@ describe('Scriptable widget', () => {
     const r = await run({ inWidget: false, alertInput: URL_, response: { status: 200, body: full() } });
     expect(r.keychain.get('home-widget-url')).toBe(URL_);
     expect(r.requested).toBe(URL_);
-    expect(r.presented).toBe(true);
+    expect(r.presented).toBe('medium');
     const bad = await run({ inWidget: false, alertInput: 'https://example.com', response: { status: 200, body: full() } });
     expect(bad.keychain.has('home-widget-url')).toBe(false);
   });

@@ -19,6 +19,10 @@
 | 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done, Worker deployed; checked on the iPhone |
 | 15 | UI polish from the iPhone sweep + `/impeccable audit` (15/20): touch targets, inputs, notices, money sign, lazy SheetJS | Done, checked on the iPhone |
 | 16 | Motion (press, sliding indicators, slides, counters, morphing icons, undo, sorting, drag) + Finanzas bento with glass, mesh and parallax ledger; glass and drawn backdrops in every section | Done, checked on the iPhone |
+| 17 | Widget on the iPad: extra-large layout, iPad steps in Ajustes | Done, waiting for iPad check |
+| 18 | Two layouts: iPhone "pocket" (everything, ordered for quick capture) and iPad extended (sidebar, multi-column, list + detail) | Planned (T87) |
+| 19 | Sync iPhone ↔ iPad, end-to-end encrypted through the owner's Worker; no photos | Planned (T87) |
+| 20 | Guitar (iPad only): chord library, change practice with metronome, progress | Planned (T87) |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
 
@@ -144,6 +148,12 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] Step 5: steps habit (form chip "Pasos", ticks itself from the imported steps)
 - [x] 334 tests
 - [x] Owner check on the iPhone
+
+## Phase 17 — done (2026-12-26), waiting for iPad check
+- [x] Extra-large widget (iPad only): three columns, every habit with its time, workout, kcal and protein vs goal, Chinese split, spending with budget and income; iPad preview is extra-large (T88)
+- [x] Ajustes → Widget: "Poner el widget en el iPad", and the unactivated screen says not to activate on the iPad
+- [x] 415 tests (Scriptable fake: extra-large, iPad preview)
+- [ ] Owner check on the iPad
 
 ## Phase 16 — done (2026-12-26), checked on the iPhone
 Owner's choices: new look in Finanzas first, own line drawings, deletes keep two taps + Deshacer, counters also on open (T81).

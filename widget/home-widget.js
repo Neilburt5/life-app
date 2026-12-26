@@ -1,7 +1,7 @@
-// Home · widget de Hoy para Scriptable (fase 14).
+// Home · widget de Hoy para Scriptable (fase 14; extragrande del iPad, fase 17).
 // Lee el resumen que publica la app (Ajustes → Widget) y lo pinta en la pantalla de inicio o de bloqueo.
 // La URL de lectura: en el parámetro del widget, o guardada una vez al ejecutar este script en Scriptable.
-/* global ListWidget, Color, Font, Request, FileManager, Keychain, Alert, SFSymbol, Size, Script, args, config */
+/* global ListWidget, Color, Font, Request, FileManager, Keychain, Alert, SFSymbol, Size, Script, Device, args, config */
 
 const APP_URL = 'https://neilburt5.github.io/life-app/';
 const KEY = 'home-widget-url';
@@ -287,6 +287,79 @@ function large(w, d, problem) {
   addMetrics(c, { ...b, workout: null, meals: null }, 140, 2);
 }
 
+/** Título de bloque con su color y un valor grande debajo. */
+function block(stack, label, value, color) {
+  text(stack, label, 11, color, 'semi');
+  text(stack, value, 17, C.ink, 'semi');
+}
+
+/** Una línea pequeña "valor de meta" con su barra. */
+function goalLine(stack, value, ratio, color, width) {
+  text(stack, value, 12, C.soft);
+  if (ratio !== null && ratio !== undefined) bar(stack, ratio, color, width, 5);
+}
+
+/** Solo iPad: tres columnas (hábitos con su hora · entreno y comidas · chino y dinero). */
+function extraLarge(w, d, problem) {
+  const b = blocks(d);
+  header(w, d, problem);
+  w.addSpacer(12);
+  const cols = w.addStack();
+  cols.layoutHorizontally();
+  cols.spacing = 24;
+
+  const habits = cols.addStack();
+  habits.layoutVertically();
+  habits.spacing = 6;
+  habits.size = new Size(270, 0);
+  if (b.habits) {
+    const row = habits.addStack();
+    row.layoutHorizontally();
+    row.centerAlignContent();
+    text(row, `Hábitos · ${b.habits.done} de ${b.habits.total}`, 11, C.habits, 'semi');
+    row.addSpacer();
+    bar(row, b.habits.done / b.habits.total, C.habits, 90, 5);
+    habits.addSpacer(2);
+    habitRows(habits, b.habits.list, 9, 14);
+  } else {
+    text(habits, 'Hábitos', 11, C.habits, 'semi');
+    text(habits, 'Hoy no te toca ninguno', 14, C.soft);
+  }
+  habits.addSpacer();
+
+  const body = cols.addStack();
+  body.layoutVertically();
+  body.spacing = 4;
+  body.size = new Size(170, 0);
+  block(body, 'Entreno', b.workout ? (b.workout.isRestDay ? 'Descanso' : b.workout.title) : 'Sin rutina hoy', C.training);
+  body.addSpacer(12);
+  if (b.meals) {
+    const m = b.meals;
+    block(body, 'Comidas', `${num(m.kcal)} kcal`, C.training);
+    if (m.kcalGoal) goalLine(body, `de ${num(m.kcalGoal)} kcal`, m.kcal / m.kcalGoal, C.training, 150);
+    body.addSpacer(4);
+    goalLine(body, `${m.protein}${m.proteinGoal ? ` de ${m.proteinGoal}` : ''} g de proteína`, m.proteinGoal ? m.protein / m.proteinGoal : null, C.training, 150);
+  } else {
+    block(body, 'Comidas', 'Nada apuntado', C.training);
+  }
+  body.addSpacer();
+
+  const side = cols.addStack();
+  side.layoutVertically();
+  side.spacing = 4;
+  if (b.chinese) {
+    block(side, 'Chino', b.chinese.left === 0 ? 'Repaso hecho' : `${b.chinese.left} ${b.chinese.left === 1 ? 'tarjeta' : 'tarjetas'}`, C.chinese);
+    if (b.chinese.left > 0) text(side, `Repaso ${b.chinese.due}${b.chinese.fresh !== null && b.chinese.fresh !== undefined ? ` · Nuevas ${b.chinese.fresh}` : ''}`, 12, C.soft);
+    side.addSpacer(12);
+  }
+  if (b.finance) {
+    block(side, 'Gasto del mes', eur(b.finance.spent), C.finance);
+    if (b.finance.budget) goalLine(side, `de ${eur(b.finance.budget)}`, b.finance.spent / b.finance.budget, C.finance, 150);
+    if (b.finance.income !== null && b.finance.income !== undefined) text(side, `Ingresos ${eur(b.finance.income)}`, 12, C.soft);
+  }
+  side.addSpacer();
+}
+
 function accessory(w, d, family) {
   const b = blocks(d);
   const stale = d.date !== localDay(new Date());
@@ -335,7 +408,8 @@ async function build(family) {
   }
   if (lock) accessory(w, data, family);
   else if (family === 'small') small(w, data, problem);
-  else if (family === 'large' || family === 'extraLarge') large(w, data, problem);
+  else if (family === 'extraLarge') extraLarge(w, data, problem);
+  else if (family === 'large') large(w, data, problem);
   else medium(w, data, problem);
   return w;
 }
@@ -366,7 +440,8 @@ if (config.runsInWidget) {
   Script.setWidget(await build(config.widgetFamily));
 } else {
   if (!(args.widgetParameter || '').trim()) await setup();
-  const w = await build('medium');
-  await w.presentMedium();
+  // En el iPad, la vista previa es la extragrande (solo existe allí).
+  if (Device.isPad()) await (await build('extraLarge')).presentExtraLarge();
+  else await (await build('medium')).presentMedium();
 }
 Script.complete();

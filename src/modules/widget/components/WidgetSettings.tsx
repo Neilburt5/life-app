@@ -15,7 +15,7 @@ const time = (iso: string) => {
   return sameDay ? d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 };
 
-/** Ajustes → Widget (phase 14): publish the Hoy summary at a secret read-only URL for an iPhone widget. */
+/** Ajustes → Widget (phase 14; iPad steps, phase 17): publish the Hoy summary at a secret read-only URL for a widget. */
 export function WidgetSettings() {
   const client = widgetClient();
   const state = useWidgetState();
@@ -54,6 +54,7 @@ export function WidgetSettings() {
           </label>
           <button type="button" className="btn btn-primary" disabled={!url.trim()} onClick={activate}>Activar</button>
           {state.pendingDelete && <p className="muted small">Pendiente: borrar el resumen anterior del servidor (se intentará al volver la conexión).</p>}
+          <p className="muted small">¿Ya lo tienes en el iPhone y quieres el widget en el iPad? No actives aquí: en el iPhone, Ajustes → Widget → <b>Poner el widget en el iPad</b>.</p>
         </>
       ) : (
         <>
@@ -97,6 +98,18 @@ function ScriptableSetup({ onCopy }: { onCopy: () => void }) {
           <li>Pantalla de bloqueo (opcional): mantenla pulsada → <b>Personalizar</b> → <b>Pantalla de bloqueo</b> → toca la zona de widgets → <b>Scriptable</b>, y en el widget elige el script <b>Home</b>.</li>
         </ol>
         <p className="muted small">Al tocar el widget se abre Home en Safari: iOS no deja que un widget abra directamente una app añadida a la pantalla de inicio.</p>
+      </details>
+      <details className="setup">
+        <summary>Poner el widget en el iPad</summary>
+        <p className="muted small">El iPad lee la misma dirección que el iPhone: no actives el widget en el Home del iPad, o subiría sus propios datos a otra dirección.</p>
+        <ol className="steps">
+          <li>En el iPad, instala <b>Scriptable</b> (gratis) desde el App Store.</li>
+          <li>Aquí, en el iPhone, toca <b>Copiar script</b> (arriba). Con la misma cuenta de Apple, Bluetooth y Handoff activados, en el iPad lo pegas directamente; si no, envíatelo por AirDrop o Notas.</li>
+          <li>En el iPad abre Scriptable, toca <b>+</b>, pega y llama al script <b>Home</b>. Toca <b>OK</b>.</li>
+          <li>Aquí, toca <b>Copiar URL</b>. En el iPad, en Scriptable, toca el script <b>Home</b>, pega la URL y toca <b>Guardar</b>. Verás la vista previa extragrande.</li>
+          <li>En la pantalla de inicio del iPad, mantén pulsado un hueco → <b>Editar</b> → <b>Añadir widget</b> → <b>Scriptable</b>. El tamaño <b>extragrande</b> (el más ancho) enseña todos los hábitos con su hora, entreno, comidas, chino y gasto del mes.</li>
+          <li>Mantén pulsado el widget → <b>Editar widget</b> → <b>Script</b>: <b>Home</b>.</li>
+        </ol>
       </details>
       <details className="setup">
         <summary>¿No funciona?</summary>
