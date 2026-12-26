@@ -41,7 +41,7 @@ function PhotoEditor({ photo }: { photo: ProgressPhoto }) {
       <Errors errors={errors} />
       <div className="form-actions">
         <button type="button" className="btn btn-primary" disabled={!changed} onClick={save}>Guardar cambios</button>
-        <DeleteButton label="Borrar foto" onConfirm={async () => { await trainingRepo.deletePhoto(photo.id); navigate(-1); }} />
+        <DeleteButton undo="Foto borrada" label="Borrar foto" onConfirm={async () => { await trainingRepo.deletePhoto(photo.id); navigate(-1); }} />
       </div>
     </div>
   );

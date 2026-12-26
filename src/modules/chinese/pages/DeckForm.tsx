@@ -75,7 +75,7 @@ function DeckEditor({ existing, noteCount }: { existing?: Deck; noteCount: numbe
         <button type="button" className="btn btn-primary" onClick={save}>{existing ? 'Guardar' : 'Crear mazo'}</button>
         {existing && (
           <>
-            <DeleteButton onConfirm={remove} label={`Borrar mazo y sus ${noteCount} notas`} />
+            <DeleteButton undo="Mazo borrado" onConfirm={remove} label={`Borrar mazo y sus ${noteCount} notas`} />
             <p className="muted small-note">El historial de repasos se conserva para las estadísticas.</p>
           </>
         )}

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { addDays, formatDayLong, formatMonth, shiftMonth, type IsoDay } from './dates';
+import { undoable } from '../data/undo';
 import { slideNavigate, slideTransition } from './motion';
 import { useSlidingIndicator } from './useSlidingIndicator';
 
@@ -82,14 +83,18 @@ export function Field({ label, children, hint }: { label: string; children: Reac
   );
 }
 
-/** Two taps to delete: the first arms the button, the second confirms. */
-export function DeleteButton({ onConfirm, label = 'Borrar', confirmLabel = 'Toca otra vez para borrar' }: { onConfirm: () => void; label?: string; confirmLabel?: string }) {
+/**
+ * Two taps to delete: the first arms the button, the second confirms. With `undo` (what to say,
+ * e.g. "Movimiento borrado"), the shell then offers "Deshacer" for a few seconds (T82).
+ */
+export function DeleteButton({ onConfirm, label = 'Borrar', confirmLabel = 'Toca otra vez para borrar', undo }: { onConfirm: () => void | Promise<void>; label?: string; confirmLabel?: string; undo?: string }) {
   const [armed, setArmed] = useState(false);
+  const confirm = () => (undo ? void undoable(undo, onConfirm) : void onConfirm());
   return (
     <button
       type="button"
       className={`btn btn-danger ${armed ? 'armed' : ''}`}
-      onClick={() => (armed ? onConfirm() : setArmed(true))}
+      onClick={() => (armed ? confirm() : setArmed(true))}
       onBlur={() => setArmed(false)}
     >
       {armed ? confirmLabel : label}

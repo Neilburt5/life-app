@@ -139,7 +139,7 @@ function NoteEditor({ existing, decks, defaultDeck }: { existing?: Note; decks: 
       <div className="form-actions">
         <button type="button" className="btn btn-primary" onClick={save}>{existing ? 'Guardar' : 'Añadir y seguir'}</button>
         {existing && <Link to={`/chino/escribir/${existing.id}`} className="btn btn-secondary">Practicar escritura</Link>}
-        {existing && <DeleteButton onConfirm={remove} label="Borrar nota" />}
+        {existing && <DeleteButton undo="Nota borrada" onConfirm={remove} label="Borrar nota" />}
       </div>
     </div>
   );

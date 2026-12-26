@@ -1,3 +1,4 @@
+import { changeJournal } from './changeJournal';
 import Dexie, { type Table } from 'dexie';
 import type { Account, Investment, MerchantRule, Subscription, Transaction } from '../modules/finance/domain/types';
 import type { Habit, HabitLog } from '../modules/habits/domain/types';
@@ -143,6 +144,8 @@ export class LifeDatabase extends Dexie {
     this.version(13).stores({
       zhStrokes: 'char',
     });
+    // Undo for deletes (T82): notes how rows looked before an action run under recordChanges.
+    this.use(changeJournal);
   }
 }
 

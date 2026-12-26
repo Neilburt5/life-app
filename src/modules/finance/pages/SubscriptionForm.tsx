@@ -90,7 +90,7 @@ function SubscriptionEditor({ existing, accounts }: { existing?: Subscription; a
             <button type="button" className="btn btn-secondary" onClick={async () => { await repo.skipCharge(existing.id); navigate(-1); }}>
               Saltar este cobro
             </button>
-            <DeleteButton onConfirm={remove} label="Borrar suscripción" />
+            <DeleteButton undo="Suscripción borrada" onConfirm={remove} label="Borrar suscripción" />
           </>
         )}
       </div>

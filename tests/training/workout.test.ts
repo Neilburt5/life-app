@@ -4,7 +4,7 @@ import { describeRecord } from '../../src/modules/training/domain/describe';
 import { describeSet, isSetComplete, setNumbers } from '../../src/modules/training/domain/sets';
 import {
   addExercises, addSetTo, cleanEdited, duplicateRoutine, durationMinutes, finishWorkout, hasDoneSets, move, moveExercise, nextSet, patchExercise, patchSet,
-  removeExercise, removeSet, routineFromWorkout, routinesForDay, setCounts, startClock, startWorkout, withTimes,
+  removeExercise, removeSet, restoreExercise, restoreSet, routineFromWorkout, routinesForDay, setCounts, startClock, startWorkout, withTimes,
 } from '../../src/modules/training/domain/workout';
 import { exercise, routine, set, workout } from './factories';
 
@@ -139,6 +139,20 @@ describe('live edits', () => {
     expect(w.exercises[0].restSec).toBe(180);
     w = removeExercise(w, w.exercises[1].id);
     expect(w.exercises.map((e) => e.exerciseId)).toEqual(['a', 'b']);
+  });
+
+  it('undoes a removed set or exercise at its old position, once', () => {
+    let w = addSetTo(base(), base().exercises[0].id, newId);
+    const a = w.exercises[0];
+    const first = a.sets[0];
+    w = removeSet(w, a.id, first.id);
+    w = restoreSet(w, a.id, first, 0);
+    expect(w.exercises[0].sets.map((s) => s.id)).toEqual(a.sets.map((s) => s.id));
+    expect(restoreSet(w, a.id, first, 0)).toEqual(w);
+    const b = w.exercises[1];
+    w = restoreExercise(removeExercise(w, b.id), b, 1);
+    expect(w.exercises.map((e) => e.exerciseId)).toEqual(['a', 'b']);
+    expect(restoreExercise(w, b, 0)).toEqual(w);
   });
 });
 

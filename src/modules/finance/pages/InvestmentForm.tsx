@@ -79,7 +79,7 @@ function InvestmentEditor({ existing }: { existing?: Investment }) {
       <Errors errors={errors} />
       <div className="form-actions">
         <button type="button" className="btn btn-primary" onClick={save}>{existing ? 'Guardar cambios' : 'Guardar'}</button>
-        {existing && <DeleteButton onConfirm={remove} label="Borrar inversión" />}
+        {existing && <DeleteButton undo="Inversión borrada" onConfirm={remove} label="Borrar inversión" />}
       </div>
     </div>
   );

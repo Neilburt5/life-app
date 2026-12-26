@@ -49,7 +49,7 @@ function ExerciseEditor({ existing, otherNames }: { existing?: CustomExercise; o
             ) : used ? (
               <button type="button" className="btn btn-secondary" onClick={async () => { await trainingRepo.setExerciseArchived(existing.id, true); navigate(-1); }}>Archivar (conserva el historial)</button>
             ) : null}
-            {!used && <DeleteButton label="Borrar ejercicio" onConfirm={async () => { await trainingRepo.deleteExercise(existing.id); navigate(-1); }} />}
+            {!used && <DeleteButton undo="Ejercicio borrado" label="Borrar ejercicio" onConfirm={async () => { await trainingRepo.deleteExercise(existing.id); navigate(-1); }} />}
             {used && <p className="small muted">Se usa en entrenos o rutinas: se puede archivar, pero no borrar.</p>}
           </>
         )}

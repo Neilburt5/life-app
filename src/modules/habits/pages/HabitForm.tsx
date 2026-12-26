@@ -296,7 +296,7 @@ function HabitEditor({ existing, defaultColor }: { existing?: Habit; defaultColo
             <button type="button" className="btn btn-secondary" onClick={async () => { await habitsRepo.setArchived(existing.id, !existing.archived); if (existing.archived) navigate(-1); else navigate('/habitos', { replace: true }); }}>
               {existing.archived ? 'Recuperar hábito' : 'Archivar (conserva el historial)'}
             </button>
-            <DeleteButton label="Borrar hábito e historial" onConfirm={async () => { await habitsRepo.deleteHabit(existing.id); navigate('/habitos', { replace: true }); }} />
+            <DeleteButton undo="Hábito borrado" label="Borrar hábito e historial" onConfirm={async () => { await habitsRepo.deleteHabit(existing.id); navigate('/habitos', { replace: true }); }} />
           </>
         )}
       </div>

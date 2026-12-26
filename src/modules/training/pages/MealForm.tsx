@@ -101,7 +101,7 @@ function MealEditor({ existing, defaultDay }: { existing?: Meal; defaultDay: str
       <div className="form-actions">
         <button type="button" className="btn btn-primary" disabled={busy} onClick={save}>{existing ? 'Guardar cambios' : 'Guardar comida'}</button>
         {existing && <SaveAsUsual meal={existing} />}
-        {existing && <DeleteButton label="Borrar comida" onConfirm={async () => { await trainingRepo.deleteMeal(existing.id); navigate(-1); }} />}
+        {existing && <DeleteButton undo="Comida borrada" label="Borrar comida" onConfirm={async () => { await trainingRepo.deleteMeal(existing.id); navigate(-1); }} />}
       </div>
     </div>
   );

@@ -13,10 +13,11 @@ import { describeSet, isSetComplete, setColumns, setNumbers } from '../domain/se
 import type { Exercise, Workout, WorkoutExercise, WorkoutSet } from '../domain/types';
 import { formatDuration, formatVolume } from '../domain/units';
 import {
-  addExercises, addSetTo, moveExercise, patchExercise, patchSet, removeExercise, removeSet, REST_CHOICES, setCounts,
+  addExercises, addSetTo, moveExercise, patchExercise, patchSet, removeExercise, removeSet, restoreExercise, restoreSet, REST_CHOICES, setCounts,
 } from '../domain/workout';
 import { useRest } from '../hooks/useRest';
 import { useTrainingData, type TrainingData } from '../hooks/useTrainingData';
+import { offerUndo } from '../../../data/undo';
 
 const newId = () => crypto.randomUUID();
 
@@ -141,7 +142,12 @@ function LiveEditor({ initial, data }: { initial: Workout; data: TrainingData })
             <div className="ex-card-foot">
               <button type="button" className="chip" onClick={() => update((cur) => addSetTo(cur, ex.id, newId))}>+ Serie</button>
               {ex.sets.length > 0 && !ex.sets[ex.sets.length - 1].done && (
-                <button type="button" className="chip" onClick={() => update((cur) => removeSet(cur, ex.id, ex.sets[ex.sets.length - 1].id))}>− Serie</button>
+                <button type="button" className="chip" onClick={() => {
+                  const index = ex.sets.length - 1;
+                  const set = ex.sets[index];
+                  update((cur) => removeSet(cur, ex.id, set.id));
+                  offerUndo('Serie quitada', () => update((cur) => restoreSet(cur, ex.id, set, index)));
+                }}>− Serie</button>
               )}
               <label className="rest-select">
                 Descanso
@@ -150,7 +156,11 @@ function LiveEditor({ initial, data }: { initial: Workout; data: TrainingData })
                 </select>
               </label>
             </div>
-            <RemoveExercise onConfirm={() => update((cur) => removeExercise(cur, ex.id))} />
+            <RemoveExercise onConfirm={() => {
+              const index = w.exercises.findIndex((e) => e.id === ex.id);
+              update((cur) => removeExercise(cur, ex.id));
+              offerUndo('Ejercicio quitado', () => update((cur) => restoreExercise(cur, ex, index)));
+            }} />
           </article>
         );
       })}

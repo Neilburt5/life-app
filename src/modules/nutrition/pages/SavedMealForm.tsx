@@ -64,7 +64,7 @@ function SavedMealEditor({ existing }: { existing?: SavedMeal }) {
       <Errors errors={errors} />
       <div className="form-actions">
         <button type="button" className="btn btn-primary" onClick={() => void save()}>{existing ? 'Guardar cambios' : 'Guardar comida habitual'}</button>
-        {existing && <DeleteButton label="Borrar de Mis comidas" onConfirm={async () => { await nutritionRepo.deleteSavedMeal(existing.id); navigate(-1); }} />}
+        {existing && <DeleteButton undo="Comida guardada borrada" label="Borrar de Mis comidas" onConfirm={async () => { await nutritionRepo.deleteSavedMeal(existing.id); navigate(-1); }} />}
       </div>
     </div>
   );

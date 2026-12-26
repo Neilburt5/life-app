@@ -134,6 +134,16 @@ export function removeSet(w: Workout, exId: string, setId: string): Workout {
   return mapExercise(w, exId, (e) => ({ ...e, sets: e.sets.filter((s) => s.id !== setId) }));
 }
 
+/** Undo of removeSet: puts the set back at its old position (or last, if the list got shorter). */
+export function restoreSet(w: Workout, exId: string, set: WorkoutSet, index: number): Workout {
+  return mapExercise(w, exId, (e) => {
+    if (e.sets.some((s) => s.id === set.id)) return e;
+    const sets = [...e.sets];
+    sets.splice(Math.min(index, sets.length), 0, set);
+    return { ...e, sets };
+  });
+}
+
 export function patchExercise(w: Workout, exId: string, patch: Partial<Pick<WorkoutExercise, 'restSec' | 'note'>>): Workout {
   return mapExercise(w, exId, (e) => ({ ...e, ...patch }));
 }
@@ -148,6 +158,14 @@ export function addExercises(w: Workout, exerciseIds: string[], newId: NewId, re
 
 export function removeExercise(w: Workout, exId: string): Workout {
   return { ...w, exercises: w.exercises.filter((e) => e.id !== exId) };
+}
+
+/** Undo of removeExercise: puts the exercise back at its old position. */
+export function restoreExercise(w: Workout, exercise: WorkoutExercise, index: number): Workout {
+  if (w.exercises.some((e) => e.id === exercise.id)) return w;
+  const exercises = [...w.exercises];
+  exercises.splice(Math.min(index, exercises.length), 0, exercise);
+  return { ...w, exercises };
 }
 
 export function moveExercise(w: Workout, index: number, delta: -1 | 1): Workout {

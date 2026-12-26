@@ -123,7 +123,7 @@ function TradeEditor({ trade: t, setups }: { trade: Trade; setups: string[] }) {
         <button type="button" className="btn btn-primary" onClick={() => void save()}>Guardar</button>
         {t.source === 'manual' && !closed && <CloseManual trade={t} />}
         {t.source === 'manual' && (
-          <DeleteButton label="Borrar operación" onConfirm={async () => { await tradingRepo.deleteManualTrade(t.fillIds, t.id); navigate('/inversiones', { replace: true }); }} />
+          <DeleteButton undo="Operación borrada" label="Borrar operación" onConfirm={async () => { await tradingRepo.deleteManualTrade(t.fillIds, t.id); navigate('/inversiones', { replace: true }); }} />
         )}
       </div>
     </div>

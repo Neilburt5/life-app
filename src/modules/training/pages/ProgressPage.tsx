@@ -122,7 +122,7 @@ function BodyWeightPanel({ data }: { data: TrainingData }) {
       <Errors errors={errors} />
       {saved && <p className="notice">Guardado: {formatKg(grams ?? 0)} kg el {formatDayLong(day)}.</p>}
       <button type="button" className="btn btn-primary" onClick={save}>{existing ? 'Corregir peso de ese día' : 'Guardar peso'}</button>
-      {existing && <DeleteButton label="Borrar el peso de ese día" onConfirm={async () => { await trainingRepo.deleteBodyWeight(day); setGrams(null); }} />}
+      {existing && <DeleteButton undo="Peso borrado" label="Borrar el peso de ese día" onConfirm={async () => { await trainingRepo.deleteBodyWeight(day); setGrams(null); }} />}
     </section>
   );
 }

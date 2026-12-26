@@ -147,7 +147,7 @@ function TransactionEditor({ existing, accounts }: { existing?: Transaction; acc
         <button type="button" className="btn btn-primary" disabled={saving} onClick={save}>
           {existing ? 'Guardar cambios' : 'Guardar'}
         </button>
-        {existing && <DeleteButton onConfirm={remove} label="Borrar movimiento" />}
+        {existing && <DeleteButton undo="Movimiento borrado" onConfirm={remove} label="Borrar movimiento" />}
       </div>
     </div>
   );

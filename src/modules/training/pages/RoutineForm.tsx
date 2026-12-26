@@ -131,7 +131,7 @@ function RoutineEditor({ existing, custom, exercise }: { existing?: Routine; cus
         {existing && (
           <>
             <button type="button" className="btn btn-secondary" onClick={async () => { const copyId = await trainingRepo.duplicateRoutine(existing.id); navigate(`/entreno/rutina/${copyId}`, { replace: true }); }}>Duplicar rutina</button>
-            <DeleteButton label="Borrar rutina (los entrenos se conservan)" onConfirm={async () => { await trainingRepo.deleteRoutine(existing.id); navigate('/entreno', { replace: true }); }} />
+            <DeleteButton undo="Rutina borrada" label="Borrar rutina (los entrenos se conservan)" onConfirm={async () => { await trainingRepo.deleteRoutine(existing.id); navigate('/entreno', { replace: true }); }} />
           </>
         )}
       </div>

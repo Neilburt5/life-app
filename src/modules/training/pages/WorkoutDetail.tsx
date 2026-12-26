@@ -75,7 +75,7 @@ export function WorkoutDetail() {
 
       {w.note && <p className="muted">{w.note}</p>}
 
-      <DeleteButton label="Borrar entreno" onConfirm={async () => { await trainingRepo.deleteWorkout(w.id); navigate('/entreno/historial', { replace: true }); }} />
+      <DeleteButton undo="Entreno borrado" label="Borrar entreno" onConfirm={async () => { await trainingRepo.deleteWorkout(w.id); navigate('/entreno/historial', { replace: true }); }} />
     </div>
   );
 }

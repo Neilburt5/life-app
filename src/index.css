@@ -434,6 +434,25 @@ a.nav-chevron { width: 44px; height: 44px; margin: -10px -14px -10px 0; }
 .banner button { min-height: 44px; padding: 0 14px; font-weight: 700; border: 0; border-radius: 10px; background: var(--card); color: var(--ink); }
 .banner button.secondary { background: var(--banner-secondary); color: var(--hero-ink); }
 
+/* "Deshacer" after a delete (T82): rises from the tab bar, leaves the same way. A transition, not keyframes,
+   so a second delete while it is leaving just turns it around. */
+.undo-toast {
+  position: fixed; z-index: 21; left: 12px; right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--tabbar-h));
+  display: flex; gap: 8px; align-items: center;
+  padding: 8px 8px 8px 16px; background: var(--hero-bg); color: var(--hero-ink); border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(var(--shadow-rgb), 0.22);
+  view-transition-name: undo-toast;
+  transition: transform var(--dur-move) var(--ease-out), opacity var(--dur-move) var(--ease-out);
+}
+.undo-toast span { flex: 1; font-weight: 600; }
+.undo-toast button { min-height: 44px; padding: 0 16px; font-weight: 700; border: 0; border-radius: 10px; background: var(--card); color: var(--ink); transition: transform var(--dur-press) var(--ease-out); }
+.undo-toast button:active { transform: scale(0.97); }
+.undo-toast[data-open='false'] { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+@starting-style {
+  .undo-toast[data-open='true'] { transform: translateY(calc(100% + 24px)); opacity: 0; }
+}
+
 /* Fine details: screens fade in, rows and buttons answer the touch. */
 .screen { animation: screen-in 0.18s ease-out; }
 @keyframes screen-in { from { opacity: 0; } to { opacity: 1; } }
