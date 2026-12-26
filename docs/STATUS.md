@@ -19,10 +19,10 @@
 | 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done, Worker deployed; checked on the iPhone |
 | 15 | UI polish from the iPhone sweep + `/impeccable audit` (15/20): touch targets, inputs, notices, money sign, lazy SheetJS | Done, checked on the iPhone |
 | 16 | Motion (press, sliding indicators, slides, counters, morphing icons, undo, sorting, drag) + Finanzas bento with glass, mesh and parallax ledger; glass and drawn backdrops in every section | Done, checked on the iPhone |
-| 17 | Widget on the iPad: extra-large layout, iPad steps in Ajustes | Done, waiting for iPad check |
-| 18 | Two layouts: iPhone "pocket" (everything, ordered for quick capture) and iPad extended (sidebar, multi-column, list + detail) | Done, waiting for iPhone and iPad check |
-| 19 | Sync iPhone ↔ iPad, end-to-end encrypted through the owner's Worker; no photos | Done, waiting for iPhone and iPad check |
-| 20 | Guitar (iPad only): chord library, change practice with metronome, progress | Done, waiting for iPad check |
+| 17 | Widget on the iPad: extra-large layout, iPad steps in Ajustes | Done, checked on the iPad |
+| 18 | Two layouts: iPhone "pocket" (everything, ordered for quick capture) and iPad extended (sidebar, multi-column, list + detail) | Done, checked on the iPhone and iPad |
+| 19 | Sync iPhone ↔ iPad, end-to-end encrypted through the owner's Worker; no photos | Done, checked on the iPhone and iPad |
+| 20 | Guitar (iPad only): chord library, change practice with metronome, progress | Done, checked on the iPad |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
 
@@ -149,32 +149,32 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] 334 tests
 - [x] Owner check on the iPhone
 
-## Phase 20 — done (2026-12-26), waiting for iPad check
+## Phase 20 — done (2026-12-26), checked on the iPad
 - [x] Chord library built from theory (84 chords, open and barre voicings), checked by tests; chord boxes with fingers and the root in colour; strum sound (T93)
 - [x] Practicar: pick 2–4 chords, rounds of changes with lead-in, optional metronome that lights the chord to play, count and records per set
 - [x] Progreso: streak, chart of the best changes per minute per day, rounds with two-tap delete and undo
 - [x] Habit source "Guitarra", Tu semana block, backup v13, Excel GUITARRA, sync; iPad side bar and Más on the iPad
 - [x] 449 tests; sweeps at iPad 820 × 1180 and 1180 × 820 and iPhone 390 px, light and dark: no overflow, no console errors; a full round driven in the browser
-- [ ] Owner check on the iPad
+- [x] Owner check on the iPad (2026-12-26)
 
-## Phase 19 — done (2026-12-26), waiting for iPhone and iPad check
+## Phase 19 — done (2026-12-26), checked on the iPhone and iPad
 - [x] Worker: encrypted change log in D1 (`/v/<vault>`), deployed to the owner's account; local and remote smoke tests, test data removed
 - [x] App: change tracking (DB version 14), hybrid clock, AES-GCM batches, last-write-wins merge, Ajustes → Sincronizar with pairing code (T92)
 - [x] 431 tests (two devices against an in-memory vault: pairing, merge, edits, deletes, ciphertext only, offline); end-to-end in two browsers against the real Worker
-- [ ] Owner check on the iPhone and the iPad
+- [x] Owner check on the iPhone and the iPad (2026-12-26)
 
-## Phase 18 — done (2026-12-26), waiting for iPhone and iPad check
+## Phase 18 — done (2026-12-26), checked on the iPhone and iPad
 - [x] Step 1: layout by the window; iPad side bar (rail of icons upright), hubs in two columns, Finanzas bento in four, forms in a 720 px column, fixed bars over the content (T89)
 - [x] Step 2: list and detail side by side on the iPad on its side: Movimientos, Historial, Mazos, Inversiones (T90)
 - [x] Step 3: pocket iPhone: analysis and import screens as rows of their section, quick capture on Hoy, device-aware copy (T91)
 - [x] 415 tests; sweeps at iPhone 390 px, iPad 820 × 1180 and 1180 × 820, light and dark: no overflow, no console errors
-- [ ] Owner check on the iPhone and the iPad
+- [x] Owner check on the iPhone and the iPad (2026-12-26)
 
-## Phase 17 — done (2026-12-26), waiting for iPad check
+## Phase 17 — done (2026-12-26), checked on the iPad
 - [x] Extra-large widget (iPad only): three columns, every habit with its time, workout, kcal and protein vs goal, Chinese split, spending with budget and income; iPad preview is extra-large (T88)
 - [x] Ajustes → Widget: "Poner el widget en el iPad", and the unactivated screen says not to activate on the iPad
 - [x] 415 tests (Scriptable fake: extra-large, iPad preview)
-- [ ] Owner check on the iPad
+- [x] Owner check on the iPad (2026-12-26)
 
 ## Phase 16 — done (2026-12-26), checked on the iPhone
 Owner's choices: new look in Finanzas first, own line drawings, deletes keep two taps + Deshacer, counters also on open (T81).
