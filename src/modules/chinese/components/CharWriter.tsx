@@ -1,5 +1,6 @@
 import HanziWriter from 'hanzi-writer';
 import { useEffect, useRef, useState } from 'react';
+import { useActiveTheme } from '../../../shared/theme';
 import { strokeStore } from '../data/strokes';
 import type { WriteMode } from '../domain/writing';
 
@@ -25,6 +26,7 @@ export function CharWriter({ char, mode, size, replay = 0, onDone }: { char: str
   const writer = useRef<HanziWriter | null>(null);
   const done = useRef(onDone);
   const [state, setState] = useState<LoadState>('loading');
+  const theme = useActiveTheme();
 
   useEffect(() => {
     done.current = onDone;
@@ -88,6 +90,16 @@ export function CharWriter({ char, mode, size, replay = 0, onDone }: { char: str
       el.innerHTML = '';
     };
   }, [char, mode, size]);
+
+  // Light/dark switched while writing: recolour in place, keeping the strokes already drawn.
+  useEffect(() => {
+    const w = writer.current;
+    if (!w) return;
+    void w.updateColor('strokeColor', cssVar('--ink', '#1d1b17'));
+    void w.updateColor('outlineColor', cssVar('--line-strong', '#cdc3b2'));
+    void w.updateColor('highlightColor', cssVar('--accent', '#5b8c46'));
+    void w.updateColor('drawingColor', cssVar('--accent-chinese', '#b0663c'));
+  }, [theme]);
 
   useEffect(() => {
     if (replay > 0 && mode === 'watch' && state === 'ready') void writer.current?.animateCharacter();

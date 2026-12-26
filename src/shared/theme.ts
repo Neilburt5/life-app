@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 /**
  * Light / dark appearance (T60). A device preference in localStorage, not in the backup:
@@ -39,6 +39,17 @@ export function applyTheme(pref: ThemePref = readPref()): void {
 export function watchSystemTheme(): void {
   media().addEventListener('change', () => applyTheme());
   applyTheme();
+}
+
+function subscribeTheme(onChange: () => void): () => void {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  return () => observer.disconnect();
+}
+
+/** The theme on screen right now, for code that paints with JS (canvas, SVG libraries) instead of CSS. */
+export function useActiveTheme(): Theme {
+  return useSyncExternalStore(subscribeTheme, () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'));
 }
 
 export function useThemePref(): [ThemePref, (pref: ThemePref) => void] {
