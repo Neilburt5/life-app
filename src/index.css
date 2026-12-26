@@ -197,6 +197,8 @@ span.hero-before { display: block; margin-top: 10px; }
 .week-stat dd { margin: 2px 0 0; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .week-stat dd.small { font-size: 0.8rem; font-weight: 400; }
 .week-trend { color: var(--ink-soft); font-weight: 600; }
+.week-note { margin: 10px 0 0; }
+.week-subhead { margin: 10px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.95rem; font-weight: 700; }
 
 .month-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin: 0; }
 .month-grid dt, .strip dt { font-size: 0.82rem; color: var(--ink-soft); }
@@ -293,6 +295,7 @@ p { text-wrap: pretty; }
 /* The pill stays 36 px tall but its touch area reaches 44 px. */
 .btn-small::after { content: ''; position: absolute; inset: -4px 0; }
 .btn-small:disabled { opacity: 0.45; }
+.btn-small.quiet { background: var(--sunken); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 
 /* ---------- Forms ---------- */
 .form-screen { gap: 20px; }

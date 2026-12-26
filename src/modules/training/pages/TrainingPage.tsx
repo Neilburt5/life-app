@@ -8,7 +8,6 @@ import { workoutSeconds } from '../domain/metrics';
 import { formatDuration } from '../domain/units';
 import { describeDays, describeRoutine, move, routinesForDay } from '../domain/workout';
 import { useTrainingData } from '../hooks/useTrainingData';
-import { joinParts } from '../../../shared/text';
 
 /** Entrenar: today's routine, the routine list and the exercise library. */
 export function TrainingPage() {
@@ -21,7 +20,8 @@ export function TrainingPage() {
     await trainingRepo.startWorkout(routineId);
     navigate('/entreno/en-curso');
   };
-  const startButton = (routineId: string) => !active && <button type="button" className="btn-small" onClick={() => start(routineId)}>Empezar</button>;
+  /** Today's routine gets the strong button; the rest of the list a quiet one, so only one call to action stands out. */
+  const startButton = (routineId: string, quiet = false) => !active && <button type="button" className={quiet ? 'btn-small quiet' : 'btn-small'} onClick={() => start(routineId)}>Empezar</button>;
   const todays = routinesForDay(routines, todayIso());
   const ownCount = custom.filter((e) => !e.archived).length;
 
@@ -66,9 +66,10 @@ export function TrainingPage() {
               <li key={r.id} className="routine-row">
                 <Link to={`/entreno/rutina/${r.id}`} className="routine-main">
                   <span className="tx-title">{r.name}</span>
-                  <span className="tx-sub">{joinParts(describeDays(r.days), describeRoutine(r))}</span>
+                  <span className="tx-sub">{describeDays(r.days)}</span>
+                  <span className="tx-sub">{describeRoutine(r)}</span>
                 </Link>
-                {startButton(r.id)}
+                {startButton(r.id, true)}
                 <div className="reorder">
                   <button type="button" className="icon-btn" disabled={i === 0} onClick={() => reorder(i, -1)} aria-label={`Subir ${r.name}`}>↑</button>
                   <button type="button" className="icon-btn" disabled={i === routines.length - 1} onClick={() => reorder(i, 1)} aria-label={`Bajar ${r.name}`}>↓</button>

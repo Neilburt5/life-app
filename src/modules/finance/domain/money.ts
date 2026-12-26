@@ -15,14 +15,17 @@ const eurShort = new Intl.NumberFormat('es-ES', {
   useGrouping: 'always',
 });
 
-/** 123456 -> "1.234,56 €" */
+/** Intl writes a hyphen; money always shows the true minus sign "−". */
+const minus = (text: string): string => text.replace('-', '−');
+
+/** 123456 -> "1.234,56 €"; -500 -> "−5,00 €" */
 export function formatMoney(cents: Cents): string {
-  return eur.format(cents / 100);
+  return minus(eur.format(cents / 100));
 }
 
 /** 123456 -> "1.235 €" (for compact places like charts). */
 export function formatMoneyShort(cents: Cents): string {
-  return eurShort.format(Math.round(cents / 100));
+  return minus(eurShort.format(Math.round(cents / 100)));
 }
 
 /** Adds an explicit sign: "+12,00 €" / "−12,00 €". */

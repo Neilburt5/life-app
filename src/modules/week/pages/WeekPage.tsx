@@ -109,10 +109,10 @@ function Training({ now, before, name }: BlockProps & { name: (id: string) => st
         <Stat label={t.planned ? `Entrenos (de ${t.planned})` : 'Entrenos'} now={t.done} before={b?.done} format={String} />
         <Stat label="Récords" now={t.records} before={b?.records} format={String} />
       </dl>
-      {t.recordExercises.length > 0 && <p className="small">Récords en {t.recordExercises.map(name).join(', ')}.</p>}
+      {t.recordExercises.length > 0 && <p className="small muted week-note">Récords en {t.recordExercises.map(name).join(', ')}.</p>}
       {t.setsByMuscle.length > 0 && (
         <>
-          <h3 className="small muted">Series por grupo muscular</h3>
+          <h3 className="week-subhead">Series por grupo muscular</h3>
           <dl className="week-stats">
             {t.setsByMuscle.map((m) => (
               <Stat key={m.muscle} label={MUSCLE_LABELS[m.muscle]} now={m.sets} format={String}

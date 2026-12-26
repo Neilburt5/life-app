@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { centsToInput, formatMoney, formatSigned, parseMoney } from '../../src/modules/finance/domain/money';
+import { centsToInput, formatMoney, formatMoneyShort, formatSigned, parseMoney } from '../../src/modules/finance/domain/money';
 
 describe('parseMoney', () => {
   it.each([
@@ -27,5 +27,12 @@ describe('format', () => {
   it('input round trip', () => {
     expect(centsToInput(1250)).toBe('12,50');
     expect(parseMoney(centsToInput(123405))).toBe(123405);
+  });
+});
+
+describe('formatMoney sign', () => {
+  it('writes negatives with the true minus sign', () => {
+    expect(formatMoney(-16633)).toBe('−166,33\u00a0€');
+    expect(formatMoneyShort(-123456)).toBe('−1.235\u00a0€');
   });
 });

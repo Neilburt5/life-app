@@ -1,4 +1,8 @@
+import { useEffect } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
+
+/** "Listo sin conexión" is only news: it goes away by itself after this long. */
+const OFFLINE_NOTICE_MS = 4000
 
 export function UpdatePrompt() {
   const {
@@ -6,6 +10,12 @@ export function UpdatePrompt() {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
   } = useRegisterSW()
+
+  useEffect(() => {
+    if (!offlineReady || needRefresh) return
+    const timer = window.setTimeout(() => setOfflineReady(false), OFFLINE_NOTICE_MS)
+    return () => window.clearTimeout(timer)
+  }, [offlineReady, needRefresh, setOfflineReady])
 
   if (!offlineReady && !needRefresh) return null
 
