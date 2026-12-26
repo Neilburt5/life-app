@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Chips, Loading, PageHeader } from '../../../shared/ui';
-import { describeExercise, isLibraryId, LIBRARY, MUSCLE_LABELS, MUSCLES, searchExercises } from '../domain/catalog';
+import { describeExercise, groupByInitial, isLibraryId, LIBRARY, MUSCLE_LABELS, MUSCLES, searchExercises } from '../domain/catalog';
 import type { Muscle } from '../domain/types';
 import { useTrainingData } from '../hooks/useTrainingData';
 
@@ -26,8 +26,15 @@ export function ExerciseLibrary() {
         <Chips<MuscleFilter> label="Grupo muscular" value={muscle} onChange={setMuscle} choices={[{ value: 'all', label: 'Todos' }, ...MUSCLES.map((m) => ({ value: m, label: MUSCLE_LABELS[m] }))]} />
       </div>
 
+      {results.length === 0 ? (
+        <ul className="nav-list">
+          <li className="nav-row muted">No hay ningún ejercicio con «{query}». Créalo con «Nuevo».</li>
+        </ul>
+      ) : groupByInitial(results).map((group) => (
+      <section key={group.letter} className="letter-group">
+      <h2 className="letter-head">{group.letter}</h2>
       <ul className="nav-list">
-        {results.map((e) => {
+        {group.items.map((e) => {
           const own = !isLibraryId(e.id);
           const text = (
             <span className="tx-text">
@@ -45,10 +52,9 @@ export function ExerciseLibrary() {
             </li>
           );
         })}
-        {results.length === 0 && (
-          <li className="nav-row muted">No hay ningún ejercicio con «{query}». Créalo con «Nuevo».</li>
-        )}
       </ul>
+      </section>
+      ))}
 
       {archived.length > 0 && (
         <section className="panel" aria-label="Archivados">

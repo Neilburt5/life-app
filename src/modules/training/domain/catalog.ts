@@ -189,6 +189,22 @@ export function searchExercises(exercises: Exercise[], query: string, muscle: Mu
     .sort((a, b) => a.name.localeCompare(b.name, 'es'));
 }
 
+/**
+ * Splits an already sorted list into sections by initial ("Á" goes with "A"), for the library's letter headers.
+ * Digits and symbols share the "#" section.
+ */
+export function groupByInitial<T extends { name: string }>(items: T[]): { letter: string; items: T[] }[] {
+  const groups: { letter: string; items: T[] }[] = [];
+  for (const item of items) {
+    const first = normalizeName(item.name).charAt(0).toUpperCase();
+    const letter = /[A-Z]/.test(first) ? first : '#';
+    const last = groups[groups.length - 1];
+    if (last && last.letter === letter) last.items.push(item);
+    else groups.push({ letter, items: [item] });
+  }
+  return groups;
+}
+
 /** What shows when an id is not found (an own exercise deleted from another device's backup). */
 export function unknownExercise(id: string): Exercise {
   return { id, name: 'Ejercicio desconocido', muscle: 'fullBody', equipment: 'other', logType: 'weightReps' };
