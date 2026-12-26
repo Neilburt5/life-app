@@ -8,16 +8,16 @@
 | 3 | Entreno, comidas, progreso | Done (confirmed on iPhone) |
 | 4 | Chino with Anki import | Done (confirmed on iPhone) |
 | 5 | Push reminders (Cloudflare Worker) | Done (confirmed on iPhone) |
-| 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Done, waiting for iPhone check |
-| 7 | Design: Home logo palette, dark mode, new icon and name, polish | Done, waiting for iPhone check |
+| 6 | Inversiones (day-trader-skill import, stats, link with Finanzas) | Done, checked on the iPhone |
+| 7 | Design: Home logo palette, dark mode, new icon and name, polish | Done, checked on the iPhone |
 | 8 | Nutrición: kcal and protein in meals, Mis comidas, daily goal, maintenance estimate | Done (confirmed on iPhone) |
 | 9 | Habits that tick themselves (sources) + "límite" habits (screen time, typed by hand) + reminder opens the habit | Done (confirmed on iPhone) |
-| 10 | Inversiones v2 (portfolio.json, R from max loss, events, manual trades, rate per trade, periods, drawdown, discipline, notes) | Done, waiting for iPhone check |
-| 11 | Salud via Shortcuts (steps, sleep, resting pulse, kcal), sleep ↔ performance, steps habit | Done, waiting for iPhone check |
-| 12 | Tu semana + Sunday push | Done, waiting for iPhone check |
-| 13 | Chino: stroke-order writing, "origen" field | Done, waiting for iPhone check |
-| 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done, Worker deployed; waiting for iPhone check |
-| 15 | UI polish from the iPhone sweep + `/impeccable audit` (15/20): touch targets, inputs, notices, money sign, lazy SheetJS | Done, waiting for iPhone check |
+| 10 | Inversiones v2 (portfolio.json, R from max loss, events, manual trades, rate per trade, periods, drawdown, discipline, notes) | Done, checked on the iPhone |
+| 11 | Salud via Shortcuts (steps, sleep, resting pulse, kcal), sleep ↔ performance, steps habit | Done, checked on the iPhone |
+| 12 | Tu semana + Sunday push | Done, checked on the iPhone |
+| 13 | Chino: stroke-order writing, "origen" field | Done, checked on the iPhone |
+| 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done, Worker deployed; checked on the iPhone |
+| 15 | UI polish from the iPhone sweep + `/impeccable audit` (15/20): touch targets, inputs, notices, money sign, lazy SheetJS | Done, checked on the iPhone |
 | 16 | Motion (press, sliding indicators, slides, counters, morphing icons, undo, sorting, drag) + Finanzas bento with glass, mesh and parallax ledger; glass and drawn backdrops in every section | Done, checked on the iPhone |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
@@ -85,16 +85,16 @@ Owner choices: skip reminders already done (habit done today, weekly quota met, 
 - [x] 223 tests
 - [x] Owner confirmed on the iPhone (2026-12-13)
 
-## Phase 6 — done (2026-12-13), waiting for iPhone check
+## Phase 6 — done (2026-12-13), checked on the iPhone
 Owner choices: real account into Finanzas → Patrimonio with a typed USD→EUR rate (paper never); Hoy card on days with closed trades; sections Diario · Estadísticas · Importar.
 - [x] Step 1: Dexie v7 (tradeFills, tradePlans) in the backup (schemaVersion 7) and Excel (OPERACIONES, EJECUCIONES, PLANES); reading broker.json / plan.json / timemachine.json; trades flat to flat, R from the plan, stats; tests
 - [x] Step 2: Importar (several files at once, account pre-selected from the file, only adds), Diario and Estadísticas with the Paper | Real switch; Inversiones active in Más
 - [x] Step 3: real account → Finanzas (Patrimonio), Hoy card
 - [x] 240 tests
-- [ ] Owner check on the iPhone
+- [x] Owner check on the iPhone
 
 
-## Phase 7 — done (2026-12-13), waiting for iPhone check
+## Phase 7 — done (2026-12-13), checked on the iPhone
 Owner choices: the logo's palette (warm black, cream, leaf green, gold) in light and dark; app renamed "Home"; icon = house mark without the word; polish of tabs and lists, buttons and cards, numbers and charts, fine details.
 - [x] Step 1: design audit with screenshots of 24 screens on demo data
 - [x] Step 2: every colour a CSS variable; charts take `var(--chart-*)`
@@ -102,7 +102,7 @@ Owner choices: the logo's palette (warm black, cream, leaf green, gold) in light
 - [x] Step 4: polish (tabs, Movimientos in one card, buttons, cards, chevrons, wrapping, figures, chart labels, motion)
 - [x] Step 5: name "Home", icons from the logo (`scripts/make-icons.ps1`), favicon, logo in Ajustes
 - [x] 244 tests
-- [ ] Owner check on the iPhone
+- [x] Owner check on the iPhone
 
 ## Phase 8 — done (2026-12-14)
 Owner choices: only days marked "Día completo" count in the estimate; paces lose 0.25/0.5/0.75, gain 0.25/0.5 kg per week.
@@ -124,7 +124,7 @@ Owner choice: a limit day with nothing logged is "sin apuntar" (grey): no streak
 - [x] 292 tests
 - [x] Owner confirmed on the iPhone (2026-12-13)
 
-## Phase 10 — done (2026-12-13), waiting for iPhone check
+## Phase 10 — done (2026-12-13), checked on the iPhone
 Owner choice: Finanzas shows the last real portfolio.json (cash + shares at cost) at its import rate (a).
 - [x] Step 1: Dexie v10 / backup v10: fills source + rate, tradeDecisions, tradeNotes, tradePortfolios, tradeSettings; Excel EVENTOS, CARTERA, new OPERACIONES columns (T69)
 - [x] Step 2: import broker.json decisions (approvals with max loss, events), portfolio.json, EUR/USD rate at import (pre-filled with the last one)
@@ -133,9 +133,9 @@ Owner choice: Finanzas shows the last real portfolio.json (cash + shares at cost
 - [x] Step 5: Estadísticas: Semana · Mes · Todo with ‹ ›, EUR total, max drawdown, Disciplina panel, editable limits (5 $ / 15 $ / 3, 09:45–15:30 New York)
 - [x] Step 6: "Trading (real)" in Finanzas from the last real portfolio.json, updated on each import (T71)
 - [x] 316 tests
-- [ ] Owner check on the iPhone
+- [x] Owner check on the iPhone
 
-## Phase 11 — done (2026-12-13), waiting for iPhone check
+## Phase 11 — done (2026-12-13), checked on the iPhone
 Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to set up and matter less); the screen hides measures that never arrive.
 - [x] Step 1: Dexie v11 / backup v11: `healthDays`; Excel SALUD; habit source "pasos ≥ N" (T72)
 - [x] Step 2: salud.txt reader (shared Shortcuts date/line reader with Apple Pay; last line of a day wins; flexible numbers and sleep units) and import that updates only the days in the file
@@ -143,7 +143,7 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] Step 4: a workout shows the night's sleep; Salud compares workouts after ≥ 7 h with the rest (volume, length, records)
 - [x] Step 5: steps habit (form chip "Pasos", ticks itself from the imported steps)
 - [x] 334 tests
-- [ ] Owner check on the iPhone
+- [x] Owner check on the iPhone
 
 ## Phase 16 — done (2026-12-26), checked on the iPhone
 Owner's choices: new look in Finanzas first, own line drawings, deletes keep two taps + Deshacer, counters also on open (T81).
@@ -156,22 +156,22 @@ Owner's choices: new look in Finanzas first, own line drawings, deletes keep two
 - [x] Owner: glass goes to the other sections. Every section has its own drawing and tint (T86)
 - [x] 413 tests
 
-## Phase 15 — done (2026-12-26), waiting for iPhone check
+## Phase 15 — done (2026-12-26), checked on the iPhone
 Audit: iPhone 13 viewport, light + dark, 29 screens with the demo backup (playwright-skill); `/impeccable audit` by hand (its binary detector not run): 15/20. Owner approved the plan (T80).
 - [x] P1: Escribir no longer overflows (styled input + Practicar); Widget URL input styled; touch areas ≥ 44 px (chips, Volver, arrows, links, summaries, reorder; small pills keep 36 px with a 44 px hit area)
 - [x] P2: true minus "−" in all money; "Listo para usar sin conexión" closes after 4 s (it hid the study buttons); Tu semana training block spaced; routine list with quiet Empezar and days on their own line; SheetJS loaded only on export (main chunk 995 → 667 KB)
 - [x] P3: letter headers in the exercise library; the writing canvas recolours when light/dark changes
 - [x] 400 tests
-- [ ] Owner check on the iPhone
+- [x] Owner check on the iPhone
 
-## Phase 13 — done (2026-12-18), waiting for iPhone check
+## Phase 13 — done (2026-12-18), checked on the iPhone
 Owner choices: stroke data served from the app's own site; origin as free text; Arphic licence condition accepted (T77).
 - [x] Step 1: note "origen" (Dexie v12 / backup v12, form with suggestions, search, list, Excel, Anki = "Anki")
 - [x] Step 2: hanzi-writer + stroke data copied to `/life-app/strokes/` at build with ARPHICPL.TXT, Dexie v13 cache, prefetch of the notes' characters (T77)
 - [x] Step 3: Chino → Escribir: Ver · Con guía · Sin guía, from a note or any typed characters; credits and licence linked
 - [x] Step 4: optional "Escribir el hanzi" card per deck with a suggested grade (T78)
 - [x] 397 tests
-- [ ] Owner check on the iPhone
+- [x] Owner check on the iPhone
 
 ## Phase 14 — done (2026-12-17); the owner deploys the Worker, then checks on the iPhone
 - [x] Step 1: `buildSummary` (pure, reuses Hoy's functions) and the shared shape/check `sync-worker/src/protocol.ts`; under 8 KB (T75)
@@ -180,15 +180,15 @@ Owner choices: stroke data served from the app's own site; origin as free text; 
 - [x] Step 5: the widget itself in Scriptable (`widget/home-widget.js`; small, medium, large, lock screen), copied from Ajustes → Widget with step-by-step instructions and "¿No funciona?" (T76)
 - [x] 382 tests
 - [x] Worker deployed (2026-12-18): https://life-app-sync.life-app-push.workers.dev (KV `SUMMARIES`)
-- [ ] Owner activates it on the iPhone
-- [ ] Owner check on the iPhone
+- [x] Owner activates it on the iPhone
+- [x] Owner check on the iPhone
 
-## Phase 12 — done (2026-12-17), waiting for iPhone check
+## Phase 12 — done (2026-12-17), checked on the iPhone
 - [x] Step 1: weekly block per module (`<module>/domain/week.ts`) and `src/modules/week` composing them: the current week runs Monday–today against the same days of the week before, a past week Monday–Sunday against the whole week before; a block without data is hidden (T74)
 - [x] Step 2: `/semana` with a week switcher, neutral ↑/↓ and the value before; Hoy shows "Tu semana está lista" on Sundays and a quiet link the other days
 - [x] Step 3: Ajustes → Avisos → "Tu semana: aviso del domingo" (20:00 by default), opens `/semana`; no Worker change
 - [x] 343 tests
-- [ ] Owner check on the iPhone
+- [x] Owner check on the iPhone
 
 ## Brief updated (2026-12-13): gap against what is built
 The owner updated the brief (`docs/prompt.md`). Phases 0–7 stay done; these features are new or differ from what was built. Order approved by the owner (T64): see the phase table at the top.
