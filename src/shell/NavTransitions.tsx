@@ -22,7 +22,7 @@ export function NavTransitions() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = (e.target as Element | null)?.closest?.('a');
-      if (!link || link.target || link.hasAttribute('download') || link.closest('.tabbar, .sidebar, .subnav')) return;
+      if (!link || link.target || link.hasAttribute('download') || link.closest('.tabbar, .sidebar, .subnav, .split-list')) return;
       const href = link.getAttribute('href');
       if (!href?.startsWith('#/')) return;
       const to = href.slice(1);

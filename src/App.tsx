@@ -39,6 +39,7 @@ import { RouteBackdrop } from './shell/RouteBackdrop';
 import { UndoToast } from './shell/UndoToast';
 import { SettingsPage } from './shell/SettingsPage';
 import { Sidebar } from './shell/Sidebar';
+import { SplitLayout } from './shell/SplitLayout';
 import { TabBar } from './shell/TabBar';
 import { UpdatePrompt } from './shell/UpdatePrompt';
 import { PushSync } from './modules/reminders/hooks/usePush';
@@ -77,9 +78,12 @@ export default function App() {
           <Route path="/habitos/:id/editar" element={<HabitForm />} />
           <Route path="/entreno" element={<TrainingPage />} />
           <Route path="/entreno/en-curso" element={<LiveWorkout />} />
-          <Route path="/entreno/historial" element={<HistoryPage />} />
-          <Route path="/entreno/historial/:id" element={<WorkoutDetail />} />
-          <Route path="/entreno/historial/:id/editar" element={<WorkoutEdit />} />
+          {/* List and detail side by side on a wide iPad (T90). */}
+          <Route element={<SplitLayout listPath="/entreno/historial" list={<HistoryPage />} empty="Elige un entreno para verlo aquí." />}>
+            <Route path="/entreno/historial" element={null} />
+            <Route path="/entreno/historial/:id" element={<WorkoutDetail />} />
+            <Route path="/entreno/historial/:id/editar" element={<WorkoutEdit />} />
+          </Route>
           <Route path="/entreno/progreso" element={<ProgressPage />} />
           <Route path="/entreno/progreso/:exerciseId" element={<ExerciseProgress />} />
           <Route path="/entreno/fotos/comparar" element={<PhotoCompare />} />
@@ -98,9 +102,11 @@ export default function App() {
           <Route path="/entreno/rutina/nueva" element={<RoutineForm />} />
           <Route path="/entreno/rutina/:id" element={<RoutineForm />} />
           <Route path="/finanzas" element={<FinanceHome />} />
-          <Route path="/finanzas/movimientos" element={<Movements />} />
+          <Route element={<SplitLayout listPath="/finanzas/movimientos" list={<Movements />} empty="Elige un movimiento para verlo o editarlo aquí." />}>
+            <Route path="/finanzas/movimientos" element={null} />
+            <Route path="/finanzas/movimiento/:id" element={<TransactionForm />} />
+          </Route>
           <Route path="/finanzas/nuevo" element={<TransactionForm />} />
-          <Route path="/finanzas/movimiento/:id" element={<TransactionForm />} />
           <Route path="/finanzas/suscripciones" element={<Subscriptions />} />
           <Route path="/finanzas/suscripcion/nueva" element={<SubscriptionForm />} />
           <Route path="/finanzas/suscripcion/:id" element={<SubscriptionForm />} />
@@ -117,17 +123,21 @@ export default function App() {
           <Route path="/chino/escribir/:id" element={<WritePage />} />
           <Route path="/chino/estadisticas" element={<StatsPage />} />
           <Route path="/chino/importar" element={<ImportPage />} />
-          <Route path="/chino/mazos" element={<DecksPage />} />
+          <Route element={<SplitLayout listPath="/chino/mazos" list={<DecksPage />} empty="Elige un mazo para ver sus palabras aquí." />}>
+            <Route path="/chino/mazos" element={null} />
+            <Route path="/chino/mazo/:id" element={<DeckPage />} />
+            <Route path="/chino/mazo/:id/editar" element={<DeckForm />} />
+          </Route>
           <Route path="/chino/mazo/nuevo" element={<DeckForm />} />
-          <Route path="/chino/mazo/:id" element={<DeckPage />} />
-          <Route path="/chino/mazo/:id/editar" element={<DeckForm />} />
           <Route path="/chino/nota/nueva" element={<NoteForm />} />
           <Route path="/chino/nota/:id" element={<NoteForm />} />
-          <Route path="/inversiones" element={<TradingJournal />} />
+          <Route element={<SplitLayout listPath="/inversiones" list={<TradingJournal />} empty="Elige una operación para verla aquí." />}>
+            <Route path="/inversiones" element={null} />
+            <Route path="/inversiones/operacion/:id" element={<TradingTrade />} />
+          </Route>
           <Route path="/inversiones/estadisticas" element={<TradingStats />} />
           <Route path="/inversiones/importar" element={<TradingImport />} />
           <Route path="/inversiones/nueva" element={<TradingManual />} />
-          <Route path="/inversiones/operacion/:id" element={<TradingTrade />} />
           <Route path="/ajustes" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

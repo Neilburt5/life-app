@@ -1184,3 +1184,21 @@ a.tile:active { transform: scale(0.98); }
   .tile-hero, .bento-title { grid-column: 1 / -1; }
   .tile-wide:not(.tile-hero) { grid-column: span 2; }
 }
+
+/* List and detail side by side (T90): the list keeps its own scroll on the left. */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .split { display: grid; grid-template-columns: minmax(340px, 410px) minmax(0, 1fr); gap: 28px; align-items: start; max-width: 1120px; margin-inline: auto; }
+  .split-list {
+    position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px);
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px);
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+    margin: -12px -8px 0; padding: 12px 8px 24px;
+  }
+  .split-list::-webkit-scrollbar { display: none; }
+  .split .screen { max-width: none; }
+  /* Two headers on screen: neither flies on its own during a transition (names must be unique). */
+  .split .page-header, .split .month-switcher { view-transition-name: none; }
+  .split-empty { display: grid; place-items: center; min-height: 60vh; padding: 24px; text-align: center; border: 1px dashed var(--line-strong); border-radius: 18px; }
+  /* The open item: a quiet pill behind its row. */
+  .split-list a[aria-current='page']:not(.subnav-item) { background: var(--sunken); border-radius: 12px; box-shadow: 0 0 0 6px var(--sunken); }
+}
