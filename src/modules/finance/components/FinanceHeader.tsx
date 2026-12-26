@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { SectionTabs } from '../../../shared/SectionTabs';
 import { PageHeader } from '../../../shared/ui';
 
 const sections = [
@@ -14,13 +15,13 @@ export function FinanceHeader({ action, canAdd = true }: { action?: ReactNode; c
   return (
     <>
       <PageHeader title="Finanzas" action={action} />
-      <nav className="subnav" aria-label="Secciones de Finanzas">
+      <SectionTabs label="Secciones de Finanzas">
         {sections.map((s) => (
           <NavLink key={s.to} to={s.to} end={s.end} replace className="subnav-item">
             {s.label}
           </NavLink>
         ))}
-      </nav>
+      </SectionTabs>
       {canAdd && (
         <Link to="/finanzas/nuevo" className="fab" aria-label="Añadir movimiento">
           +

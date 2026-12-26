@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { slideNavigate } from '../../../shared/motion';
 import { addDays, formatDayShort, isIsoDay, todayIso, weekStart, type IsoDay } from '../../../shared/dates';
 import { Loading, PageHeader } from '../../../shared/ui';
 import { formatMoney } from '../../finance/domain/money';
@@ -36,9 +37,9 @@ export function WeekPage() {
     <div className="screen">
       <PageHeader title="Tu semana" back />
       <div className="month-switcher">
-        <button type="button" onClick={() => setMonday(addDays(monday, -7))} aria-label="Semana anterior">‹</button>
+        <button type="button" onClick={() => slideNavigate('back', () => setMonday(addDays(monday, -7)))} aria-label="Semana anterior">‹</button>
         <span>{week.isCurrent ? 'Esta semana' : `${formatDayShort(week.monday)} – ${formatDayShort(week.sunday)}`}</span>
-        <button type="button" disabled={week.isCurrent} onClick={() => setMonday(addDays(monday, 7))} aria-label="Semana siguiente">›</button>
+        <button type="button" disabled={week.isCurrent} onClick={() => slideNavigate('forward', () => setMonday(addDays(monday, 7)))} aria-label="Semana siguiente">›</button>
       </div>
       <p className="muted small">
         {week.isCurrent && week.now.to !== week.sunday

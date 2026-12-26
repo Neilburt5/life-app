@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { slideTransition } from '../../../shared/motion';
 import { CHART_TRADING } from '../../../shared/charts/colors';
 import { LineChart } from '../../../shared/charts/LineChart';
 import { formatDayShort, formatMonth, parseIsoDay, todayIso, toIsoDay } from '../../../shared/dates';
@@ -72,9 +73,9 @@ export function StatsPage() {
       <Segmented label="Periodo" value={period} onChange={choose} choices={PERIODS} />
       {period !== 'all' && (
         <div className="period-nav">
-          <button type="button" className="btn-small" aria-label="Periodo anterior" onClick={() => setOffset(offset - 1)}>‹</button>
+          <button type="button" className="btn-small" aria-label="Periodo anterior" onClick={() => slideTransition('back', () => setOffset(offset - 1))}>‹</button>
           <span className="period-title">{periodTitle(range, today)}</span>
-          <button type="button" className="btn-small" aria-label="Periodo siguiente" disabled={offset >= 0} onClick={() => setOffset(offset + 1)}>›</button>
+          <button type="button" className="btn-small" aria-label="Periodo siguiente" disabled={offset >= 0} onClick={() => slideTransition('forward', () => setOffset(offset + 1))}>›</button>
         </div>
       )}
 

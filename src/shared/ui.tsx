@@ -1,13 +1,15 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { addDays, formatDayLong, formatMonth, shiftMonth, type IsoDay } from './dates';
+import { slideNavigate, slideTransition } from './motion';
+import { useSlidingIndicator } from './useSlidingIndicator';
 
 export function PageHeader({ title, back, action }: { title: string; back?: boolean; action?: ReactNode }) {
   const navigate = useNavigate();
   return (
     <header className="page-header">
       {back && (
-        <button type="button" className="back" onClick={() => navigate(-1)} aria-label="Volver">
+        <button type="button" className="back" onClick={() => slideNavigate('back', () => navigate(-1))} aria-label="Volver">
           ‹
         </button>
       )}
@@ -20,9 +22,9 @@ export function PageHeader({ title, back, action }: { title: string; back?: bool
 export function MonthSwitcher({ month, onChange }: { month: string; onChange: (m: string) => void }) {
   return (
     <div className="month-switcher">
-      <button type="button" onClick={() => onChange(shiftMonth(month, -1))} aria-label="Mes anterior">‹</button>
+      <button type="button" onClick={() => slideTransition('back', () => onChange(shiftMonth(month, -1)))} aria-label="Mes anterior">‹</button>
       <span>{formatMonth(month)}</span>
-      <button type="button" onClick={() => onChange(shiftMonth(month, 1))} aria-label="Mes siguiente">›</button>
+      <button type="button" onClick={() => slideTransition('forward', () => onChange(shiftMonth(month, 1)))} aria-label="Mes siguiente">›</button>
     </div>
   );
 }
@@ -32,9 +34,9 @@ export function DaySwitcher({ day, onChange, max }: { day: IsoDay; onChange: (d:
   const label = max && day === max ? 'Hoy' : formatDayLong(day);
   return (
     <div className="month-switcher day-switcher">
-      <button type="button" onClick={() => onChange(addDays(day, -1))} aria-label="Día anterior">‹</button>
+      <button type="button" onClick={() => slideTransition('back', () => onChange(addDays(day, -1)))} aria-label="Día anterior">‹</button>
       <span>{label}</span>
-      <button type="button" disabled={!!max && day >= max} onClick={() => onChange(addDays(day, 1))} aria-label="Día siguiente">›</button>
+      <button type="button" disabled={!!max && day >= max} onClick={() => slideTransition('forward', () => onChange(addDays(day, 1)))} aria-label="Día siguiente">›</button>
     </div>
   );
 }
@@ -45,8 +47,10 @@ export interface Choice<T extends string> {
 }
 
 export function Segmented<T extends string>({ value, choices, onChange, label }: { value: T; choices: Choice<T>[]; onChange: (v: T) => void; label: string }) {
+  const { container, indicator } = useSlidingIndicator<HTMLDivElement>(`segmented:${label}`, 'fill');
   return (
-    <div className="segmented" role="group" aria-label={label}>
+    <div ref={container} className="segmented" role="group" aria-label={label}>
+      <span ref={indicator} className="segmented-thumb" aria-hidden="true" />
       {choices.map((c) => (
         <button key={c.value} type="button" aria-pressed={c.value === value} onClick={() => onChange(c.value)}>
           {c.label}

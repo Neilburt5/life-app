@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { Icon, type IconName } from '../shared/icons';
+import { useSlidingIndicator } from '../shared/useSlidingIndicator';
 
 /** Pages reached from "Más" keep the Más tab highlighted. */
 const MORE_ROUTES = ['/mas', '/chino', '/inversiones', '/ajustes'];
@@ -15,8 +16,9 @@ const tabs: { to: string; label: string; icon: IconName }[] = [
 export function TabBar() {
   const { pathname } = useLocation();
   const inMore = MORE_ROUTES.some((r) => pathname === r || pathname.startsWith(`${r}/`));
+  const { container, indicator } = useSlidingIndicator<HTMLElement>('tabbar', 'center');
   return (
-    <nav className="tabbar" aria-label="Secciones">
+    <nav ref={container} className="tabbar" aria-label="Secciones">
       {tabs.map((t) => (
         <NavLink
           key={t.to}
@@ -28,6 +30,7 @@ export function TabBar() {
           {t.label}
         </NavLink>
       ))}
+      <span ref={indicator} className="tab-indicator" aria-hidden="true" />
     </nav>
   );
 }

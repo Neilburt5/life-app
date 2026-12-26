@@ -34,6 +34,7 @@ import { TrainingPage } from './modules/training/pages/TrainingPage';
 import { WorkoutDetail } from './modules/training/pages/WorkoutDetail';
 import { WorkoutEdit } from './modules/training/pages/WorkoutEdit';
 import { MorePage } from './shell/MorePage';
+import { NavTransitions } from './shell/NavTransitions';
 import { SettingsPage } from './shell/SettingsPage';
 import { TabBar } from './shell/TabBar';
 import { UpdatePrompt } from './shell/UpdatePrompt';
@@ -130,6 +131,7 @@ export default function App() {
         </Suspense>
       </main>
       <TabBar />
+      <NavTransitions />
       <UpdatePrompt />
       <PushSync />
       <WidgetSync />

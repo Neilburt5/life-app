@@ -19,6 +19,12 @@
   --warn-bg: #fbf0d4;
   --warn-ink: #74500a;
   --tabbar-h: 64px;
+  /* Motion (T81): Emil Kowalski's curves; press 120 ms, moves 240 ms, slides 220 ms. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 120ms;
+  --dur-move: 240ms;
+  --dur-slide: 220ms;
   /* Text on ink fills (primary buttons, chips, FAB); on colour fills (habit, danger); the hero block. */
   --on-ink: #fffdf9;
   --on-color: #ffffff;
@@ -276,9 +282,16 @@ p { text-wrap: pretty; }
   min-height: 54px; padding: 0 18px;
   font-size: 1.05rem; font-weight: 700; text-decoration: none; text-align: center;
   border-radius: 14px; border: 1px solid transparent;
-  transition: transform 0.12s ease, opacity 0.12s ease, background-color 0.15s;
+  transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-press) var(--ease-out), background-color 0.15s;
 }
-.btn:active:not(:disabled), .btn-small:active:not(:disabled), .fab:active, .subnav-item:active, .chip:active { transform: scale(0.97); }
+/* Button press (T81): everything tappable gives way a little under the finger, then springs back. */
+.chip, .icon-btn, .back, .segmented button, .tab, .month-switcher button, .grade-btn, .speak-btn, .banner button {
+  transition: transform var(--dur-press) var(--ease-out), background-color 0.15s, color 0.15s;
+}
+.btn:active:not(:disabled), .btn-small:active:not(:disabled), .fab:active, .subnav-item:active, .chip:active,
+.icon-btn:active:not(:disabled), .back:active, .segmented button:active, .month-switcher button:active:not(:disabled),
+.grade-btn:active:not(:disabled), .speak-btn:active, .banner button:active { transform: scale(0.97); }
+.tab:active { transform: scale(0.92); }
 .btn-primary { background: var(--ink); color: var(--on-ink); box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.12); }
 /* Secondary: a quiet tinted button, no heavy dark outline. */
 .btn-secondary { background: var(--sunken); color: var(--ink); border-color: var(--line); font-weight: 650; }
@@ -289,7 +302,7 @@ p { text-wrap: pretty; }
   display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px;
   font-size: 0.9rem; font-weight: 700; text-decoration: none;
   background: var(--ink); color: var(--on-ink); border: 0; border-radius: 999px; flex: none;
-  transition: transform 0.12s ease;
+  transition: transform var(--dur-press) var(--ease-out);
   position: relative;
 }
 /* The pill stays 36 px tall but its touch area reaches 44 px. */
@@ -321,9 +334,15 @@ p { text-wrap: pretty; }
 .money-input.big input { font-size: 2.6rem; font-weight: 720; min-height: 72px; letter-spacing: -0.02em; }
 .money-input.big span { font-size: 1.8rem; }
 
-.segmented { display: flex; gap: 4px; padding: 4px; background: var(--sunken); border-radius: 14px; }
+.segmented { position: relative; display: flex; gap: 4px; padding: 4px; background: var(--sunken); border-radius: 14px; }
+.segmented button { position: relative; z-index: 1; }
+.segmented-thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 0; opacity: 0; border-radius: 10px;
+  background: var(--segment-on); box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.18);
+  transition: transform var(--dur-move) var(--ease-in-out), width var(--dur-move) var(--ease-in-out), opacity 0.15s;
+}
 .segmented button { flex: 1; min-height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; font-weight: 650; font-size: 0.95rem; color: var(--ink-soft); }
-.segmented button[aria-pressed='true'] { background: var(--segment-on); color: var(--ink); box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.18); }
+.segmented button[aria-pressed='true'] { color: var(--ink); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card); font-weight: 600; font-size: 0.95rem; }
@@ -371,8 +390,11 @@ details.panel summary { font-weight: 700; cursor: pointer; min-height: 44px; dis
 .tab-icon { width: 24px; height: 24px; }
 .tab.active { color: var(--ink); }
 /* Green is reserved for money, so the active tab uses ink plus a leaf-green bar. */
-.tab.active { position: relative; }
-.tab.active::before { content: ''; position: absolute; top: 0; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+.tab-indicator {
+  position: absolute; top: 0; left: 0; width: 28px; height: 3px; opacity: 0; border-radius: 0 0 3px 3px;
+  background: var(--accent); pointer-events: none;
+  transition: transform var(--dur-move) var(--ease-in-out), opacity 0.15s;
+}
 
 /* ---------- Module rows (Más) ---------- */
 .nav-list { list-style: none; margin: 0; padding: 4px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--card-shadow); }
@@ -422,20 +444,44 @@ a.tx-row:active, a.nav-row:active, a.plain-row:active { opacity: 0.55; }
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
 
+/* ---------- Slides (T81): push/pop and previous/next period, with View Transitions ---------- */
+/* Fixed chrome keeps its own snapshot, so it stays put while the page slides. */
+.tabbar { view-transition-name: tabbar; }
+.banner { view-transition-name: banner; }
+.fab { view-transition-name: fab; }
+.study-actions { view-transition-name: study-actions; }
+.page-header { view-transition-name: page-header; }
+.month-switcher { view-transition-name: period-switcher; }
+@keyframes slide-out-left { to { opacity: 0; transform: translateX(-28px); } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(28px); } }
+@keyframes slide-out-right { to { opacity: 0; transform: translateX(28px); } }
+@keyframes slide-in-left { from { opacity: 0; transform: translateX(-28px); } }
+:root[data-slide='forward']::view-transition-old(root) { animation: var(--dur-press) var(--ease-out) both slide-out-left; }
+:root[data-slide='forward']::view-transition-new(root) { animation: var(--dur-slide) var(--ease-out) both slide-in-right; }
+:root[data-slide='back']::view-transition-old(root) { animation: var(--dur-press) var(--ease-out) both slide-out-right; }
+:root[data-slide='back']::view-transition-new(root) { animation: var(--dur-slide) var(--ease-out) both slide-in-left; }
+::view-transition-group(*) { animation-duration: var(--dur-slide); animation-timing-function: var(--ease-out); }
+
 /* ---------- Finance section switcher and add button ---------- */
 /* Section tabs: text with an ink underline, so they never look like the segmented filters below them. */
 .subnav {
-  display: flex; overflow-x: auto; scrollbar-width: none;
+  position: relative; display: flex; overflow-x: auto; scrollbar-width: none;
   border-bottom: 1px solid var(--line); margin-top: -6px;
+}
+/* The underline is one marker that slides between sections (width = 100 px, scaled to the item). */
+.subnav-indicator {
+  position: absolute; left: 0; bottom: 0; width: 100px; height: 2.5px; opacity: 0;
+  background: var(--ink); transform-origin: 0 0; pointer-events: none;
+  transition: transform var(--dur-move) var(--ease-in-out), opacity 0.15s;
 }
 .subnav::-webkit-scrollbar { display: none; }
 .subnav-item {
   flex: 1 0 auto; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 3px;
   border-bottom: 2.5px solid transparent; margin-bottom: -1px;
   font-weight: 650; font-size: 0.86rem; color: var(--ink-soft); text-decoration: none; white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
+  transition: color 0.15s, transform var(--dur-press) var(--ease-out);
 }
-.subnav-item.active { color: var(--ink); border-bottom-color: var(--ink); }
+.subnav-item.active { color: var(--ink); }
 .fab {
   position: fixed; z-index: 11;
   right: calc(env(safe-area-inset-right, 0px) + 18px);

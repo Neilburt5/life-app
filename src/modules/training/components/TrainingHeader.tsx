@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
+import { SectionTabs } from '../../../shared/SectionTabs';
 import { PageHeader } from '../../../shared/ui';
 
 /** Sections of the Entreno tab; they appear as each one is built. */
@@ -16,11 +17,11 @@ export function TrainingHeader({ action }: { action?: ReactNode }) {
     <>
       <PageHeader title="Entreno" action={action} />
       {sections.length > 1 && (
-        <nav className="subnav compact" aria-label="Secciones de Entreno">
+        <SectionTabs label="Secciones de Entreno" compact>
           {sections.map((s) => (
             <NavLink key={s.to} to={s.to} end={s.end} replace className="subnav-item">{s.label}</NavLink>
           ))}
-        </nav>
+        </SectionTabs>
       )}
     </>
   );

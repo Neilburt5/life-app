@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { PageHeader } from '../../../shared/ui';
+import { SectionTabs } from '../../../shared/SectionTabs';
 import { usePrefetchStrokes } from '../hooks/usePrefetchStrokes';
 
 /** Sections of Chino; they appear as each one is built. */
@@ -16,11 +17,11 @@ export function ChineseHeader({ action }: { action?: ReactNode }) {
   return (
     <>
       <PageHeader title="Chino" back action={action} />
-      <nav className="subnav" aria-label="Secciones de Chino">
+      <SectionTabs label="Secciones de Chino">
         {sections.map((s) => (
           <NavLink key={s.to} to={s.to} end replace className="subnav-item">{s.label}</NavLink>
         ))}
-      </nav>
+      </SectionTabs>
     </>
   );
 }

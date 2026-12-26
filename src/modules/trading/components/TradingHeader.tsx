@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { PageHeader, Segmented } from '../../../shared/ui';
 import { setShownAccount } from '../data/settings';
 import { ACCOUNT_LABELS } from '../domain/labels';
+import { SectionTabs } from '../../../shared/SectionTabs';
 import { ACCOUNTS, type TradeAccount } from '../domain/types';
 
 const sections = [
@@ -16,11 +17,11 @@ export function TradingHeader({ account, action }: { account?: TradeAccount; act
   return (
     <>
       <PageHeader title="Inversiones" back action={action} />
-      <nav className="subnav" aria-label="Secciones de Inversiones">
+      <SectionTabs label="Secciones de Inversiones">
         {sections.map((s) => (
           <NavLink key={s.to} to={s.to} end replace className="subnav-item">{s.label}</NavLink>
         ))}
-      </nav>
+      </SectionTabs>
       {account && (
         <Segmented
           label="Cuenta"
