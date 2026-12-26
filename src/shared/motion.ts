@@ -87,3 +87,41 @@ export function slideNavigate(direction: SlideDirection, go: () => void): void {
     return rendered;
   });
 }
+
+/** How long to wait for data after the new screen renders (see DATA_WAIT_MS) during an expand. */
+const EXPAND_DATA_WAIT_MS = 40;
+/** Longest wait for the opened screen to replace its loading text. */
+const EXPAND_SCREEN_WAIT_MS = 200;
+
+/**
+ * Expanding card (T85): the tapped card grows into the screen it opens. The card and the new
+ * screen share one view-transition name, so the browser morphs one into the other.
+ */
+export function expandNavigate(card: HTMLElement, go: () => void): void {
+  if (typeof document.startViewTransition !== 'function' || reducedMotion()) {
+    go();
+    return;
+  }
+  const root = document.documentElement;
+  root.dataset.slide = 'expand';
+  card.style.viewTransitionName = 'expand-card';
+  let screen: HTMLElement | null = null;
+  const transition = document.startViewTransition(async () => {
+    const rendered = afterNextLocation();
+    go();
+    await rendered;
+    card.style.viewTransitionName = '';
+    // The new screen may still be loading its data ("Cargando…"): wait for it, briefly.
+    for (let waited = 0; !(screen = document.querySelector<HTMLElement>('.screen')) && waited < EXPAND_SCREEN_WAIT_MS; waited += 16) {
+      await new Promise((resolve) => window.setTimeout(resolve, 16));
+    }
+    await new Promise((resolve) => window.setTimeout(resolve, EXPAND_DATA_WAIT_MS));
+    screen = document.querySelector<HTMLElement>('.screen');
+    if (screen) screen.style.viewTransitionName = 'expand-card';
+  });
+  void transition.finished.finally(() => {
+    if (root.dataset.slide === 'expand') delete root.dataset.slide;
+    if (screen) screen.style.viewTransitionName = '';
+    card.style.viewTransitionName = '';
+  });
+}

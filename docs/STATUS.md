@@ -18,6 +18,7 @@
 | 13 | Chino: stroke-order writing, "origen" field | Done, waiting for iPhone check |
 | 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done, Worker deployed; waiting for iPhone check |
 | 15 | UI polish from the iPhone sweep + `/impeccable audit` (15/20): touch targets, inputs, notices, money sign, lazy SheetJS | Done, waiting for iPhone check |
+| 16 | Motion (press, sliding indicators, slides, counters, morphing icons, undo, sorting, drag) + Finanzas bento with glass, mesh and parallax ledger | Done, waiting for iPhone check |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
 
@@ -143,6 +144,16 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] Step 5: steps habit (form chip "Pasos", ticks itself from the imported steps)
 - [x] 334 tests
 - [ ] Owner check on the iPhone
+
+## Phase 16 — done (2026-12-26), waiting for iPhone check
+Owner's choices: new look in Finanzas first, own line drawings, deletes keep two taps + Deshacer, counters also on open (T81).
+- [x] Step 1: one press style; tab bar, section and segmented markers slide; push/pop and previous/next period slide (View Transitions); study card slides on grading (T81)
+- [x] Step 2: Deshacer after every delete via a Dexie change journal, and for sets/exercises in the live workout (T82); rolling totals and morphing icons (T83)
+- [x] Step 3: gliding reorder in routines, routine form and live workout; drag the routine list by its handle (T84)
+- [x] Step 4: Finanzas bento with glass tiles over a gradient mesh and a parallax ledger drawing; tiles expand into their screen; the + opens a menu (T85)
+- [x] 411 tests
+- [ ] Owner check on the iPhone (Safari: View Transitions need iOS 18+)
+- [ ] Owner decides whether the glass look goes to the other sections
 
 ## Phase 15 — done (2026-12-26), waiting for iPhone check
 Audit: iPhone 13 viewport, light + dark, 29 screens with the demo backup (playwright-skill); `/impeccable audit` by hand (its binary detector not run): 15/20. Owner approved the plan (T80).

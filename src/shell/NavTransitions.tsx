@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { locationRendered, navDirection, slideNavigate } from '../shared/motion';
+import { expandNavigate, locationRendered, navDirection, slideNavigate } from '../shared/motion';
 
 /**
  * iOS-like push and pop (T81): a link to a deeper screen slides in from the right, a link up slides
  * from the left. Tab bar and section tabs are lateral moves and stay instant. Links keep working
- * normally where the browser has no View Transitions.
+ * normally where the browser has no View Transitions. Links marked data-expand grow into the
+ * screen they open instead (T85).
  */
 export function NavTransitions() {
   const location = useLocation();
@@ -25,6 +26,11 @@ export function NavTransitions() {
       const href = link.getAttribute('href');
       if (!href?.startsWith('#/')) return;
       const to = href.slice(1);
+      if (link.dataset.expand !== undefined) {
+        e.preventDefault();
+        expandNavigate(link, () => navigate(to));
+        return;
+      }
       const direction = navDirection(path.current, to);
       if (!direction) return;
       e.preventDefault();
