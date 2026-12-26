@@ -160,10 +160,10 @@ h1, h2 { margin: 0; }
 .home-header h1, .page-header h1 { font-size: 1.6rem; font-weight: 750; letter-spacing: -0.02em; }
 .page-header-action { margin-left: auto; }
 .back {
-  width: 40px; height: 40px; margin-left: -8px;
+  width: 44px; height: 44px; margin-left: -10px;
   border: 0; background: transparent; font-size: 2rem; line-height: 1; color: var(--ink);
 }
-.link-quiet { font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); text-decoration: none; padding: 8px 0; }
+.link-quiet { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.95rem; font-weight: 600; color: var(--ink-soft); text-decoration: none; }
 button.link-quiet { border: 0; background: none; min-height: 44px; text-align: left; }
 
 /* ---------- Hero (the passbook page) ---------- */
@@ -223,7 +223,7 @@ span.hero-before { display: block; margin-top: 10px; }
 /* ---------- Month switcher ---------- */
 .month-switcher { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
 .month-switcher span { font-weight: 700; }
-.month-switcher button { width: 44px; height: 40px; border: 0; border-radius: 999px; background: transparent; font-size: 1.5rem; line-height: 1; }
+.month-switcher button { width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; font-size: 1.5rem; line-height: 1; }
 .month-switcher button:active { background: var(--paper); }
 
 /* ---------- Lists ---------- */
@@ -288,7 +288,10 @@ p { text-wrap: pretty; }
   font-size: 0.9rem; font-weight: 700; text-decoration: none;
   background: var(--ink); color: var(--on-ink); border: 0; border-radius: 999px; flex: none;
   transition: transform 0.12s ease;
+  position: relative;
 }
+/* The pill stays 36 px tall but its touch area reaches 44 px. */
+.btn-small::after { content: ''; position: absolute; inset: -4px 0; }
 .btn-small:disabled { opacity: 0.45; }
 
 /* ---------- Forms ---------- */
@@ -297,7 +300,7 @@ p { text-wrap: pretty; }
 .field-label { font-size: 0.9rem; font-weight: 650; color: var(--ink-soft); }
 .field-hint { font-size: 0.8rem; color: var(--ink-soft); }
 .json-preview { margin: 0; padding: 12px; max-height: 320px; overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; font-size: 0.75rem; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
-.field input[type='text'], .field input[type='date'], .date-row input[type='date'], .field select {
+.field input[type='text'], .field input[type='url'], .field input[type='date'], .date-row input[type='date'], .field select {
   width: 100%; min-height: 50px; padding: 0 14px;
   font-size: 1.05rem; background: var(--card);
   border: 1.5px solid var(--line-strong); border-radius: 12px;
@@ -320,7 +323,7 @@ p { text-wrap: pretty; }
 .segmented button[aria-pressed='true'] { background: var(--segment-on); color: var(--ink); box-shadow: 0 1px 2px rgba(var(--shadow-rgb), 0.18); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { min-height: 42px; padding: 0 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card); font-weight: 600; font-size: 0.95rem; }
+.chip { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--card); font-weight: 600; font-size: 0.95rem; }
 .chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
 
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
@@ -343,7 +346,7 @@ p { text-wrap: pretty; }
 .import-check input { width: 22px; height: 22px; accent-color: var(--ink); flex: none; }
 .import-main { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .import-cat { margin-left: 34px; min-height: 40px; padding: 0 10px; font-size: 0.95rem; font-weight: 600; background: var(--paper); border: 1px solid var(--line-strong); border-radius: 10px; }
-details.panel summary { font-weight: 700; cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+details.panel summary { font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .steps { margin: 12px 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
 .steps code { background: var(--paper); padding: 1px 6px; border-radius: 6px; font-size: 0.85rem; }
 .setup h3 { margin: 18px 0 0; font-size: 1rem; }
@@ -397,7 +400,7 @@ a.nav-chevron { width: 44px; height: 44px; margin: -10px -14px -10px 0; }
   padding: 12px 14px; background: var(--hero-bg); color: var(--hero-ink); border-radius: 14px;
 }
 .banner span { flex: 1; font-weight: 600; }
-.banner button { min-height: 40px; padding: 0 14px; font-weight: 700; border: 0; border-radius: 10px; background: var(--card); color: var(--ink); }
+.banner button { min-height: 44px; padding: 0 14px; font-weight: 700; border: 0; border-radius: 10px; background: var(--card); color: var(--ink); }
 .banner button.secondary { background: var(--banner-secondary); color: var(--hero-ink); }
 
 /* Fine details: screens fade in, rows and buttons answer the touch. */
@@ -535,7 +538,7 @@ a.tx-row:active, a.nav-row:active, a.plain-row:active { opacity: 0.55; }
 .icon-btn.quiet { border-color: transparent; background: transparent; color: var(--ink-soft); font-size: 1.4rem; }
 .reorder { display: flex; gap: 0; flex: none; }
 /* Reorder arrows: quiet, borderless, still 44 px tall to tap. */
-.routine-row .reorder .icon-btn { width: 34px; min-width: 34px; height: 44px; border: 0; background: transparent; color: var(--ink-soft); }
+.routine-row .reorder .icon-btn { width: 44px; min-width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink-soft); }
 .routine-row .reorder .icon-btn:disabled { opacity: 0.25; }
 
 .routine-list { list-style: none; margin: 0; padding: 0; }
@@ -740,6 +743,13 @@ fieldset:disabled .chips { opacity: 0.55; }
 .note-hanzi { flex: none; font-size: 1.6rem; line-height: 1.1; min-width: 2.2em; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .note-meaning { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .small-note { font-size: 0.85rem; margin-top: 8px; }
+.write-pick { display: flex; gap: 10px; align-items: stretch; }
+.write-pick .btn { flex: none; }
+.hanzi-input {
+  flex: 1; min-width: 0; min-height: 54px; padding: 0 14px; color: var(--ink); background: var(--card);
+  border: 1.5px solid var(--line-strong); border-radius: 12px; -webkit-appearance: none; appearance: none;
+}
+.hanzi-input:focus { border-color: var(--ink); outline: none; }
 .hanzi-input { font-size: 1.6rem; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif; }
 .zh-preview { margin: -4px 0 0; font-size: 2rem; text-align: center; }
 .zh-added { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--accent-soft); font-weight: 600; }
