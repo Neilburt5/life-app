@@ -17,6 +17,7 @@
 | 12 | Tu semana + Sunday push | Done, waiting for iPhone check |
 | 13 | Chino: stroke-order writing, "origen" field | Done, waiting for iPhone check |
 | 14 | Widget: Hoy summary published to a read-only Cloudflare Worker endpoint (`sync-worker/`) for an iPhone widget; brief in `docs/widget-brief.md` | Done, Worker deployed; waiting for iPhone check |
+| 15 | UI polish from the iPhone sweep + `/impeccable audit` (15/20): touch targets, inputs, notices, money sign, lazy SheetJS | Done, waiting for iPhone check |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
 
@@ -141,6 +142,14 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] Step 4: a workout shows the night's sleep; Salud compares workouts after ≥ 7 h with the rest (volume, length, records)
 - [x] Step 5: steps habit (form chip "Pasos", ticks itself from the imported steps)
 - [x] 334 tests
+- [ ] Owner check on the iPhone
+
+## Phase 15 — done (2026-12-26), waiting for iPhone check
+Audit: iPhone 13 viewport, light + dark, 29 screens with the demo backup (playwright-skill); `/impeccable audit` by hand (its binary detector not run): 15/20. Owner approved the plan (T80).
+- [x] P1: Escribir no longer overflows (styled input + Practicar); Widget URL input styled; touch areas ≥ 44 px (chips, Volver, arrows, links, summaries, reorder; small pills keep 36 px with a 44 px hit area)
+- [x] P2: true minus "−" in all money; "Listo para usar sin conexión" closes after 4 s (it hid the study buttons); Tu semana training block spaced; routine list with quiet Empezar and days on their own line; SheetJS loaded only on export (main chunk 995 → 667 KB)
+- [x] P3: letter headers in the exercise library; the writing canvas recolours when light/dark changes
+- [x] 400 tests
 - [ ] Owner check on the iPhone
 
 ## Phase 13 — done (2026-12-18), waiting for iPhone check
