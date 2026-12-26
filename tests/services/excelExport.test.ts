@@ -1,7 +1,8 @@
 import { read } from 'xlsx';
 import { describe, expect, it } from 'vitest';
 import type { ModuleData } from '../../src/data/modules';
-import { buildSheets, buildWorkbookBlob, centsToUnits } from '../../src/services/excelExport';
+import { buildSheets, centsToUnits } from '../../src/services/excelExport';
+import { buildWorkbookBlob } from '../../src/services/excelWorkbook';
 import { noteSpec } from '../data/fixtures';
 
 const notesModule: ModuleData = {

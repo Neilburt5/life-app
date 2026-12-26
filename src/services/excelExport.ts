@@ -1,4 +1,3 @@
-import { utils, write } from 'xlsx';
 import type { BackupTables } from '../data/backupFormat';
 import type { ModuleData } from '../data/modules';
 import { todayIso } from '../shared/dates';
@@ -31,13 +30,4 @@ export function buildSheets(data: BackupTables, modules: ModuleData[], now: Date
     { Campo: 'Hojas', Valor: Object.keys(sheets).length },
   ];
   return sheets;
-}
-
-export function buildWorkbookBlob(sheets: Record<string, SheetRows>): Blob {
-  const wb = utils.book_new();
-  for (const [name, rows] of Object.entries(sheets)) {
-    utils.book_append_sheet(wb, utils.json_to_sheet(rows), name);
-  }
-  const bytes = write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;
-  return new Blob([bytes], { type: XLSX_MIME });
 }

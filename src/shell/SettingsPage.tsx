@@ -7,7 +7,7 @@ import { useLastBackup } from '../data/hooks';
 import { markBackupDone } from '../data/meta';
 import { allTableSpecs, MODULES } from '../data/modules';
 import { backupFilename, buildBackupBlob } from '../services/backupFile';
-import { buildSheets, buildWorkbookBlob, EXPORT_FILENAME } from '../services/excelExport';
+import { buildSheets, EXPORT_FILENAME } from '../services/excelExport';
 import { shareFile } from '../services/shareFile';
 import { isStoragePersisted, requestPersistentStorage } from '../services/storagePersistence';
 import { repo as financeRepo } from '../modules/finance/data/repository';
@@ -76,7 +76,10 @@ export function SettingsPage() {
 
   const exportExcel = async () => {
     try {
-      const tables = await exportTables(db, allTableSpecs(), { photos: false });
+      const [tables, { buildWorkbookBlob }] = await Promise.all([
+        exportTables(db, allTableSpecs(), { photos: false }),
+        import('../services/excelWorkbook'),
+      ]);
       const outcome = await shareFile(buildWorkbookBlob(buildSheets(tables, MODULES)), EXPORT_FILENAME);
       setMessage(outcomeText[outcome]);
     } catch {
