@@ -20,11 +20,12 @@ export function useWeekInput(): WeekData | undefined {
   const habits = useHabitsData();
   const training = useTrainingData();
   const rest = useLiveQuery(async () => {
-    const [meals, nutritionDays, bodyWeights, healthDays, transactions, reviewDays] = await Promise.all([
+    const [meals, nutritionDays, bodyWeights, healthDays, transactions, reviewDays, guitarSessions] = await Promise.all([
       db.meals.toArray(), db.nutritionDays.toArray(), db.bodyWeights.toArray(), db.healthDays.toArray(),
       db.financeTransactions.toArray(), db.zhReviews.orderBy('day').keys() as Promise<IsoDay[]>,
+      db.guitarSessions.toArray(),
     ]);
-    return { meals, nutritionDays, bodyWeights, healthDays, transactions, reviewDays };
+    return { meals, nutritionDays, bodyWeights, healthDays, transactions, reviewDays, guitarSessions };
   }, []);
   return useMemo(() => {
     if (!habits || !training || !rest) return undefined;
@@ -44,6 +45,7 @@ export function useWeekInput(): WeekData | undefined {
         healthDays: rest.healthDays,
         transactions: rest.transactions,
         reviewLogs: rest.reviewDays.map((day) => ({ day })),
+        guitarSessions: rest.guitarSessions,
       },
       exerciseName: (id) => training.exercise(id).name,
     };

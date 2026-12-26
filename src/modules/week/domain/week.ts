@@ -6,6 +6,7 @@
 import { addDays, daysBetween, type IsoDay, weekStart } from '../../../shared/dates';
 import { chineseWeek, type ChineseWeek } from '../../chinese/domain/week';
 import type { ReviewLog } from '../../chinese/domain/types';
+import { guitarWeek, type GuitarSession, type GuitarWeek } from '../../guitar/domain/practice';
 import type { Transaction } from '../../finance/domain/types';
 import { periodTotals, type PeriodTotals } from '../../finance/domain/week';
 import type { DayValues, Habit } from '../../habits/domain/types';
@@ -34,6 +35,7 @@ export interface WeekInput {
   healthDays: HealthDay[];
   transactions: Transaction[];
   reviewLogs: Pick<ReviewLog, 'day'>[];
+  guitarSessions: Pick<GuitarSession, 'day' | 'seconds'>[];
 }
 
 type Avg = { value: number; days: number } | null;
@@ -47,6 +49,7 @@ export interface WeekBlocks {
   health: { steps: Avg; sleepMin: Avg } | null;
   finance: PeriodTotals | null;
   chinese: ChineseWeek | null;
+  guitar: GuitarWeek | null;
 }
 
 export interface WeekSummary {
@@ -69,6 +72,7 @@ function blocks(input: WeekInput, records: Map<string, PersonalRecord[]>, from: 
   const health = healthWeek(input.healthDays, from, to);
   const finance = periodTotals(input.transactions, from, to);
   const chinese = chineseWeek(input.reviewLogs, from, to);
+  const guitar = guitarWeek(input.guitarSessions, from, to);
   return {
     from,
     to,
@@ -78,6 +82,7 @@ function blocks(input: WeekInput, records: Map<string, PersonalRecord[]>, from: 
     health: health.steps === null && health.sleepMin === null ? null : health,
     finance: finance.count === 0 ? null : finance,
     chinese: chinese.reviews === 0 ? null : chinese,
+    guitar: guitar.rounds === 0 ? null : guitar,
   };
 }
 

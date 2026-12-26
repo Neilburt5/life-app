@@ -32,7 +32,7 @@ export function WeekPage() {
   const week = useMemo(() => (data ? weekSummary(data.input, monday) : undefined), [data, monday]);
   if (!data || !week) return <Loading />;
   const { now, before } = week;
-  const empty = !now.habits && !now.training && !now.nutrition && !now.health && !now.finance && !now.chinese;
+  const empty = !now.habits && !now.training && !now.nutrition && !now.health && !now.finance && !now.chinese && !now.guitar;
 
   return (
     <div className="screen">
@@ -58,6 +58,7 @@ export function WeekPage() {
           <Health now={now} before={before} />
           <Finance now={now} before={before} />
           <Chinese now={now} before={before} />
+          <Guitar now={now} before={before} />
         </>
       )}
     </div>
@@ -175,6 +176,19 @@ function Chinese({ now, before }: BlockProps) {
       <Stat label="Tarjetas repasadas" now={c.reviews} before={b?.reviews} format={(v) => v.toLocaleString('es-ES')} />
       <Stat label="Días de estudio" now={c.days} before={b?.days} format={String} />
       <Stat label="Racha" now={c.streak} before={b?.streak} format={(v) => `${v} ${v === 1 ? 'día' : 'días'}`} />
+    </Block>
+  );
+}
+
+function Guitar({ now, before }: BlockProps) {
+  const g = now.guitar;
+  if (!g) return null;
+  const b = before.guitar;
+  return (
+    <Block title="Guitarra">
+      <Stat label="Rondas de cambios" now={g.rounds} before={b?.rounds} format={String} />
+      <Stat label="Minutos" now={g.minutes} before={b?.minutes} format={(v) => `${v} min`} />
+      <Stat label="Días de práctica" now={g.days} before={b?.days} format={String} />
     </Block>
   );
 }

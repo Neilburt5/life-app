@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Icon, type IconName } from '../shared/icons';
+import { isIpad } from '../shared/layout';
 import { PageHeader } from '../shared/ui';
 
 function Row({ to, icon, title, sub, soon }: { to?: string; icon: IconName; title: string; sub: string; soon?: boolean }) {
@@ -27,6 +28,7 @@ export function MorePage() {
       <ul className="nav-list">
         <Row to="/chino" icon="chinese" title="Chino" sub="Tarjetas y repaso diario" />
         <Row to="/inversiones" icon="trading" title="Inversiones" sub="Diario de trading del day-trader-skill" />
+        {isIpad() && <Row to="/guitarra" icon="guitar" title="Guitarra" sub="Acordes y rondas de cambios" />}
         <Row to="/ajustes" icon="settings" title="Ajustes" sub="Apariencia, copia de seguridad, Excel y avisos" />
       </ul>
     </div>

@@ -13,7 +13,7 @@ const DEFAULT_ROUTES = [
   '/entreno', '/entreno/historial', '/entreno/progreso', '/entreno/comidas', '/entreno/nutricion', '/entreno/salud', '/entreno/ejercicios',
   '/finanzas', '/finanzas/movimientos', '/finanzas/nuevo', '/finanzas/suscripciones', '/finanzas/patrimonio', '/finanzas/apple-pay',
   '/mas', '/chino', '/chino/mazos', '/chino/estadisticas', '/chino/escribir',
-  '/inversiones', '/inversiones/estadisticas', '/ajustes',
+  '/inversiones', '/inversiones/estadisticas', '/guitarra', '/guitarra/acordes', '/guitarra/progreso', '/ajustes',
 ];
 const list = (v, d) => (v ? v.split(',').map((s) => s.trim()).filter(Boolean) : d);
 const ROUTES = list(process.env.ROUTES, DEFAULT_ROUTES);

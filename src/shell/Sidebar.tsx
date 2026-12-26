@@ -9,6 +9,7 @@ const items: { to: string; label: string; icon: IconName }[] = [
   { to: '/finanzas', label: 'Finanzas', icon: 'finance' },
   { to: '/chino', label: 'Chino', icon: 'chinese' },
   { to: '/inversiones', label: 'Inversiones', icon: 'trading' },
+  { to: '/guitarra', label: 'Guitarra', icon: 'guitar' },
 ];
 
 /** iPad layout (T89): every section in a side bar instead of the tab bar and Más. Hidden by CSS in the pocket layout. */

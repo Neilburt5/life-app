@@ -3,6 +3,7 @@ import { useState, type CSSProperties } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { db } from '../../../data/db';
 import { todayIso } from '../../../shared/dates';
+import { isIpad } from '../../../shared/layout';
 import { Chips, DeleteButton, Errors, Field, Loading, PageHeader, Segmented } from '../../../shared/ui';
 import { habitsRepo } from '../data/repository';
 import { HABIT_COLORS, HABIT_ICONS, WEEKDAY_SHORT } from '../domain/catalog';
@@ -33,6 +34,7 @@ const SOURCE_CHOICES: { value: SourceType; label: string }[] = [
   { value: 'finance', label: 'Finanzas' },
   { value: 'meals', label: 'Comidas' },
   { value: 'steps', label: 'Pasos' },
+  { value: 'guitar', label: 'Guitarra' },
 ];
 
 const SOURCE_HINT: Record<SourceType, string> = {
@@ -42,6 +44,7 @@ const SOURCE_HINT: Record<SourceType, string> = {
   finance: 'Se marca solo cuando apuntas un movimiento en Finanzas ese día (también los importados).',
   meals: 'Se marca solo cuando apuntas comidas con sus kcal.',
   steps: 'Se marca solo cuando los pasos importados de Salud llegan al número (Entreno → Salud).',
+  guitar: 'Se marca solo cuando guardas una ronda de cambios de acordes en Guitarra (en el iPad).',
 };
 const toInt = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : NaN);
 const newReminderId = () => crypto.randomUUID();
@@ -181,7 +184,7 @@ function HabitEditor({ existing, defaultColor }: { existing?: Habit; defaultColo
       {kind === 'check' && (
         <fieldset className="field">
           <legend className="field-label">Se marca solo con…</legend>
-          <Chips<SourceType> label="Se marca solo con" value={sourceType} onChange={setSourceType} choices={SOURCE_CHOICES} />
+          <Chips<SourceType> label="Se marca solo con" value={sourceType} onChange={setSourceType} choices={SOURCE_CHOICES.filter((c) => c.value !== 'guitar' || isIpad() || sourceType === 'guitar')} />
           {sourceType === 'training' && (
             <select value={routineId} aria-label="Qué entreno" onChange={(e) => setRoutineId(e.target.value)}>
               <option value="">Cualquier entreno</option>

@@ -3,7 +3,7 @@ import { Icon, type IconName } from '../shared/icons';
 import { useSlidingIndicator } from '../shared/useSlidingIndicator';
 
 /** Pages reached from "Más" keep the Más tab highlighted. */
-const MORE_ROUTES = ['/mas', '/chino', '/inversiones', '/ajustes'];
+const MORE_ROUTES = ['/mas', '/chino', '/inversiones', '/guitarra', '/ajustes'];
 
 const tabs: { to: string; label: string; icon: IconName }[] = [
   { to: '/', label: 'Hoy', icon: 'today' },

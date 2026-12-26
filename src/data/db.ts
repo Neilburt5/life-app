@@ -8,6 +8,7 @@ import type { StrokeEntry } from '../modules/chinese/domain/strokes';
 import type { HealthDay } from '../modules/health/domain/types';
 import type { NutritionDay, NutritionGoal, SavedMeal } from '../modules/nutrition/domain/types';
 import type { Fill as TradeFill, TradeDecision, TradeLimits, TradeNote, TradePlan, TradePortfolio } from '../modules/trading/domain/types';
+import type { GuitarSession } from '../modules/guitar/domain/practice';
 import type { BodyWeight, CustomExercise, Meal, ProgressPhoto, Routine, Workout } from '../modules/training/domain/types';
 
 export const DB_NAME = 'life-app';
@@ -52,6 +53,7 @@ export class LifeDatabase extends Dexie {
   zhStrokes!: Table<StrokeEntry, string>;
   /** Sync marks per row (phase 19). Device-local bookkeeping: not in the backup. */
   syncState!: Table<SyncMark, string>;
+  guitarSessions!: Table<GuitarSession, string>;
 
   constructor(name: string = DB_NAME) {
     super(name);
@@ -150,6 +152,10 @@ export class LifeDatabase extends Dexie {
     // v14 (phase 19): sync marks, one per synced row (stamp of its last change, sent or not). Not backed up.
     this.version(14).stores({
       syncState: 'id, dirty',
+    });
+    // v15 (phase 20): guitar chord-change rounds.
+    this.version(15).stores({
+      guitarSessions: 'id, day',
     });
     // Undo for deletes (T82): notes how rows looked before an action run under recordChanges.
     this.use(changeJournal);

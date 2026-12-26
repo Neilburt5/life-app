@@ -25,8 +25,8 @@ describe('note origin (phase 13)', () => {
     db.close();
   });
 
-  it('backups before v12 import with origin ""; the schema version is 12', async () => {
-    expect(BACKUP_SCHEMA_VERSION).toBe(12);
+  it('backups before v12 import with origin ""; the schema version is 12 or later', async () => {
+    expect(BACKUP_SCHEMA_VERSION).toBeGreaterThanOrEqual(12);
     const { origin: _drop, ...old } = note('d1', { id: 'old' });
     void _drop;
     expect(isNote(old)).toBe(true);

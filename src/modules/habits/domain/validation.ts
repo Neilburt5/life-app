@@ -32,6 +32,7 @@ export function isHabitSource(v: unknown): v is HabitSource {
       return v.routineId === null || typeof v.routineId === 'string';
     case 'chinese':
     case 'finance':
+    case 'guitar':
       return true;
     case 'meals':
       return isInt(v.count, 1, MAX_MEALS_SOURCE);

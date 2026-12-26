@@ -22,7 +22,7 @@
 | 17 | Widget on the iPad: extra-large layout, iPad steps in Ajustes | Done, waiting for iPad check |
 | 18 | Two layouts: iPhone "pocket" (everything, ordered for quick capture) and iPad extended (sidebar, multi-column, list + detail) | Done, waiting for iPhone and iPad check |
 | 19 | Sync iPhone ↔ iPad, end-to-end encrypted through the owner's Worker; no photos | Done, waiting for iPhone and iPad check |
-| 20 | Guitar (iPad only): chord library, change practice with metronome, progress | Planned (T87) |
+| 20 | Guitar (iPad only): chord library, change practice with metronome, progress | Done, waiting for iPad check |
 
 Order from here (owner left it to Claude, 2026-12-17): 14 before 13 (the widget is daily use; 13 needs licence checks first).
 
@@ -148,6 +148,14 @@ Owner: built the shortcut with steps only (sleep, pulse and kcal were hard to se
 - [x] Step 5: steps habit (form chip "Pasos", ticks itself from the imported steps)
 - [x] 334 tests
 - [x] Owner check on the iPhone
+
+## Phase 20 — done (2026-12-26), waiting for iPad check
+- [x] Chord library built from theory (84 chords, open and barre voicings), checked by tests; chord boxes with fingers and the root in colour; strum sound (T93)
+- [x] Practicar: pick 2–4 chords, rounds of changes with lead-in, optional metronome that lights the chord to play, count and records per set
+- [x] Progreso: streak, chart of the best changes per minute per day, rounds with two-tap delete and undo
+- [x] Habit source "Guitarra", Tu semana block, backup v13, Excel GUITARRA, sync; iPad side bar and Más on the iPad
+- [x] 449 tests; sweeps at iPad 820 × 1180 and 1180 × 820 and iPhone 390 px, light and dark: no overflow, no console errors; a full round driven in the browser
+- [ ] Owner check on the iPad
 
 ## Phase 19 — done (2026-12-26), waiting for iPhone and iPad check
 - [x] Worker: encrypted change log in D1 (`/v/<vault>`), deployed to the owner's account; local and remote smoke tests, test data removed

@@ -13,7 +13,7 @@ One person: the owner, a Spanish speaker who trains at home, studies Chinese (Du
 "Home" (repo: life-app) puts his daily life in one installed app: habits, training with nutrition and progress, personal finance, Chinese study, iPhone Health data, a weekly summary and a trading journal. Success: he opens it every day instead of five separate apps, logging takes seconds, and the weekly summary tells him honestly how the week went.
 
 ## Positioning
-Built for exactly one person and his routines: his training plan, his decks, his accounts, his Shortcuts automations. All data stays on his phone. Modules talk to each other (a finished workout ticks the training habit, Apple Pay payments become expenses, trading results feed net worth), which separate apps cannot do.
+Built for exactly one person and his routines: his training plan, his decks, his accounts, his Shortcuts automations. All data stays on his own devices (iPhone, and iPad kept in step by end-to-end encrypted sync). Modules talk to each other (a finished workout ticks the training habit, Apple Pay payments become expenses, trading results feed net worth), which separate apps cannot do.
 
 ## Operating Context
 - Installed from Safari as a home-screen PWA on iPhone; works offline; updates arrive with an in-app "Nueva versión" prompt after a push to `main` (GitHub Pages).
@@ -23,7 +23,7 @@ Built for exactly one person and his routines: his training plan, his decks, his
 - Used in short bursts: at the supermarket till, between sets, before sleeping, on Sunday evening for "Tu semana".
 
 ## Capabilities and Constraints
-- Modules: Hoy, Hábitos, Entreno (routines, live workout, history, progress, photos, meals with kcal/protein, maintenance estimate, Salud), Finanzas (movements, accounts, subscriptions, net worth, Apple Pay import), Chino (FSRS flashcards, Anki import, writing practice), Inversiones (trading journal), Tu semana, Ajustes (backup, Excel, appearance, reminders, widget).
+- Modules: Hoy, Hábitos, Entreno (routines, live workout, history, progress, photos, meals with kcal/protein, maintenance estimate, Salud), Finanzas (movements, accounts, subscriptions, net worth, Apple Pay import), Chino (FSRS flashcards, Anki import, writing practice), Inversiones (trading journal), Guitarra (iPad only: chord library, rounds of chord changes, progress), Tu semana, Ajustes (backup, Excel, appearance, reminders, widget, sync).
 - Data lives only on the phone (IndexedDB). Exceptions the owner approved: reminder text and schedule on the push Worker; the Hoy summary (totals only) on the widget Worker when activated.
 - One JSON backup for everything; restore only adds. Deletes need two taps. No UI error may lose data.
 - Out of scope: calendar, email, golf (own app).

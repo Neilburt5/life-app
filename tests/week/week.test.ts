@@ -12,7 +12,7 @@ function input(over: Partial<WeekInput> = {}): WeekInput {
   return {
     today: TODAY, habits: [], habitValues: new Map(), workouts: [], routines: [],
     muscleOf: () => 'chest', logTypeOf: () => 'weightReps', meals: [], weighIns: [], completeKcal: new Map(),
-    healthDays: [], transactions: [], reviewLogs: [], ...over,
+    healthDays: [], transactions: [], reviewLogs: [], guitarSessions: [], ...over,
   };
 }
 
@@ -103,5 +103,14 @@ describe('completionCounts', () => {
   it('stops at today and at the start date', () => {
     const h = habit({ startDate: '2026-12-16' });
     expect(completionCounts(h, values('2026-12-16'), '2026-12-14', '2026-12-20', TODAY)).toEqual({ done: 1, expected: 1 });
+  });
+});
+
+describe('guitar block', () => {
+  it('counts rounds, minutes and days, hidden without rounds', () => {
+    const w = weekSummary(input({ guitarSessions: [{ day: '2026-12-15', seconds: 60 }, { day: '2026-12-16', seconds: 120 }, { day: '2026-12-16', seconds: 30 }, { day: '2026-12-09', seconds: 60 }] }), TODAY);
+    expect(w.now.guitar).toEqual({ rounds: 3, minutes: 4, days: 2 });
+    expect(w.before.guitar).toEqual({ rounds: 1, minutes: 1, days: 1 });
+    expect(weekSummary(input(), TODAY).now.guitar).toBeNull();
   });
 });

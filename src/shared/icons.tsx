@@ -9,6 +9,7 @@ const paths = {
   finance: <><rect x="3.5" y="6" width="17" height="13" rx="2.5" {...stroke} /><path d="M3.5 10h17M15.5 14.5h2" {...stroke} /></>,
   more: <><circle cx="6" cy="12" r="1.3" fill="currentColor" /><circle cx="12" cy="12" r="1.3" fill="currentColor" /><circle cx="18" cy="12" r="1.3" fill="currentColor" /></>,
   chinese: <><path d="M5 9h14M12 4v16M7 9v6h10V9" {...stroke} /></>,
+  guitar: <><path d="M13.5 10.5 20 4M18 2.5l3.5 3.5" {...stroke} /><path d="M10.6 8.2c-1.6-.6-3.6-.2-4.9 1.1-1 1-1.2 2.3-.9 3.3-1.4.3-2.3 1.6-2.3 3 0 2.3 2.6 4.9 4.9 4.9 1.4 0 2.7-.9 3-2.3 1 .3 2.3.1 3.3-.9 1.3-1.3 1.7-3.3 1.1-4.9" {...stroke} /><circle cx="9.5" cy="14.5" r="1.6" {...stroke} /></>,
   trading: <><path d="M4 19h16" {...stroke} /><path d="m5 15 4-4 3 3 6-7" {...stroke} /><path d="M15 7h3v3" {...stroke} /></>,
   settings: <><path d="M5 7h9M18 7h1M5 17h1M10 17h9" {...stroke} /><circle cx="16" cy="7" r="2" {...stroke} /><circle cx="8" cy="17" r="2" {...stroke} /></>,
 } satisfies Record<string, ReactNode>;

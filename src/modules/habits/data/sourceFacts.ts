@@ -12,15 +12,16 @@ export async function loadSourceFacts(db: LifeDatabase, habits: Habit[], today: 
   const types = new Set(habits.filter((h) => !h.archived && h.source).map((h) => h.source!.type));
   if (types.size === 0) return NO_FACTS;
   const chinese = types.has('chinese');
-  const [workouts, reviewDays, chineseLeftToday, transactionDays, meals, healthDays] = await Promise.all([
+  const [workouts, reviewDays, chineseLeftToday, transactionDays, meals, healthDays, guitarDays] = await Promise.all([
     types.has('training') ? db.workouts.where('status').equals('done').toArray() : undefined,
     chinese ? (db.zhReviews.orderBy('day').uniqueKeys() as Promise<IsoDay[]>) : undefined,
     chinese ? chineseLeft(db, today) : undefined,
     types.has('finance') ? (db.financeTransactions.orderBy('date').uniqueKeys() as Promise<IsoDay[]>) : undefined,
     types.has('meals') ? db.meals.toArray() : undefined,
     types.has('steps') ? db.healthDays.toArray() : undefined,
+    types.has('guitar') ? (db.guitarSessions.orderBy('day').uniqueKeys() as Promise<IsoDay[]>) : undefined,
   ]);
-  return buildSourceFacts({ workouts, reviewDays, chineseLeftToday, transactionDays, meals, healthDays });
+  return buildSourceFacts({ workouts, reviewDays, chineseLeftToday, transactionDays, meals, healthDays, guitarDays });
 }
 
 /** Chinese cards left today; null without cards. */

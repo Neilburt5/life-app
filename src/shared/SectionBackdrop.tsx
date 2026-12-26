@@ -200,6 +200,27 @@ function Trading() {
   );
 }
 
+/** Guitarra: a stretch of fretboard with a chord on it, a chord box and a pick. */
+function Guitar() {
+  const strings = [0, 1, 2, 3, 4, 5].map((i) => 150 + i * 16);
+  const frets = [0, 1, 2, 3, 4].map((i) => 190 + i * 46);
+  return (
+    <>
+      <g className="bd-ink">
+        {strings.map((y) => <path key={`s${y}`} d={`M170 ${y}H400`} />)}
+        {frets.map((x) => <path key={`f${x}`} d={`M${x} 146V234`} />)}
+        <circle cx="236" cy="182" r="6" /><circle cx="282" cy="198" r="6" /><circle cx="282" cy="214" r="6" />
+      </g>
+      <g className="bd-guide"><path d="M190 128v-8M236 128v-8M282 128v-8" /></g>
+      <g className="bd-ink">
+        <path d="M40 800h90M40 800v110M58 800v110M76 800v110M94 800v110M112 800v110M130 800v110M40 822h90M40 844h90M40 866h90M40 888h90M40 910h90" />
+        <circle cx="58" cy="833" r="5" /><circle cx="94" cy="855" r="5" /><circle cx="112" cy="855" r="5" />
+        <path className="bd-brush" d="M290 1150c30-6 56 2 62 18 8 22-20 62-44 74-24-12-50-54-42-76 4-9 12-14 24-16z" />
+      </g>
+    </>
+  );
+}
+
 const drawings: Record<Motif, ComponentType | null> = {
   today: Today,
   habits: Habits,
@@ -207,5 +228,6 @@ const drawings: Record<Motif, ComponentType | null> = {
   ledger: Ledger,
   chinese: Chinese,
   trading: Trading,
+  guitar: Guitar,
   plain: null,
 };

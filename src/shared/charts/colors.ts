@@ -9,3 +9,5 @@ export const CHART_SLOT_2 = 'var(--chart-2)';
 export const CHART_CHINESE = 'var(--chart-chinese)';
 /** Inversiones accent, for its single-series charts. */
 export const CHART_TRADING = 'var(--chart-trading)';
+/** Guitarra accent, for its single-series charts. */
+export const CHART_GUITAR = 'var(--chart-guitar)';

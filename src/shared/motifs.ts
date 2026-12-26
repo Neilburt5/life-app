@@ -1,5 +1,5 @@
 /** The section backdrops' drawings (T86). */
-export type Motif = 'today' | 'habits' | 'training' | 'ledger' | 'chinese' | 'trading' | 'plain';
+export type Motif = 'today' | 'habits' | 'training' | 'ledger' | 'chinese' | 'trading' | 'guitar' | 'plain';
 
 /** Which section a route belongs to; Más and Ajustes keep the mesh without a drawing. */
 export function motifForPath(path: string): Motif {
@@ -18,6 +18,8 @@ export function motifForPath(path: string): Motif {
       return 'chinese';
     case 'inversiones':
       return 'trading';
+    case 'guitarra':
+      return 'guitar';
     default:
       return 'plain';
   }

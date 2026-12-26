@@ -21,7 +21,9 @@ export type HabitSource =
   | { type: 'finance' }
   | { type: 'meals'; count: number }
   /** Steps imported from Salud (phase 11) on that day ≥ min. */
-  | { type: 'steps'; min: number };
+  | { type: 'steps'; min: number }
+  /** A guitar round of chord changes that day (phase 20). */
+  | { type: 'guitar' };
 
 export type Frequency =
   | { type: 'daily' }

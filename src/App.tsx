@@ -57,6 +57,10 @@ const NoteForm = lazy(() => import('./modules/chinese/pages/NoteForm').then((m) 
 const StatsPage = lazy(() => import('./modules/chinese/pages/StatsPage').then((m) => ({ default: m.StatsPage })));
 const WritePage = lazy(() => import('./modules/chinese/pages/WritePage').then((m) => ({ default: m.WritePage })));
 const StudyPage = lazy(() => import('./modules/chinese/pages/StudyPage').then((m) => ({ default: m.StudyPage })));
+const GuitarPage = lazy(() => import('./modules/guitar/pages/GuitarPage').then((m) => ({ default: m.GuitarPage })));
+const GuitarPractice = lazy(() => import('./modules/guitar/pages/PracticePage').then((m) => ({ default: m.PracticePage })));
+const GuitarChords = lazy(() => import('./modules/guitar/pages/ChordsPage').then((m) => ({ default: m.ChordsPage })));
+const GuitarProgress = lazy(() => import('./modules/guitar/pages/ProgressPage').then((m) => ({ default: m.ProgressPage })));
 // Inversiones loads on first visit too.
 const TradingTrade = lazy(() => import('./modules/trading/pages/TradePage').then((m) => ({ default: m.TradePage })));
 const TradingManual = lazy(() => import('./modules/trading/pages/ManualTradePage').then((m) => ({ default: m.ManualTradePage })));
@@ -139,6 +143,10 @@ export default function App() {
           <Route path="/inversiones/estadisticas" element={<TradingStats />} />
           <Route path="/inversiones/importar" element={<TradingImport />} />
           <Route path="/inversiones/nueva" element={<TradingManual />} />
+          <Route path="/guitarra" element={<GuitarPage />} />
+          <Route path="/guitarra/practicar" element={<GuitarPractice />} />
+          <Route path="/guitarra/acordes" element={<GuitarChords />} />
+          <Route path="/guitarra/progreso" element={<GuitarProgress />} />
           <Route path="/ajustes" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
