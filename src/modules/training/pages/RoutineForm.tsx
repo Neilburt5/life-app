@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { WEEKDAY_SHORT, type Weekday } from '../../../shared/dates';
+import { useFlip } from '../../../shared/useFlip';
 import { DeleteButton, Errors, Field, Loading, PageHeader } from '../../../shared/ui';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { SetKindButton, SetValueInputs } from '../components/SetInputs';
@@ -27,6 +28,8 @@ const newId = () => crypto.randomUUID();
 
 function RoutineEditor({ existing, custom, exercise }: { existing?: Routine; custom: CustomExercise[]; exercise: (id: string) => Exercise }) {
   const navigate = useNavigate();
+  const exList = useRef<HTMLElement>(null);
+  useFlip(exList);
   const [name, setName] = useState(existing?.name ?? '');
   const [days, setDays] = useState<Weekday[]>(existing?.days ?? []);
   const [items, setItems] = useState<RoutineExercise[]>(existing?.exercises ?? []);
@@ -76,13 +79,13 @@ function RoutineEditor({ existing, custom, exercise }: { existing?: Routine; cus
         <span className="field-hint">Hoy te propondrá esta rutina esos días. Sin días, la eliges tú cuando quieras.</span>
       </fieldset>
 
-      <section className="stack" aria-label="Ejercicios">
+      <section ref={exList} className="stack" aria-label="Ejercicios">
         {items.map((item, index) => {
           const ex = exercise(item.exerciseId);
           const cols = setColumns(ex.logType);
           const numbers = setNumbers(item.sets);
           return (
-            <article key={item.id} className="ex-card">
+            <article key={item.id} data-flip-key={item.id} className="ex-card">
               <header className="ex-card-head">
                 <span className="tx-text">
                   <span className="tx-title">{ex.name}</span>

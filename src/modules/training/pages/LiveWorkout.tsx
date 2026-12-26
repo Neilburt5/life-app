@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useFlip } from '../../../shared/useFlip';
 import { DeleteButton, Loading, PageHeader } from '../../../shared/ui';
 import { useNow } from '../../../shared/useNow';
 import { ExercisePicker } from '../components/ExercisePicker';
@@ -47,6 +48,8 @@ function LiveEditor({ initial, data }: { initial: Workout; data: TrainingData })
   const [missing, setMissing] = useState<string | null>(null);
   const first = useRef(true);
   const rest = useRest();
+  const exList = useRef<HTMLDivElement>(null);
+  useFlip(exList);
   const now = useNow(1000);
 
   // Save the draft on every change (not on the first render: nothing changed yet).
@@ -94,13 +97,14 @@ function LiveEditor({ initial, data }: { initial: Workout; data: TrainingData })
         <div className="empty"><p>Añade el primer ejercicio para empezar.</p></div>
       )}
 
+      <div ref={exList} className="ex-list">
       {w.exercises.map((ex, index) => {
         const exercise = data.exercise(ex.exerciseId);
         const cols = setColumns(exercise.logType);
         const numbers = setNumbers(ex.sets);
         const previous = lastPerformance(data.workouts, ex.exerciseId, w.startedAt);
         return (
-          <article key={ex.id} className="ex-card">
+          <article key={ex.id} data-flip-key={ex.id} className="ex-card">
             <header className="ex-card-head">
               <span className="tx-text">
                 <span className="tx-title">{exercise.name}</span>
@@ -164,6 +168,7 @@ function LiveEditor({ initial, data }: { initial: Workout; data: TrainingData })
           </article>
         );
       })}
+      </div>
 
       <button type="button" className="btn btn-secondary" onClick={() => setPicking(true)}>+ Añadir ejercicios</button>
       <button type="button" className="btn btn-primary" onClick={() => setFinishing(true)}>Terminar entreno</button>
