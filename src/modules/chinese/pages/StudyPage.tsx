@@ -16,6 +16,7 @@ import { hanSequence } from '../domain/strokes';
 import type { Card, Grade, Note } from '../domain/types';
 import { describeMistakes, suggestedGrade } from '../domain/writing';
 import { useCards, useDayLogs, useDecks, useNotes } from '../hooks/useChinese';
+import { slideTransition } from '../../../shared/motion';
 
 type Undo = { before: Card; logId: string };
 /** A card as it was when picked; a new answer changes `reps`, so a stale copy never matches. */
@@ -157,7 +158,7 @@ export function StudyPage() {
       <div className="study-actions">
         {preview ? (
           GRADES.map((g) => (
-            <button key={g} type="button" className={`grade-btn grade-${g}${suggest?.grade === g ? ' suggested' : ''}`} disabled={busy} onClick={() => answer(g)}>
+            <button key={g} type="button" className={`grade-btn grade-${g}${suggest?.grade === g ? ' suggested' : ''}`} disabled={busy} onClick={() => slideTransition('forward', () => answer(g))}>
               <span className="grade-when">{formatInterval(now, new Date(preview[g].due))}</span>
               <span className="grade-label">{GRADE_LABELS[g]}</span>
             </button>
